@@ -1,0 +1,135 @@
+#!/usr/bin/env node
+/**
+ * HTTP assembly skeleton for the fresh hackathon rebuild.
+ * Loopback bind by default; Host/Origin allowlist; public health only.
+ * Scenario analysis is deterministic; Meta agent routes are not wired yet.
+ */
+
+import http from "node:http";
+import { fileURLToPath } from "node:url";
+import { ERROR_CODES } from "./src/contracts.mjs";
+import { analyzeSnapshot } from "./src/domain/engine.mjs";
+import { buildDemoScenarioInput, createSnapshot } from "./src/domain/scenario.mjs";
+import { createToolDispatcher, listToolDefinitions } from "./src/agent/tools.mjs";
+import { createRequestGuards } from "./src/security/request.mjs";
+
+const DEFAULT_PORT = Number(process.env.PORT || 8787);
+const DEFAULT_HOST = process.env.BIND_HOST || "127.0.0.1";
+
+function sendJson(res, status, body) {
+  const payload = JSON.stringify(body);
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Content-Length": Buffer.byteLength(payload),
+    "Cache-Control": "no-store",
+  });
+  res.end(payload);
+}
+
+function sendError(res, err) {
+  const status = err.status || (err.code === ERROR_CODES.NOT_FOUND ? 404 : 400);
+  sendJson(res, status, {
+    error: {
+      code: err.code || ERROR_CODES.INTERNAL,
+      message: err.message || "request failed",
+    },
+  });
+}
+
+export function createApp(options = {}) {
+  const guards = createRequestGuards(options.guards);
+  let snapshot = options.snapshot || createSnapshot(buildDemoScenarioInput());
+  let tools = createToolDispatcher(snapshot);
+
+  function replaceSnapshot(next) {
+    snapshot = next;
+    tools = createToolDispatcher(snapshot);
+  }
+
+  const server = http.createServer(async (req, res) => {
+    try {
+      guards.assertHost(req);
+
+      const url = new URL(req.url || "/", `http://${req.headers.host || "127.0.0.1"}`);
+      const path = url.pathname;
+
+      if (req.method === "GET" && path === "/health") {
+        sendJson(res, 200, { ok: true, service: "forgefront-hackathon" });
+        return;
+      }
+
+      if (req.method === "GET" && path === "/api/scenario") {
+        sendJson(res, 200, {
+          scenarioId: snapshot.scenarioId,
+          snapshotDigest: snapshot.snapshotDigest,
+          version: snapshot.version,
+          label: snapshot.label,
+          incident: snapshot.incident,
+        });
+        return;
+      }
+
+      if (req.method === "GET" && path === "/api/analysis") {
+        sendJson(res, 200, analyzeSnapshot(snapshot));
+        return;
+      }
+
+      if (req.method === "GET" && path === "/api/tools") {
+        sendJson(res, 200, {
+          snapshotDigest: snapshot.snapshotDigest,
+          tools: listToolDefinitions(),
+        });
+        return;
+      }
+
+      if (req.method === "POST" && path === "/api/tools/invoke") {
+        const body = await guards.readJson(req);
+        const name = body?.name;
+        const args = body?.arguments ?? {};
+        const result = await tools.invoke(name, args);
+        sendJson(res, 200, { ok: true, name, result });
+        return;
+      }
+
+      if (req.method === "POST" && path === "/api/scenario/reset-demo") {
+        replaceSnapshot(createSnapshot(buildDemoScenarioInput()));
+        sendJson(res, 200, {
+          ok: true,
+          scenarioId: snapshot.scenarioId,
+          snapshotDigest: snapshot.snapshotDigest,
+        });
+        return;
+      }
+
+      sendJson(res, 404, {
+        error: { code: ERROR_CODES.NOT_FOUND, message: "route not found" },
+      });
+    } catch (err) {
+      sendError(res, err);
+    }
+  });
+
+  return {
+    server,
+    getSnapshot: () => snapshot,
+    replaceSnapshot,
+    listen(port = DEFAULT_PORT, host = DEFAULT_HOST) {
+      return new Promise((resolve) => {
+        server.listen(port, host, () => resolve(server.address()));
+      });
+    },
+    close() {
+      return new Promise((resolve, reject) => {
+        server.close((err) => (err ? reject(err) : resolve()));
+      });
+    },
+  };
+}
+
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+
+if (isMain) {
+  const app = createApp();
+  const addr = await app.listen();
+  console.log(`hackathon server listening on http://${addr.address}:${addr.port}`);
+}
