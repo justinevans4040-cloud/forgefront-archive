@@ -110,7 +110,8 @@ const apiJsonHeaders = () => {
 };
 async function ensureOperatorSession() {
   if (state.operatorSession) return state.operatorSession;
-  const res = await fetch("/api/session");
+  // credentials: same-origin sends the HttpOnly browser seat cookie minted with index.html
+  const res = await fetch("/api/session", { credentials: "same-origin" });
   if (!res.ok) throw new Error("session unavailable");
   state.operatorSession = await res.json();
   return state.operatorSession;

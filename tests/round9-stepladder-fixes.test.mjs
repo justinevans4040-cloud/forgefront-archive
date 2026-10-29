@@ -319,8 +319,14 @@ test("R7-SL-10 session issuance is loopback-only and ledgered", { timeout: 15000
   assert.equal(createOperatorSession("127.0.0.1").ok, true);
 
   const s = await boot(); t.after(() => s.child.kill());
-  const r = await fetch(s.base + "/api/session");
+  const deniedOpen = await fetch(s.base + "/api/session");
+  assert.equal(deniedOpen.status, 401);
+  const r = await fetch(s.base + "/api/session", {
+    headers: { "X-Admin-Token": process.env.FFR_ADMIN_TOKEN }
+  });
   assert.equal(r.status, 200);
+  const minted = await r.json();
+  assert.equal(minted.role, "operator");
   await sleep(100);
   const lines = readFileSync(join(s.dir, "ledger.jsonl"), "utf8").split("\n").filter(Boolean).map(JSON.parse);
   assert.ok(lines.some(e => e.action === "SESSION_ISSUED"));

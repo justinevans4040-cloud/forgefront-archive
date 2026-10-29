@@ -4,12 +4,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import http from "node:http";
-import { execSync } from "node:child_process";
-import { accessSync, mkdtempSync, readFileSync } from "node:fs";
+import { execFileSync, execSync, spawn } from "node:child_process";
+import { accessSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { spawn } from "node:child_process";
 import { buildBriefPayload } from "../src/brief-context.mjs";
 import { INCORRECT_CERT } from "../src/scenario.mjs";
 import { buildSampleStructuredClaims, serializeStructuredBrief } from "../src/structured-brief.mjs";
@@ -112,8 +111,8 @@ test("SEC-19 git archive uses project root when nested in parent repo", { skip: 
   execSync("git config user.name 't'", { cwd: parent });
   execSync("git commit --allow-empty -q -m init", { cwd: parent });
   const nested = join(parent, "nested", "forgefront");
-  execSync(`mkdir -p "${nested}"`);
-  execSync(`git archive HEAD | tar -x -C "${nested}"`, { cwd: projectRoot });
+  mkdirSync(nested, { recursive: true });
+  execSync(`git archive HEAD | tar -x -C "${nested}"`, { cwd: projectRoot, shell: true });
   assert.equal(findProjectGitRoot(nested), null);
   const ci = join(nested, ".github/workflows/ci.yml");
   accessSync(ci);
@@ -132,17 +131,61 @@ test("npm test passes from nested unzip inside parent git repo", {
   execSync("git config user.name 't'", { cwd: parent });
   execSync("git commit --allow-empty -q -m init", { cwd: parent });
   const nested = join(parent, "pkg", "forgefront");
-  execSync(`mkdir -p "${nested}"`);
-  execSync(`git archive HEAD | tar -x -C "${nested}"`, { cwd: projectRoot });
-  const out = execSync(`bash -lc 'cd "${nested}" && CURSOR_NESTED_NPM_TEST=1 npm test'`, {
-    encoding: "utf8",
-    maxBuffer: 10 * 1024 * 1024,
-    env: { PATH: process.env.PATH, HOME: process.env.HOME, NODE: process.env.NODE || process.execPath }
+  mkdirSync(nested, { recursive: true });
+  // Copy the working tree (not git archive HEAD) so Day-1 fixes under test are included;
+  // still omit .git so findProjectGitRoot treats this as an unzipped nest inside a parent repo.
+  cpSync(projectRoot, nested, {
+    recursive: true,
+    filter: src => {
+      const rel = relative(projectRoot, src).replace(/\\/g, "/");
+      if (!rel) return true;
+      if (rel === ".git" || rel.startsWith(".git/")) return false;
+      if (rel === "node_modules" || rel.startsWith("node_modules/")) return false;
+      if (rel === "data" || rel.startsWith("data/")) return false;
+      return true;
+    }
   });
-  if (!/# fail 0/.test(out)) {
-    throw new Error(`nested npm test failed:\n${out.slice(-4000)}`);
+  assert.equal(findProjectGitRoot(nested), null);
+  // Invoke the same runner as package.json "test" via node (portable; avoids npm.cmd
+  // resolving node_modules/npm relative to the temp cwd on Windows). Strip NODE_TEST_*
+  // so the child is not treated as a recursive node:test run.
+  const nestedEnv = {
+    ...process.env,
+    CURSOR_NESTED_NPM_TEST: "1",
+    FFR_ADMIN_TOKEN: process.env.FFR_ADMIN_TOKEN,
+    PATH: process.env.PATH,
+    HOME: process.env.HOME,
+    NODE: process.env.NODE || process.execPath
+  };
+  for (const key of Object.keys(nestedEnv)) {
+    if (/^NODE_TEST/i.test(key)) delete nestedEnv[key];
   }
-  assert.match(out, /# pass \d+/);
+  const testFiles = readdirSync(join(nested, "tests"))
+    .filter(name => name.endsWith(".test.mjs"))
+    .map(name => join("tests", name));
+  let out = "";
+  let status = 0;
+  try {
+    out = execFileSync(
+      process.execPath,
+      ["--import", "./tests/preload-admin-token.mjs", "--test", ...testFiles],
+      {
+        cwd: nested,
+        encoding: "utf8",
+        maxBuffer: 10 * 1024 * 1024,
+        env: nestedEnv
+      }
+    );
+  } catch (error) {
+    status = error.status ?? 1;
+    out = String(error.stdout || "") + String(error.stderr || "");
+  }
+  // Node's default test reporter prints "ℹ fail 0" / "ℹ pass N"; older TAP used "# fail 0".
+  const failZero = /(?:^|\n)\s*(?:ℹ\s*)?fail 0\b/m.test(out);
+  if (!failZero) {
+    throw new Error(`nested npm test failed (exit ${status}):\n${out.slice(-4000)}`);
+  }
+  assert.match(out, /(?:ℹ\s*)?pass \d+/);
 });
 
 test("health buildLabel round18", { timeout: 12000 }, async t => {

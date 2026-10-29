@@ -22,7 +22,23 @@ import { dirname, join } from "node:path";
 import { readBodyLimited, decodeBase64Limited, publicErrorMessage, safeStaticPath } from "./src/security/http-utils.mjs";
 import { consentSecretSource, consentHmacSecret } from "./src/security/consent-secret.mjs";
 import { corsDenyHeaders, validateHostAndOrigin } from "./src/security/request-guard.mjs";
-import { createOperatorSession, validateOperatorSession, bindSessionOperator, sessionOperator } from "./src/security/session-auth.mjs";
+import {
+  createOperatorSession,
+  validateOperatorSession,
+  bindSessionOperator,
+  sessionOperator,
+  ensureAdminToken,
+  verifyAdminToken,
+  mintBrowserSeat,
+  validateBrowserSeat,
+  readCookie,
+  normalizeSessionRole,
+  ADMIN_TOKEN_HEADER,
+  BROWSER_SEAT_COOKIE,
+  SESSION_ROLES,
+  adminTokenPath,
+  adminTokenSourceLabel
+} from "./src/security/session-auth.mjs";
 import { ROUTE_LIMITS, checkRateLimits, checkDailyBudget, withConcurrency } from "./src/security/rate-limit.mjs";
 import { buildPmContextFromState } from "./src/pm/pm-analysis.mjs";
 import { buildRecoveryKanban, moveKanbanCard, KANBAN_COLUMNS } from "./src/pm/kanban.mjs";
@@ -491,10 +507,39 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/api/session" && req.method === "GET") {
       if (!guardRequest(req, res)) return;
       if (!(await enforceLimits(req, res, "session"))) return;
-      const issued = createOperatorSession(clientIp(req));
+      const ip = clientIp(req);
+      const expectedAdmin = await ensureAdminToken();
+      const providedAdmin = req.headers[ADMIN_TOKEN_HEADER];
+      const seatId = readCookie(req, BROWSER_SEAT_COOKIE);
+      let gate = null;
+      let role = SESSION_ROLES.OPERATOR;
+      if (verifyAdminToken(providedAdmin, expectedAdmin)) {
+        gate = "admin-token";
+        role = normalizeSessionRole(url.searchParams.get("role"));
+      } else if (seatId) {
+        const seat = validateBrowserSeat(seatId, ip);
+        if (seat.ok) gate = "browser-seat";
+      }
+      if (!gate) {
+        return send(res, 401, {
+          status: "UNAUTHORIZED",
+          reason: "ADMIN_TOKEN_REQUIRED",
+          message: "Session mint requires X-Admin-Token or a same-origin browser seat cookie from a prior HTML load."
+        });
+      }
+      const issued = createOperatorSession(ip, { role });
       if (!issued.ok) return send(res, 403, { status: "FORBIDDEN", reason: issued.reason });
-      await ledgerAppend({ actor: "system", action: "SESSION_ISSUED", detail: `loopback:${issued.clientIp}` });
-      send(res, 200, { sessionToken: issued.sessionToken, csrfToken: issued.csrfToken, expiresInSec: issued.expiresInSec });
+      await ledgerAppend({
+        actor: "system",
+        action: "SESSION_ISSUED",
+        detail: `loopback:${issued.clientIp} role:${issued.role} gate:${gate}`
+      });
+      send(res, 200, {
+        sessionToken: issued.sessionToken,
+        csrfToken: issued.csrfToken,
+        expiresInSec: issued.expiresInSec,
+        role: issued.role
+      });
       return;
     }
 
@@ -510,6 +555,9 @@ const server = http.createServer(async (req, res) => {
         modelProvider: briefProvider(),
         consentSecretSource: consentSecretSource(),
         consentSecretStrength: (consentSecretSource() === "too-short" || consentSecretSource() === "known-dev-fallback") ? "weak" : "strong",
+        adminTokenRequired: true,
+        adminTokenSource: adminTokenSourceLabel() || (process.env.FFR_ADMIN_TOKEN ? "env" : "local-token-file"),
+        adminTokenPathConfigured: Boolean(process.env.FFR_ADMIN_TOKEN_PATH || process.env.FFR_ADMIN_TOKEN),
         consentTokenTtlSec: DEFAULT_TTL_SEC,
         approvalTtlSec: Math.round(approvalTtlMs() / 1000),
         approvalTtlMaxSec: MAX_APPROVAL_TTL_SEC,
@@ -1018,7 +1066,15 @@ const server = http.createServer(async (req, res) => {
     if (!full) return send(res, 403, { error: "Forbidden" });
     const bytes = await readFile(full);
     const rel = reqPath.replace(/^\/+/, "");
-    res.writeHead(200, { ...staticHeadersFor(rel), "Content-Type": types[extname(full)] || "application/octet-stream" });
+    const headers = { ...staticHeadersFor(rel), "Content-Type": types[extname(full)] || "application/octet-stream" };
+    // Same-origin HTML navigations receive an HttpOnly browser seat so the UI can
+    // mint operator sessions without embedding the admin token in script.
+    if (/\.html$/i.test(rel) || reqPath === "/index.html") {
+      await ensureAdminToken();
+      const seat = mintBrowserSeat(clientIp(req));
+      if (seat.ok) headers["Set-Cookie"] = seat.setCookie;
+    }
+    res.writeHead(200, headers);
     res.end(bytes);
   } catch (error) {
     if (res.headersSent) return res.end();
@@ -1057,6 +1113,13 @@ async function boot() {
   }
   await verifyLedgerNow();
   setInterval(() => { verifyLedgerNow().catch(() => {}); }, LEDGER_VERIFY_INTERVAL_MS).unref();
+  await ensureAdminToken();
+  const tokenSrc = adminTokenSourceLabel();
+  if (tokenSrc === "local-token-file") {
+    console.log(`[session] admin token file ready at ${adminTokenPath()} (contents not printed; tighten ACLs via npm run harden-secret-acls)`);
+  } else {
+    console.log(`[session] admin token source=${tokenSrc} (value not printed)`);
+  }
   server.listen(port, "127.0.0.1", () => console.log(`ForgeFront Factory Resilience ${buildInfo.round} ready on http://127.0.0.1:${port}`));
 }
 

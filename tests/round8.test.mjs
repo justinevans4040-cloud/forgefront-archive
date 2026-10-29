@@ -408,7 +408,9 @@ test("M8 /api/session is rate limited and the session map is capped", { timeout:
   const s = await boot(); t.after(() => s.child.kill());
   let saw429 = false;
   for (let i = 0; i < ROUTE_LIMITS.session.perIp + 2; i++) {
-    const r = await fetch(`${s.base}/api/session`);
+    const r = await fetch(`${s.base}/api/session`, {
+      headers: { "X-Admin-Token": process.env.FFR_ADMIN_TOKEN }
+    });
     if (r.status === 429) { saw429 = true; assert.ok(r.headers.get("retry-after")); break; }
   }
   assert.equal(saw429, true);
