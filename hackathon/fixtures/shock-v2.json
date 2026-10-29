@@ -1,0 +1,24 @@
+{
+  "fixtureSchema": "independent-evaluation-v1",
+  "id": "machine-outage",
+  "synthetic": true,
+  "baseScenarioId": "certificate-hold",
+  "baseVersion": 1,
+  "resultVersion": 2,
+  "changes": [
+    {
+      "entity": "cell",
+      "id": "B",
+      "field": "availableHours",
+      "value": 24,
+      "evidenceId": "OUTAGE-1:L1"
+    }
+  ],
+  "text": "SYNTHETIC: B unavailable until elapsed hour 24; other inputs unchanged.",
+  "expectedInvalidation": [
+    "prior proposal",
+    "pending consent envelope",
+    "prior acceptance"
+  ],
+  "operationalRelease": false
+}
