@@ -1,0 +1,17 @@
+{
+  "name": "forgefront-factory-resilience-hackathon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Fresh Meta hackathon rebuild under hackathon/ (reference-only ancestry outside this folder).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "smoke:meta": "node scripts/smoke-meta.mjs",
+    "test": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:integration": "node --test tests/integration/*.test.mjs",
+    "start": "node server.mjs"
+  }
+}

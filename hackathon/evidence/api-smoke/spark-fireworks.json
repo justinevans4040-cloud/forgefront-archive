@@ -1,0 +1,17 @@
+{
+  "route": "muse-spark-open",
+  "provider": "fireworks",
+  "endpoint": "https://us.api.fireworks.ai/inference/v1/chat/completions",
+  "requestedModel": "accounts/fireworks/models/muse-spark-open",
+  "authEnv": "FIREWORKS_API_KEY",
+  "keyPresent": false,
+  "status": null,
+  "modelId": null,
+  "requestId": null,
+  "latencyMs": null,
+  "errorText": "FIREWORKS_API_KEY env var is missing",
+  "notes": [
+    "Protocol from Fireworks US-only serverless docs.",
+    "Fireworks documents accounts/fireworks/models/muse-spark-open; no muse-spark-open-1026 alias found in official docs — alias mapping to that id remains unverified."
+  ]
+}

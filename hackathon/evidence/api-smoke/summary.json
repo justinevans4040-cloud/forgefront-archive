@@ -1,0 +1,67 @@
+{
+  "nonceTask": "SMOKE_OK_b2cafdce",
+  "wonder": {
+    "route": "muse-wonder",
+    "provider": "meta-model-api",
+    "endpoint": "https://api.meta.ai/v1/responses",
+    "requestedModel": "muse-wonder-1.0",
+    "authEnv": "MUSE_API_KEY",
+    "docsAuthEnv": "MODEL_API_KEY",
+    "keyPresent": false,
+    "status": null,
+    "modelId": null,
+    "requestId": null,
+    "latencyMs": null,
+    "errorText": "MUSE_API_KEY env var is missing",
+    "notes": [
+      "Protocol from https://dev.meta.ai/docs/overview (Responses API).",
+      "Project contract reads MUSE_API_KEY; official docs show MODEL_API_KEY."
+    ]
+  },
+  "spark": {
+    "baseten": {
+      "route": "muse-spark-open",
+      "provider": "baseten",
+      "endpoint": "https://inference.baseten.co/v1/chat/completions",
+      "requestedModel": "meta-models/muse-spark-open-1026",
+      "documentedModel": "meta-models/muse-spark-open",
+      "authEnv": "BASETEN_API_KEY",
+      "keyPresent": false,
+      "status": null,
+      "modelId": null,
+      "requestId": null,
+      "latencyMs": null,
+      "errorText": "BASETEN_API_KEY env var is missing",
+      "notes": [
+        "Protocol from Baseten Model APIs Chat Completions docs.",
+        "Official published slug is meta-models/muse-spark-open; smoke requests plan id meta-models/muse-spark-open-1026."
+      ]
+    },
+    "fireworks": {
+      "route": "muse-spark-open",
+      "provider": "fireworks",
+      "endpoint": "https://us.api.fireworks.ai/inference/v1/chat/completions",
+      "requestedModel": "accounts/fireworks/models/muse-spark-open",
+      "authEnv": "FIREWORKS_API_KEY",
+      "keyPresent": false,
+      "status": null,
+      "modelId": null,
+      "requestId": null,
+      "latencyMs": null,
+      "errorText": "FIREWORKS_API_KEY env var is missing",
+      "notes": [
+        "Protocol from Fireworks US-only serverless docs.",
+        "Fireworks documents accounts/fireworks/models/muse-spark-open; no muse-spark-open-1026 alias found in official docs — alias mapping to that id remains unverified."
+      ]
+    }
+  },
+  "wonderOk": false,
+  "sparkOk": false,
+  "basetenOk": false,
+  "fireworksOk": false,
+  "fireworksAttempted": true,
+  "blockers": [
+    "BLOCKED: MUSE_API_KEY env var is missing",
+    "BLOCKED: BASETEN_API_KEY env var is missing; FIREWORKS_API_KEY env var is missing"
+  ]
+}
