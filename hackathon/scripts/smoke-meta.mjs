@@ -9,12 +9,12 @@
  *   reads MUSE_API_KEY per project contract).
  * - Spark Open / Baseten: https://docs.baseten.co/inference/model-apis/overview and
  *   https://www.baseten.co/resources/changelog/muse-spark-open-and-nemotron-35-super-vl-available-on-baseten/
- *   — POST https://inference.baseten.co/v1/chat/completions, Bearer BASETEN_API_KEY.
- *   Documented slug is meta-models/muse-spark-open; requested slug for this smoke is
- *   meta-models/muse-spark-open-1026 (hackathon plan / CV resource id).
+ *   — POST https://inference.baseten.co/v1/chat/completions, Bearer BASETEN_API_KEY,
+ *   model meta-models/muse-spark-open.
  * - Spark Open / Fireworks: https://docs.fireworks.ai/serverless/us-only-serverless —
  *   POST https://us.api.fireworks.ai/inference/v1/chat/completions, Bearer FIREWORKS_API_KEY,
- *   model accounts/fireworks/models/muse-spark-open (no -1026 alias documented).
+ *   model accounts/fireworks/models/muse-spark-open.
+ * - Wonder key: MUSE_API_KEY with MODEL_API_KEY fallback.
  */
 
 import { randomBytes } from "node:crypto";
@@ -29,11 +29,22 @@ const WONDER_URL = "https://api.meta.ai/v1/responses";
 const WONDER_MODEL = "muse-wonder-1.0";
 
 const BASETEN_URL = "https://inference.baseten.co/v1/chat/completions";
-const BASETEN_MODEL_REQUESTED = "meta-models/muse-spark-open-1026";
-const BASETEN_MODEL_DOCUMENTED = "meta-models/muse-spark-open";
+const BASETEN_MODEL = "meta-models/muse-spark-open";
 
 const FIREWORKS_URL = "https://us.api.fireworks.ai/inference/v1/chat/completions";
 const FIREWORKS_MODEL = "accounts/fireworks/models/muse-spark-open";
+
+function resolveWonderKey() {
+  const muse = process.env.MUSE_API_KEY;
+  if (muse != null && String(muse).trim() !== "") {
+    return { name: "MUSE_API_KEY", present: true, note: "MUSE_API_KEY env var is present" };
+  }
+  const model = process.env.MODEL_API_KEY;
+  if (model != null && String(model).trim() !== "") {
+    return { name: "MODEL_API_KEY", present: true, note: "MODEL_API_KEY env var is present (fallback)" };
+  }
+  return { name: "MUSE_API_KEY", present: false, note: "MUSE_API_KEY env var is missing (MODEL_API_KEY also missing)" };
+}
 
 const TIMEOUT_MS = 60_000;
 
@@ -120,13 +131,13 @@ function extractChatIdentity(body) {
 }
 
 async function smokeWonder(nonce) {
-  const key = keyPresence("MUSE_API_KEY");
+  const key = resolveWonderKey();
   const result = {
     route: "muse-wonder",
     provider: "meta-model-api",
     endpoint: WONDER_URL,
     requestedModel: WONDER_MODEL,
-    authEnv: "MUSE_API_KEY",
+    authEnv: key.name,
     docsAuthEnv: "MODEL_API_KEY",
     keyPresent: key.present,
     status: null,
@@ -136,7 +147,7 @@ async function smokeWonder(nonce) {
     errorText: null,
     notes: [
       "Protocol from https://dev.meta.ai/docs/overview (Responses API).",
-      "Project contract reads MUSE_API_KEY; official docs show MODEL_API_KEY.",
+      "Project contract reads MUSE_API_KEY with MODEL_API_KEY fallback.",
     ],
   };
 
@@ -145,10 +156,11 @@ async function smokeWonder(nonce) {
     return result;
   }
 
+  const apiKey = key.name === "MODEL_API_KEY" ? process.env.MODEL_API_KEY : process.env.MUSE_API_KEY;
   const response = await timedFetch(WONDER_URL, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${process.env.MUSE_API_KEY}`,
+      Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
@@ -176,8 +188,7 @@ async function smokeSparkBaseten(nonce) {
     route: "muse-spark-open",
     provider: "baseten",
     endpoint: BASETEN_URL,
-    requestedModel: BASETEN_MODEL_REQUESTED,
-    documentedModel: BASETEN_MODEL_DOCUMENTED,
+    requestedModel: BASETEN_MODEL,
     authEnv: "BASETEN_API_KEY",
     keyPresent: key.present,
     status: null,
@@ -187,7 +198,7 @@ async function smokeSparkBaseten(nonce) {
     errorText: null,
     notes: [
       "Protocol from Baseten Model APIs Chat Completions docs.",
-      `Official published slug is ${BASETEN_MODEL_DOCUMENTED}; smoke requests plan id ${BASETEN_MODEL_REQUESTED}.`,
+      `Requested and documented slug is ${BASETEN_MODEL}.`,
     ],
   };
 
@@ -203,7 +214,7 @@ async function smokeSparkBaseten(nonce) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: BASETEN_MODEL_REQUESTED,
+      model: BASETEN_MODEL,
       messages: [
         {
           role: "user",
@@ -240,7 +251,7 @@ async function smokeSparkFireworks(nonce) {
     errorText: null,
     notes: [
       "Protocol from Fireworks US-only serverless docs.",
-      "Fireworks documents accounts/fireworks/models/muse-spark-open; no muse-spark-open-1026 alias found in official docs — alias mapping to that id remains unverified.",
+      "Fireworks model id accounts/fireworks/models/muse-spark-open.",
     ],
   };
 
@@ -284,7 +295,7 @@ function summarize(wonder, baseten, fireworks) {
   const sparkOk = basetenOk || fireworksOk;
 
   const blockers = [];
-  if (!wonder.keyPresent) blockers.push("BLOCKED: MUSE_API_KEY env var is missing");
+  if (!wonder.keyPresent) blockers.push("BLOCKED: MUSE_API_KEY env var is missing (MODEL_API_KEY also missing)");
   else if (!wonderOk) blockers.push(`BLOCKED: Muse Wonder call failed — ${wonder.errorText || `status ${wonder.status}`}`);
 
   if (!baseten.keyPresent && !fireworks.keyPresent) {
@@ -299,12 +310,6 @@ function summarize(wonder, baseten, fireworks) {
     if (!baseten.keyPresent && fireworks.keyPresent && !fireworksOk) {
       blockers.push(`BLOCKED: Fireworks Spark Open call failed — ${fireworks.errorText || `status ${fireworks.status}`}`);
     }
-  }
-
-  if (basetenOk === false && baseten.keyPresent) {
-    blockers.push(
-      `NOTE: requested model ${BASETEN_MODEL_REQUESTED}; documented Baseten slug is ${BASETEN_MODEL_DOCUMENTED}`,
-    );
   }
 
   return {

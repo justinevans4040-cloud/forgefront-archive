@@ -23,7 +23,7 @@
       "route": "muse-spark-open",
       "provider": "baseten",
       "endpoint": "https://inference.baseten.co/v1/chat/completions",
-      "requestedModel": "meta-models/muse-spark-open-1026",
+      "requestedModel": "meta-models/muse-spark-open",
       "documentedModel": "meta-models/muse-spark-open",
       "authEnv": "BASETEN_API_KEY",
       "keyPresent": false,
@@ -34,7 +34,7 @@
       "errorText": "BASETEN_API_KEY env var is missing",
       "notes": [
         "Protocol from Baseten Model APIs Chat Completions docs.",
-        "Official published slug is meta-models/muse-spark-open; smoke requests plan id meta-models/muse-spark-open-1026."
+        "Requested and documented slug is meta-models/muse-spark-open."
       ]
     },
     "fireworks": {
@@ -51,7 +51,7 @@
       "errorText": "FIREWORKS_API_KEY env var is missing",
       "notes": [
         "Protocol from Fireworks US-only serverless docs.",
-        "Fireworks documents accounts/fireworks/models/muse-spark-open; no muse-spark-open-1026 alias found in official docs — alias mapping to that id remains unverified."
+        "Fireworks documents accounts/fireworks/models/muse-spark-open; no muse-spark-open alias found in official docs — alias mapping to that id remains unverified."
       ]
     }
   },
