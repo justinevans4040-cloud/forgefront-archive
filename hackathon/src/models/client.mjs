@@ -3,7 +3,8 @@ import { createSparkOpenClient } from "./spark-open.mjs";
 import { createWonderClient } from "./wonder.mjs";
 
 /**
- * Unified model client factory. Product AI uses Meta models only; sample is offline fallback.
+ * Unified model client factory. Product AI uses Meta models only.
+ * Sample is an explicit offline client — Wonder/Spark never auto-substitute it.
  *
  * @param {"wonder"|"spark-open"|"sample"} kind
  */

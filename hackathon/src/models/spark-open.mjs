@@ -1,44 +1,54 @@
 import {
   resolveSparkRoute,
-  SAMPLE_ROUTE,
   SPARK_BASETEN_ROUTE,
   SPARK_FIREWORKS_ROUTE,
 } from "./routes.mjs";
-import { createSampleClient } from "./sample.mjs";
 
 /**
- * Muse Spark Open client (Baseten preferred, Fireworks fallback). Sample when no key.
+ * Muse Spark Open client (explicit Baseten or Fireworks route).
+ * Missing credentials or non-allowlisted routes fail closed.
+ * Sample offline mode is a separate explicit client — never an automatic substitute.
  */
 export function createSparkOpenClient(options = {}) {
-  if(options.route && ![SPARK_BASETEN_ROUTE,SPARK_FIREWORKS_ROUTE].some(route=>route.endpoint===options.route.endpoint && route.model===options.route.model && route.provider===options.route.provider))throw new Error('Spark route must be allowlisted');
+  if (
+    options.route &&
+    ![SPARK_BASETEN_ROUTE, SPARK_FIREWORKS_ROUTE].some(
+      (route) =>
+        route.endpoint === options.route.endpoint &&
+        route.model === options.route.model &&
+        route.provider === options.route.provider,
+    )
+  ) {
+    throw new Error("Spark route must be allowlisted");
+  }
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const env = options.env || process.env;
-  const resolved =
-    options.apiKey && options.route
-      ? { route: options.route, apiKey: options.apiKey }
-      : resolveSparkRoute(env);
-  const sample = createSampleClient({ label: SAMPLE_ROUTE.label });
 
-  if (!resolved.route || !resolved.apiKey) {
-    return Object.freeze({
-      id: "spark-open",
-      mode: "sample",
-      route: SPARK_BASETEN_ROUTE,
-      sample: true,
-      label: SAMPLE_ROUTE.label,
-      async complete(request) {
-        const result = await sample.complete(request);
-        return Object.freeze({
-          ...result,
-          requestedRoute: "muse-spark-open",
-          fallbackReason:
-            "BASETEN_API_KEY/FIREWORKS_API_KEY missing; using labeled sample offline fallback",
-        });
-      },
-    });
+  let resolved;
+  if (options.route || options.apiKey !== undefined) {
+    if (!options.route || options.apiKey === undefined || String(options.apiKey || "").trim() === "") {
+      const err = new Error("Spark Open requires an allowlisted route and API key together");
+      err.code = "KEY_UNAVAILABLE";
+      err.status = 503;
+      throw err;
+    }
+    resolved = { route: options.route, apiKey: options.apiKey };
+  } else {
+    resolved = resolveSparkRoute(env);
   }
 
-  const route = [SPARK_BASETEN_ROUTE,SPARK_FIREWORKS_ROUTE].find(route=>route.endpoint===resolved.route.endpoint && route.model===resolved.route.model);
+  if (!resolved.route || !resolved.apiKey || String(resolved.apiKey).trim() === "") {
+    const err = new Error("BASETEN_API_KEY/FIREWORKS_API_KEY unavailable");
+    err.code = "KEY_UNAVAILABLE";
+    err.status = 503;
+    throw err;
+  }
+
+  const route = [SPARK_BASETEN_ROUTE, SPARK_FIREWORKS_ROUTE].find(
+    (candidate) =>
+      candidate.endpoint === resolved.route.endpoint && candidate.model === resolved.route.model,
+  );
+  if (!route) throw new Error("Spark route must be allowlisted");
   const apiKey = resolved.apiKey;
 
   return Object.freeze({

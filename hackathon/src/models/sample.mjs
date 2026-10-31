@@ -1,7 +1,8 @@
 import { SAMPLE_ROUTE } from "./routes.mjs";
 
 /**
- * Explicit offline fallback. Never presented as live inference.
+ * Explicit offline client only. Never presented as live inference and never
+ * substituted automatically when a Meta route key is missing.
  */
 export function createSampleClient(options = {}) {
   const label = options.label || SAMPLE_ROUTE.label;

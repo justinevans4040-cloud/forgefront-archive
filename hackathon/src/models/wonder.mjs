@@ -1,31 +1,19 @@
-import { resolveWonderApiKey, SAMPLE_ROUTE, WONDER_ROUTE } from "./routes.mjs";
-import { createSampleClient } from "./sample.mjs";
+import { resolveWonderApiKey, WONDER_ROUTE } from "./routes.mjs";
 
 /**
- * Muse Wonder client (Meta Model API Responses). Falls back to labeled sample when no key.
+ * Muse Wonder client (Meta Model API Responses).
+ * Missing credentials fail closed. Sample offline mode is a separate explicit client.
  */
 export function createWonderClient(options = {}) {
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const env = options.env || process.env;
   const apiKey = options.apiKey !== undefined ? options.apiKey : resolveWonderApiKey(env);
-  const sample = createSampleClient({ label: SAMPLE_ROUTE.label });
 
-  if (!apiKey) {
-    return Object.freeze({
-      id: "wonder",
-      mode: "sample",
-      route: WONDER_ROUTE,
-      sample: true,
-      label: SAMPLE_ROUTE.label,
-      async complete(request) {
-        const result = await sample.complete(request);
-        return Object.freeze({
-          ...result,
-          requestedRoute: WONDER_ROUTE.id,
-          fallbackReason: "MUSE_API_KEY/MODEL_API_KEY missing; using labeled sample offline fallback",
-        });
-      },
-    });
+  if (!apiKey || String(apiKey).trim() === "") {
+    const err = new Error("MUSE_API_KEY/MODEL_API_KEY unavailable");
+    err.code = "KEY_UNAVAILABLE";
+    err.status = 503;
+    throw err;
   }
 
   return Object.freeze({

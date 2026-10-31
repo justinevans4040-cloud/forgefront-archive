@@ -6,15 +6,13 @@ import { analyzeSnapshot } from "../../src/domain/engine.mjs";
 import { buildDemoScenarioInput, createSnapshot } from "../../src/domain/scenario.mjs";
 
 describe("Meta model clients", () => {
-  it("falls back to labeled sample when Wonder keys are missing", async () => {
-    const client = createModelClient("wonder", { env: {} });
-    assert.equal(client.mode, "sample");
-    assert.equal(client.sample, true);
-    const result = await client.complete({ prompt: "hello" });
-    assert.equal(result.sample, true);
-    assert.match(result.label, /SAMPLE/);
-    assert.match(result.text, /SAMPLE/);
-    assert.match(result.fallbackReason, /missing/);
+  it("fails closed when Wonder keys are missing instead of substituting sample", () => {
+    assert.throws(() => createModelClient("wonder", { env: {} }), /MUSE_API_KEY\/MODEL_API_KEY unavailable/);
+    assert.throws(() => createModelClient("spark-open", { env: {} }), /BASETEN_API_KEY\/FIREWORKS_API_KEY unavailable/);
+    assert.throws(
+      () => createModelClient("spark-open", { route: SPARK_BASETEN_ROUTE, apiKey: "" }),
+      /allowlisted route and API key/,
+    );
   });
 
   it("Wonder live path posts muse-wonder-1.0 with mocked fetch", async () => {
