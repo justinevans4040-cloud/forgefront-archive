@@ -1,10 +1,10 @@
 # Independent evaluation specification
 
-Status: specified, not application-tested. Requirements derive from the supplied rebuild plan. No old test count, mock or expected fixture value certifies the app. All product AI is exclusively Muse Wonder and Muse Spark Open; Codex and Cursor are build tools. Manually selected offline output permanently displays SAMPLE - OFFLINE; NO LIVE AI on screen and export.
+Status: specified, not application-tested. Requirements derive from the supplied plan. No old test count, mock or expected fixture value certifies the app. All product AI is exclusively Muse Wonder and Muse Spark Open; Manually selected offline output permanently displays SAMPLE - OFFLINE; NO LIVE AI on screen and export.
 
 The user directs work under hackathon in the current repository, differing from the plan's separate fresh repository. A branch name proves neither clean ancestry nor empty-root provenance. Resolve this release boundary before eligibility/publication claims. No publication is authorized here.
 
-Consume Cursor's authoritative API contract when available; do not invent endpoints, field mappings or error codes. Map fixtures explicitly to that contract. Keep expected-outputs.json out of production calculations. Version numbers alone are not snapshot digests. Use scenario-v1.json then shock-v2.json and compare the independently calculated oracle.
+Consume independent review's authoritative API contract when available; do not invent endpoints, field mappings or error codes. Map fixtures explicitly to that contract. Keep expected-outputs.json out of production calculations. Version numbers alone are not snapshot digests. Use scenario-v1.json then shock-v2.json and compare the independently calculated oracle.
 
 Each result records case ID, candidate identity/source manifest, isolated state identity, input digest, mode, expected/observed result, outcome, failure reason and sanitized evidence locator. Outcomes: PASS, FAIL, BLOCKED, NOT RUN. Skips never pass. Dedicated disposable state, synthetic keys and dynamic ports only; never reference/live ledgers. No secrets, cookies, auth headers or raw model dumps in evidence.
 
@@ -35,7 +35,7 @@ Say hash-chained, tamper-evident. Rollback detection needs independently retaine
 
 Model comparison: predefine the claim denominator; report supported valid claims / all factual claims, feasible selections / selection attempts, unsupported claims rejected, useful tool calls, total duration, total attempts and failures. Server rejection is not a successful grounded model claim. Report individual observations rather than small-sample rankings. Missing provider usage/cost is not reported, never zero. Mock/offline runs do not prove live capability. No live model calls were made by this task.
 
-Completion requires candidate-matched static/unit/integration/independent acceptance/browser evidence plus both identity-backed live paths. Run only scripts actually defined by Cursor; plan script names are proposals. Tests, media, rights, provenance and publication are separate gates. No runtime readiness, bonus eligibility or submission claim follows from this specification.
+Completion requires candidate-matched static/unit/integration/independent acceptance/browser evidence plus both identity-backed live paths. Run only scripts actually defined by independent review; plan script names are proposals. Tests, media, rights, provenance and publication are separate gates. No runtime readiness, bonus eligibility or submission claim follows from this specification.
 
 ## Pass-two fixture and model contract
 

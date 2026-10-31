@@ -6,7 +6,7 @@ Problem: A planner must reconcile disputed material evidence and changed machine
 
 Solution: A new synthetic recovery investigation combines immutable sources, deterministic stock/capacity calculations, bounded Meta tool use and deliberate human advisory acceptance. A second shock invalidates prior decisions. Validated source fields, visible failures and encrypted, hash-chained, tamper-evident history support inspection. Operational release is always false.
 
-Meta AI: Spark Open on explicitly selected Baseten or Fireworks gathers read-only evidence and options. Wonder on Meta Model API explains recovery tradeoffs/counterfactuals on the same contract. Structured claims are checked exactly; narrative remains unvalidated advice. Missing keys fail closed, identity is provider-reported and no automatic model/provider switch occurs. Cursor and Codex are build tools only.
+Meta AI: Spark Open on explicitly selected Baseten or Fireworks gathers read-only evidence and options. Wonder on Meta Model API explains recovery tradeoffs/counterfactuals on the same contract. Structured claims are checked exactly; narrative remains unvalidated advice. Missing keys fail closed, identity is provider-reported and no automatic model/provider switch occurs. only.
 
 Impact: Reproducible decision support in a synthetic factory scenario. No customer deployment, measured factory savings, OEM specification, production readiness or compliance certification.
 

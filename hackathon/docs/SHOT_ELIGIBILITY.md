@@ -1,6 +1,6 @@
 # Shot-to-contribution map
 
-Text-only proposal, no filmed evidence or eligibility ruling. Actual git history supplies timing/authorship; no timestamps are altered. SOURCE_MANIFEST.json identifies active source hashes; this run stays uncommitted for Cursor review.
+Text-only proposal, no filmed evidence or eligibility ruling. Actual git history supplies timing/authorship; no timestamps are altered. SOURCE_MANIFEST.json identifies active source hashes; this run stays uncommitted for independent review.
 
 - S1: public/index.html, app.mjs, guide.mjs, scripts/rehearse.mjs: new room/guided launch; browser proof.
 - S2: src/domain/scenario.mjs, evidence.mjs, engine.mjs: source inspection; independent runtime-oracle test. Planning fixtures remain separate.

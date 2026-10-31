@@ -1,3 +1,11 @@
+# Run eight reconciliation
+
+- Public hygiene: tracked text scanned for profile paths, contact coordinates and stale private-source wording; active findings corrected without deleting files or rewriting history. Evidence capture/writers redact paths and secrets. Backup/browser/local-state ignore rules prevent accidental inclusion. Public GitHub visibility is verified; historical objects can still retain earlier content.
+- Judge entry: root README routes judges into hackathon/, documents exact Meta routes and explicit Sample setup, the demo story, architecture, controls, tests, provenance and the proprietary license. CONTRIBUTING/SECURITY and issue/PR templates support review. CI is read-only, commit-pinned and credential-free, running both suites and checksum-pinned gitleaks.
+- Reproducibility: check:judge computes the local demo import/asset closure and requires every dependency to be tracked. Its negative test removes the supplied tracked set and detects missing files. Existing cold-start integration additionally launches the actual entry in fresh disposable state. No clone or pristine checkout is claimed.
+- Accessibility: real keyboard skip/login/guide/consent order, focus after login/acceptance, visible programmatic focus, specific option names, named regions, Chromium accessibility-tree control names/landmarks, ARIA targets, duplicate IDs, contrast and mobile overflow. Full live desktop/mobile flows passed; no WCAG conformance or physical-device test.
+- Freeze: final report and evidence/run8 record exact tests/scans and report mirror hashes. independent audits/includes uncommitted files and identifies the frozen candidate. Justin still owns eligibility/rights/account/form checks, filming, caption retiming, upload/link verification and actual submission. No external completion is fabricated.
+
 # Build run six: current controls and evidence
 
 This run adds a global rolling failed-login audit budget: at most twelve login_failed records in any minute across all socket identities, recovered from verified ledger history across restart. The first eleven retain hashed client identity and INVALID_CREDENTIAL; the twelfth marks GLOBAL_AUDIT_CAP_REACHED and furtherAttemptsOmitted. The marker warns that subsequent attempts may be omitted; it does not claim an exact attack count. No login failure initializes a snapshot. Continued attacks can produce capped growth over time; this is not a finite lifetime retention policy.
@@ -12,7 +20,7 @@ Tests: tests/unit/run6-controls.test.mjs, tests/unit/run6-export.test.mjs, tests
 
 # Build run four: complete plan and residual reconciliation
 
-Sources: supplied REBUILD_PLAN and WIN_PLAN, root run-three report and Cursor audit one, checked against this checkout. Current instruction governs: real repository, meta-rebuild, code under hackathon/, no commits/publication. This register covers all milestones, module/artifact proposals and gates, including remaining external work. The rebuild plan supersedes older conflicting rules/foundation assumptions; current instructions supersede proposed fresh-root creation, separate ownership and dated contribution rows.
+Sources: supplied REBUILD_PLAN and WIN_PLAN, root run-three report and independent audit one, checked against this checkout. Current instruction governs: real repository, meta-rebuild, code under hackathon/, no commits/publication. This register covers all milestones, module/artifact proposals and gates, including remaining external work. The plan supersedes older conflicting rules/foundation assumptions; current instructions supersede proposed fresh-root creation, separate ownership and dated contribution rows.
 
 ## Access and foundation
 
@@ -57,7 +65,7 @@ Sources: supplied REBUILD_PLAN and WIN_PLAN, root run-three report and Cursor au
 
 ## Final submission and optional promotion
 
-- Prepared text: project description, contributor/representative/track/evidence checklist, bonus evidence and release gates. Still unperformed: actual live form controls, final Cursor audit/frozen candidate revalidation, rights/declarations, authorized representative submission, saved receipt and reopened stored values. An uncommitted diff is not a release freeze.
+- Prepared text: project description, contributor/representative/track/evidence checklist, bonus evidence and release gates. Still unperformed: actual live form controls, final independent audit/frozen candidate revalidation, rights/declarations, authorized representative submission, saved receipt and reopened stored values. An uncommitted diff is not a release freeze.
 - WIN_PLAN social drafts remain unsent. Viral/community mechanics/timing/opt-ins require official verification before separately authorized promotion. REBUILD_PLAN's later rule reconciliation supersedes stale blanket holds. No qualification/stacking/credits guarantee, social vote/post, bought engagement or public source access claim.
 - Non-code gates cannot be closed by code: signed-in official form, applied credits, rights/license authorization, actual capture/playback, publication/access and receipt. They remain explicit external release blockers rather than fabricated local features.
 
@@ -77,11 +85,11 @@ The ordered runtime residuals are implemented and linked to tests/*/run5-* and e
 | Independent host/model alias attestation | Provider-reported identity is checked on each response; independent attestation remains external if required |
 | Old exposed-key rotation and production state custody | Do not rotate unknown owner credentials or rewrite old state. Owner secure rotation/custody review remains external |
 | Real phone/S24 interaction | Responsive browser emulation is verified; physical device remains unavailable and unverified |
-| Cursor hostile review and feature freeze | This uncommitted diff awaits Cursor audit. A freeze requires reviewed candidate identity and fresh affected checks after any audit change |
+| independent review hostile review and feature freeze | This uncommitted diff awaits independent audit. A freeze requires reviewed candidate identity and fresh affected checks after any audit change |
 | New-work, contributor, foundation eligibility and rights/license review | Contributions/source manifest/shot map are prepared. Owner and official-rule/account evidence must establish rights and eligibility; no license/eligibility certification is fabricated |
 | Capture/editor and microphone ten-second rehearsal | No audio/capture session or owner narration supplied. Must record and play back actual audio/video before claiming these gates |
 | Raw clips, exact 180-second MP4, retimed final SRT, thumbnail and media hashes | Text-only script/caption draft and VIDEO_QA exist. Actual filming/editing/full playback/probing remain external media work; no fake silent video or manufactured recording evidence |
-| Source candidate packaging and final audited reproducibility | Active source manifest plus checks support a local candidate. Final packaging/hash freeze follows Cursor audit and owner rights review; private source stays private |
+| Source candidate packaging and final audited reproducibility | Active source manifest plus checks support a local candidate. Final packaging/hash freeze follows independent audit and owner rights review; local secrets and state remain private |
 | Public source/video URLs, signed-out accessibility and required hosting | No authorized publication, upload, tunnel or public repository. Actual links and signed-out checks remain external release gates |
 | Signed-in CV fields, lengths, Indie/contributor/Representative/bonus controls | Need actual authorized form/account inspection; checklist and draft exist, unknown fields are not invented |
 | Open Weight/Agentic/Creative bonus declaration and opt-in | Actual Meta traces exist; qualification and exact form controls need official/account evidence |
@@ -90,7 +98,7 @@ The ordered runtime residuals are implemented and linked to tests/*/run5-* and e
 | Representative submission, receipt and reopened stored entry | Requires authorized actual submission and receipt/reopen evidence. No local draft or attempted upload is a receipt |
 | Link availability through judging/finals | Cannot certify future availability. Owner must retain approved published endpoints and verify during the required period |
 
-All remaining items above are external authority, hardware, account, rights, media or final-review gates. No additional unfinished runtime feature from either plan is represented as completed through prose alone. Current model behavior remains Meta-only, explicit Sample, fail-closed keys and advisory-only. The plan's media/public-source requests do not override this run's no-publication/private-code instruction.
+All remaining items above are external authority, hardware, account, rights, media or final-review gates. No additional unfinished runtime feature from either plan is represented as completed through prose alone. Current model behavior remains Meta-only, explicit Sample, fail-closed keys and advisory-only. The plan's media/public-source requests do not override the current run’s no-push instruction.
 
 
 ## Build run seven candidate controls
@@ -101,4 +109,4 @@ Provider errors stop the investigation with recorded failure, no substitute narr
 
 Reproduce locally from the repository root with `npm run demo --prefix hackathon`; authenticate using the public synthetic rehearsal token printed by that command. Configure Meta keys only through environment variables. Start the guided scenario, inspect sources, run Spark Open and Wonder, review/type acceptance, simulate the second shock, investigate/accept again, verify and export. No model starts automatically. Stop with Ctrl+C. The clean-start integration test launches this entry with a fresh temporary directory and no stored configuration; it does not claim a separate clean-checkout trial.
 
-Current-run evidence is under evidence/run7 and the root CODEX_BUILD_RUN7_REPORT.md. Automated accessibility coverage is targeted: measured visible text contrast, visible form-control names, document language, no positive tabindex, keyboard skip link and responsive overflow. It is not a complete WCAG audit or physical-phone test. Source stays private; no publication, filming or submission is claimed. Cursor must audit the uncommitted diff before an actual freeze.
+Current-run evidence is under evidence/run7 and the root CODEX_BUILD_RUN7_REPORT.md. Automated accessibility coverage is targeted: measured visible text contrast, visible form-control names, document language, no positive tabindex, keyboard skip link and responsive overflow. It is not a complete WCAG audit or physical-phone test. The source repository is public for judging as reported by the owner; filming and submission are not claimed. Independent review must audit the uncommitted diff before an actual freeze.

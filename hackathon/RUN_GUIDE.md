@@ -1,3 +1,13 @@
+# Run eight judge entry and public evidence
+
+The root README is the judge landing page. From the root run `npm run demo --prefix hackathon`, open the printed loopback URL, authenticate with the printed public synthetic rehearsal token, and explicitly select a configured Meta route. Without keys, explicitly choose SAMPLE - OFFLINE; NO LIVE AI; it does not pass the live guided gates. Ctrl+C stops the demo. No installation, build or live inference occurs automatically.
+
+Run `npm run check:judge --prefix hackathon` to check tracked public text, README command/script consistency and all required demo imports/assets against git ls-files. This is a reproducible dependency-closure check of the real tree, not a clone/pristine-checkout trial. It detects required untracked or missing demo files. New review tooling itself remains uncommitted until review includes it.
+
+Capture public diagnostics with `node hackathon/scripts/capture-evidence.mjs output.txt node --test path/to/test.mjs`. It preserves the exit code, backs up existing output, removes environment secrets and profile paths, and keeps binary screenshot bytes intact. scripts/test.mjs redacts its child output; retained smoke writers share the same redactor. This is defensive filtering, not permission to log credentials. Inspect every artifact before publication; old git history and ignored backups are not erased or sanitized by active-file edits.
+
+Accessibility verification uses the installed browser's CDP Accessibility tree and real Tab/Enter events, with no new npm dependency. Login focuses the guide heading; acceptance focuses the decision heading. Source targets and programmatic headings have visible focus. Automated checks also cover visible names, ARIA references, duplicate IDs, contrast and overflow. No WCAG conformance, assistive-technology certification or physical-phone result is claimed.
+
 # ForgeFront recovery room
 
 This app runs synthetic manufacturing recovery investigations with Muse Wonder on the Meta Model API and Muse Spark Open on explicitly selected Baseten or Fireworks routes. Models gather evidence using a tested JSON envelope protocol and a read-only dispatcher. The deterministic engine computes feasible options. Human acceptance records an advisory decision; operationalRelease is always false.
@@ -92,4 +102,7 @@ Provider errors stop the investigation with recorded failure, no substitute narr
 
 Reproduce locally from the repository root with `npm run demo --prefix hackathon`; authenticate using the public synthetic rehearsal token printed by that command. Configure Meta keys only through environment variables. Start the guided scenario, inspect sources, run Spark Open and Wonder, review/type acceptance, simulate the second shock, investigate/accept again, verify and export. No model starts automatically. Stop with Ctrl+C. The clean-start integration test launches this entry with a fresh temporary directory and no stored configuration; it does not claim a separate clean-checkout trial.
 
-Current-run evidence is under evidence/run7 and the root CODEX_BUILD_RUN7_REPORT.md. Automated accessibility coverage is targeted: measured visible text contrast, visible form-control names, document language, no positive tabindex, keyboard skip link and responsive overflow. It is not a complete WCAG audit or physical-phone test. Source stays private; no publication, filming or submission is claimed. Cursor must audit the uncommitted diff before an actual freeze.
+Current-run evidence is under evidence/run7 and the root CODEX_BUILD_RUN7_REPORT.md. Automated accessibility coverage is targeted: measured visible text contrast, visible form-control names, document language, no positive tabindex, keyboard skip link and responsive overflow. It is not a complete WCAG audit or physical-phone test. The source repository is public for judging as reported by the owner; filming and submission are not claimed. Independent review must audit the uncommitted diff before an actual freeze.
+
+
+Remote handoff note: the latest unauthenticated API and git ls-remote checks expose the baseline commit as public branch meta-hackathon-build, with submission as the default branch. Local work remains on meta-rebuild; no remote branch of that name was found. See evidence/run8/github-public.json and the root run-eight report. Confirm the intended public candidate branch when integrating the reviewed diff; no branch rename, commit or push is performed by this run.

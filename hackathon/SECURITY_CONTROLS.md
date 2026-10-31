@@ -1,4 +1,4 @@
-# Security controls map (hackathon rebuild)
+# Security controls map (Meta Hackathon build)
 
 This document maps SOC 2-style control themes to concrete code and tests in `hackathon/`.
 It does **not** claim SOC 2 certification, Type I/II attestation, production hardening, or
@@ -47,7 +47,7 @@ Meta model output (`operationalRelease` always false).
 - HttpOnly/SameSite=Strict browser cookie, CSRF and logout; direct TLS adds Secure. CLI header support remains. Named local operator/auditor roles are enforced; no enterprise directory/MFA/proxy deployment claim.
 - Session-bound async jobs retain at most 32 handles and preserve active lock. Restart drops sessions/jobs; pending review and accepted/consumed nonce history persist encrypted. Reauthentication as the original named identity is required.
 
-## Cursor audit two hardening
+## independent audit two hardening
 
 - Removed unused prior-anchor `.bak` copies that enabled truncate-and-restore rollback.
 - JSON-escape-aware redaction; weak ledger/admin secrets rejected at create time.
@@ -71,7 +71,7 @@ Only admin resets a scenario; only a named operator revokes advisory acceptance.
 
 Resumed confirmation records its new session digest separately from the original sealed review actor, plus resumedAfterRestart. Readable reports expose both without rewriting historical attribution. Admin resets can invalidate decisions, so separate reset/revoke rights are task permissions, not an anti-admin or two-person-control guarantee.
 
-## Cursor audit three hardening
+## independent audit three hardening
 
 - Failed-login ledger events no longer bootstrap `snapshot_initialized`; unauthenticated callers cannot seed scenario state (`workflow.mjs`, `audit3-hardening.test.mjs`, `run5-controls.test.mjs`).
 - Authenticated-route 120/min quota applies only after session validation on `/api/meta/*` and `/api/workflow/*`; legacy `/api/scenario` and peers keep the server 240/min ceiling (`meta-handler.mjs`, `run5-rate.test.mjs`).
@@ -88,12 +88,12 @@ Encrypted evidence packet export is now the primary UI action, available to auth
 
 Use a strong unique export passphrase; minimum length does not prove entropy. Losing it loses access. Securely provision FFR_EXPORT_PASSPHRASE and run `node hackathon/scripts/decrypt-export.mjs input.encrypted.json new-private-output.json` to produce intentional plaintext for inspection/checkpoint verification. The decoder refuses an existing output; wrong password or modified ciphertext fails authentication. Keep passphrase, decrypted packet and independently retained checkpoint secure and separate.
 
-Tests: tests/unit/run6-controls.test.mjs, tests/unit/run6-export.test.mjs, tests/integration/run6-export.test.mjs and tests/integration/run6-quota.test.mjs. Cursor audit four pinned explicit scrypt options, added clock-rollback / persist-failure / corrupt-quota startup coverage, clarified the advanced plaintext wording, and extended this control map. Current counts, scans, process cleanup and browser evidence are recorded in the root CODEX_BUILD_RUN6_REPORT.md, CURSOR_AUDIT_REPORT_4.md and evidence/run6. Prior run evidence remains historical. Meta-only providers, fail-closed keys, explicit Sample, verified ledger recovery, durable consent and separated rights remain unchanged. No SOC 2 certification. No external account, eligibility, filming, publication or submission evidence is invented.
+Tests: tests/unit/run6-controls.test.mjs, tests/unit/run6-export.test.mjs, tests/integration/run6-export.test.mjs and tests/integration/run6-quota.test.mjs. independent audit four pinned explicit scrypt options, added clock-rollback / persist-failure / corrupt-quota startup coverage, clarified the advanced plaintext wording, and extended this control map. Current counts, scans, process cleanup and browser evidence are recorded in the root CODEX_BUILD_RUN6_REPORT.md, CURSOR_AUDIT_REPORT_4.md and evidence/run6. Prior run evidence remains historical. Meta-only providers, fail-closed keys, explicit Sample, verified ledger recovery, durable consent and separated rights remain unchanged. No SOC 2 certification. No external account, eligibility, filming, publication or submission evidence is invented.
 
 
-## Build run seven / Cursor audit five controls
+## Build run seven / independent audit five controls
 
-Run seven (Codex) added shared UI/API export-passphrase strength feedback, removed automatic investigation retries, restored opening decision state on reset while retaining verified history, cold-start rehearsal coverage, and targeted accessibility/browser checks. Cursor audit five verified those claims against code and evidence, then hardened:
+Run seven (build run) added shared UI/API export-passphrase strength feedback, removed automatic investigation retries, restored opening decision state on reset while retaining verified history, cold-start rehearsal coverage, and targeted accessibility/browser checks. independent audit five verified those claims against code and evidence, then hardened:
 
 - Control-map rows above now cite `passphrase.mjs` / `export-codec.mjs`, investigation no-retry tests, reset/readiness tests, and concrete async job failure labels.
 - Decrypt remains length-only so packets created under the earlier length gate stay recoverable; new encryption rejects weak phrases server-side (`audit5-hardening.test.mjs`).
@@ -102,3 +102,25 @@ Run seven (Codex) added shared UI/API export-passphrase strength feedback, remov
 - Historical run-four “single transient retry” wording in `HACKATHON_CONTRIBUTIONS.md` is marked superseded by run seven.
 
 Evidence: `tests/unit/run7-readiness.test.mjs`, `tests/integration/run7-cold-start.test.mjs`, `tests/unit/audit5-hardening.test.mjs`, `evidence/run7/`, root `CODEX_BUILD_RUN7_REPORT.md`, `CURSOR_AUDIT_REPORT_5.md`. Targeted accessibility coverage is not a WCAG certification. No SOC 2 certification. Physical-phone filming, eligibility, form submission and public release remain owner actions.
+
+
+## Build run eight public evidence and review controls
+
+| Control theme | Implementation | Tests / evidence | Limit |
+|---|---|---|---|
+| Public artifact minimization | scripts/public-evidence.mjs shared by retained diagnostic writers; scripts/capture-evidence.mjs retains child exit code; test runner redacts output | tests/unit/run8-public-readiness.test.mjs; evidence/run8/judge-check.txt | Active text filtering, not history removal or proof that arbitrary sensitive prose is safe |
+| Reproducible judge entry | scripts/judge-check.mjs checks README scripts and tracked demo import/asset closure; cold-start test launches the real entry | run8-public-readiness; run7-cold-start | No clone/pristine-checkout claim; new review files need inclusion by independent review |
+| Least-privilege CI | Root .github/workflows/ci.yml, contents: read, commit-pinned actions, checksum-pinned gitleaks CLI; no provider secrets | run8-public-readiness CI assertions; local suites/scans | Hosted run for uncommitted diff cannot be claimed |
+| Accessible decision transitions | public/app.mjs and index.html focus/name/description changes; visible focus in style.css | scripts/browser-smoke.mjs real keyboard and CDP tree checks; evidence/run8/browser and browser-mobile | Targeted automated coverage, no WCAG conformance or physical-phone certification |
+| Public path scrub (profile / file URL / mirror names) | `scripts/judge-check.mjs` `auditPublicFiles` rejects Windows user-profile absolute paths, local file-URL drive roots, and named Desktop mirror-folder labels in tracked public text; evidence writers emit redacted/`Desktop/<role-mirror>/` relative destinations only | `tests/unit/run8-public-readiness.test.mjs` path-scrub assertions; mirror JSON under `evidence/run5`–`run8` | Internal agent instruction files (`AGENTS.md`, `.cursor/rules/`, handoff/audit reports, `FIX_LOG*`) may still name Desktop mirror folders; git history and ignored `.bak` files are not rewritten |
+| Approval-expiry regression under load | Root consent TTL uses returned `expiresAt` wait plus poll; `APPROVAL_TTL_SEC=3` leaves headroom for parallel suite load | `tests/round8.test.mjs` H1 | Wall-clock expiry remains process-local; not a distributed clock claim |
+
+## Independent audit six controls
+
+- Restored the five `assets/showcase` images on the judge-facing root README without renaming image files or adding dates.
+- Removed build-tool vendor names from README, product docs and contribution/security copy intended for judges; internal handoff/audit report filenames may retain historical names.
+- Replaced mirror destinations with relative `Desktop/<role-mirror>/…` paths (no profile path, no mirror-folder product names in evidence).
+- Stabilized the root one-second approval race under parallel `npm test` by waiting on server-returned `expiresAt`.
+- Extended public path scrub coverage and mapped the new rows above. This document is still **not** SOC 2 certification.
+
+Audit-two-through-five protections remain mandatory and unchanged: fail-closed providers and encrypted quotas, explicit-only Sample, allowlisted endpoints, verified encrypted ledger recovery/durable consent, capped failed-login events, separated roles, pinned scrypt export with strength on encrypt and compatible length-only decrypt, acknowledged plaintext and no automatic retry. This map is not SOC 2 certification.

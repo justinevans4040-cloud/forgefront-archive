@@ -43,5 +43,6 @@ Retain the independent checkpoint separately.
 8
 00:02:40,000 --> 00:03:00,000
 The packet preserves sources, model evidence
-and both decisions. Inspect the contribution inventory.
+and both decisions. Inspect the public source
+and contribution inventory.
 ForgeFront Factory Resilience: evidence before action.
