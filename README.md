@@ -1,61 +1,117 @@
+<p align="center">
+<img src="assets/showcase/factory-resilience-hero.jpg" width="100%" alt="ForgeFront Factory Resilience" />
+</p>
+
 # ForgeFront Factory Resilience
 
-A local synthetic factory disruption and recovery demonstrator by Justin Evans / ForgeFront Systems. It traces material-certificate discrepancies to scheduled jobs, compares constrained recovery plans, and records operator review. It combines a deterministic engine, optional model explanations, project planning calculations and a Command Center bridge.
+**A factory recovery room where Meta AI investigates, calculations establish feasibility, and a human records the decision.**
 
-This is an engineering demonstration, not a manufacturing release system. All factory data, costs, schedules and scenarios are synthetic or illustrative. Boeing, Lockheed Martin, Airbus, Haas, Spirit and other company names are illustrative references only: no affiliation, endorsement, customer relationship or OEM specification claim.
+A disputed material certificate can hold production while teams reconcile evidence, find substitute stock and rebuild a schedule. ForgeFront connects those steps: inspect the source discrepancy, compare three recovery plans computed from the current factory snapshot, investigate with read-only Meta model tools, and retain an inspectable decision trail. A second machine outage changes the constraints and invalidates the earlier acceptance.
 
-**Competition status: preparation only; eligibility is not established.** Imported R18 functionality is pre-event foundation work. Read [PROVENANCE.md](PROVENANCE.md) before recording or submitting a demo.
+The judge entry is the Meta Hackathon build under [`hackathon/`](hackathon/). Factory records are synthetic, costs illustrative, and every decision advisory: `operationalRelease` is always `false`. This is a local engineering demonstration. It does not control machinery or release material.
 
-## Run and test
+## Manufacturing contexts
 
-Use Node.js 24 (used for this release check) and npm. There are no declared npm dependencies.
+### Aircraft production
+
+![Commercial aircraft production](assets/showcase/commercial-production-resilience.jpg)
+
+Material and supplier issues are connected to production assignments, downstream assemblies and delivery commitments, so teams can identify affected work and evaluate where production can continue.
+
+### Mission-critical programs
+
+![Mission-critical aerospace manufacturing](assets/showcase/mission-critical-resilience.jpg)
+
+Source-linked evidence and documented decisions support investigations where material identity, production dependencies and the reasoning behind a response need to remain traceable.
+
+### Connected assembly operations
+
+![Connected aerospace assembly](assets/showcase/global-assembly-resilience.jpg)
+
+Recovery comparisons account for inventory, production orders, work cells and machine capacity, and are recomputed when a second shock changes factory constraints.
+
+### Independent shops and suppliers
+
+![Independent CNC shops and aerospace suppliers](assets/showcase/small-shop-resilience.jpg)
+
+Material investigation, CNC scheduling and recovery comparison live in the same workflow, so operators can examine affected jobs, compare material and capacity choices, and preserve the evidence behind their response.
+
+## Start the recovery room
+
+Use **Node.js 20 or later**, npm and a current browser. No npm dependencies, installation or build step are required. From the repository root:
 
 ```sh
-npm install
-npm start
-# Open http://127.0.0.1:4173
+npm run demo --prefix hackathon
 ```
 
-In a second terminal:
+Open **http://127.0.0.1:8791** and enter the public synthetic rehearsal token printed by the command. This isolated loopback demo creates fresh disposable state on each launch. Stop it with **Ctrl+C**.
+
+- **With keys:** securely provision `MUSE_API_KEY` (or `MODEL_API_KEY`) for Wonder and `BASETEN_API_KEY` or `FIREWORKS_API_KEY` for Spark Open in the server's environment, then run the same command. Select the route explicitly. No inference starts automatically.
+- **Without keys:** run the same command, open the investigation-route selector and deliberately choose **SAMPLE - OFFLINE; NO LIVE AI**. Sample exercises the local workflow but cannot satisfy the live guided-demo gates. Missing live credentials fail closed; there is no automatic Sample substitution.
+
+Both environment templates contain empty values only. The app does not auto-load `.env`. Keep real keys, tokens, export passphrases and local state out of source, logs, screenshots and issues. See the [run guide](hackathon/RUN_GUIDE.md) for persistent operation, named roles and checkpoint verification.
+
+## Three-minute demo story
+
+Actual provider latency can extend a rehearsal; the guide advances on observed state, never a timer. The [shot-by-shot runbook](hackathon/docs/DEMO_RUNBOOK.md) and [caption draft](hackathon/docs/CAPTIONS_DRAFT.srt) support filming.
+
+1. **Understand:** authenticate, start the guided synthetic scenario and inspect the certificate discrepancy and source records.
+2. **Investigate:** run Spark Open, then Wonder on the same snapshot. Compare source-validated claims, read-only tool traces, latency and explicitly unvalidated narrative.
+3. **Decide:** compare replenishment, verified substitution and split-capacity plans. Review a feasible option and type its exact acceptance phrase.
+4. **Challenge:** take a machine offline. Observe invalidated acceptance, investigate the changed snapshot and deliberately accept a revised plan.
+5. **Prove:** verify the hash-chained, tamper-evident ledger. Export an encrypted packet with a separate strong passphrase and retain its independent checkpoint separately.
+
+No filmed video or completed submission is claimed here. [Contribution disclosure](hackathon/HACKATHON_CONTRIBUTIONS.md) identifies the hackathon work and separates legacy reference code. [Plan coverage](hackathon/docs/PLAN_COVERAGE.md) and the [submission checklist](hackathon/docs/SUBMISSION_CHECKLIST.md) retain the owner-only gates.
+
+## Meta models in the product
+
+| Model | Host and exact route | Role |
+|---|---|---|
+| Muse Wonder (`muse-wonder-1.0`) | Meta Model API, `https://api.meta.ai/v1/responses` | Evidence investigation, advisory recovery narrative and counterfactual tradeoffs |
+| Muse Spark Open (`meta-models/muse-spark-open`) | Baseten, `https://inference.baseten.co/v1/chat/completions` | Bounded read-only recovery investigation |
+| Muse Spark Open (`accounts/fireworks/models/muse-spark-open`) | Fireworks, `https://us.api.fireworks.ai/inference/v1/chat/completions` | Explicit alternative Spark Open host |
+
+The hackathon product uses only these Meta routes. Deterministic calculations own quantities, feasibility, duration and illustrative cost. Claims require exact server-built evidence matches; free narrative remains visibly unvalidated. Model identity is checked against the allowlist but is provider-reported, not independent attestation. Failures retain labeled trace evidence, with no automatic retry or provider switch. See [model usage](hackathon/docs/META_MODEL_USAGE.md).
+
+```mermaid
+flowchart TD
+  UI[Browser recovery room] --> API[Loopback Node server: session, CSRF, quotas]
+  API --> Engine[Deterministic snapshot and recovery engine]
+  API --> Agent[Bounded read-only investigation]
+  Agent --> Wonder[Muse Wonder / Meta Model API]
+  Agent --> Spark[Muse Spark Open / Baseten or Fireworks]
+  Agent --> Tools[Allowlisted evidence and calculation tools]
+  Tools --> Engine
+  Agent --> Claims[Exact source claim validation]
+  Claims --> Human[Human review and typed consent]
+  Human --> Ledger[Encrypted events and HMAC anchor]
+  Ledger --> Export[Encrypted packet and independent checkpoint]
+  Engine --> UI
+  Export --> UI
+```
+
+## Security and limits
+
+[SECURITY_CONTROLS.md](hackathon/SECURITY_CONTROLS.md) maps **SOC 2-style control themes** to implementation and tests. This is **not SOC 2 certification**, an attestation, a complete accessibility audit or a production-safety claim.
+
+The demo includes session/CSRF protection, Host/Origin checks, encrypted persistent quotas that fail closed, capped failed-login auditing, separated admin/operator/auditor permissions, expiring single-use sealed consent, encrypted verified ledger recovery and pinned-scrypt AES-GCM evidence export. Advanced plaintext downloads require acknowledgement. A privileged local attacker controlling keys and all anchors remains outside the authenticity guarantee. HTTP is loopback-only; no remote transport-security claim is made. Use synthetic data only. Report vulnerabilities through [SECURITY.md](SECURITY.md).
+
+## Verify locally
 
 ```sh
+npm test --prefix hackathon
 npm test
 npm run check
+npm run check:judge --prefix hackathon
+npm run smoke:browser --prefix hackathon
 ```
 
-The server binds to loopback; `PORT` changes its port. Run from this directory. Runtime data and ledger secrets are generated locally and ignored by Git. Never publish them. Environment files are excluded; set configuration in the server process environment.
+The hackathon suite exercises deterministic arithmetic, provider allowlists, evidence rejection, consent/replay, recovery, quotas, exports and public readiness without live credentials. Root tests cover the legacy reference separately. `check:judge` audits tracked public text, README script names and the tracked demo dependency closure without cloning. Browser smoke needs local Chrome/Edge (`CHROME_PATH` overrides discovery); on Node 20 enable WebSocket with `NODE_OPTIONS=--experimental-websocket`. Add `-- --live --guided` to the browser command for the real Meta flow, and `-- --live --guided --mobile` for the mobile-width flow. Supply keys privately. Sample smoke is explicitly offline.
 
-`npm run smoke:browser` launches a supported local Chrome/Edge for the full walkthrough and creates temporary state. A skipped smoke test is not verification. Consult the publish report for checks actually performed.
+CI runs both test suites, syntax checks, judge checks and checksum-pinned gitleaks without provider secrets, using read-only permissions and commit-pinned actions. Run-eight local results and limitations are recorded in the root run-eight handoff report; hosted CI for uncommitted changes is not claimed.
 
-## Muse Spark / Meta Model API
+## Contributions and license
 
-`src/model-adapter.mjs` implements a configurable chat-completions path, bounded read-only tool calls and structured JSON output. Server-built evidence and claim checks constrain the displayed brief. Raw model prose is quarantined from the normal brief. The model cannot approve plans or set operational release.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [HACKATHON_CONTRIBUTIONS.md](hackathon/HACKATHON_CONTRIBUTIONS.md), [PROVENANCE.md](PROVENANCE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The root runtime and vendored Command Center are historical reference and are excluded from the hackathon demo.
 
-Without credentials the app uses a labeled fixture/sample explanation, not a live Meta result. For authenticated use, set `MODEL_API_KEY`, `MODEL_API_BASE` (provider-approved base without `/chat/completions`) and `MODEL_NAME` in the server environment. `MODEL_PROVIDER=muse-spark` selects that adapter; `META_BRIEF_MODE=sample` forces sample mode. An optional Ollama adapter also exists.
-
-The code's default endpoint and model ID are implementation assumptions, not independently verified Meta specifications. Confirm them against your authorized account. `npm run verify-live-model` is the separate authenticated check. No live API success is claimed for this release.
-
-## Architecture
-
-Browser (`index.html`, `src/app.mjs`) → loopback Node server (`server.mjs`) → deterministic engine and PM calculators → optional model adapter and claim screening → operator consent, mission events, Kanban and local audit storage.
-
-- Engine, scenario and machine-routing modules calculate impact and recovery plans.
-- `src/pm/` implements CPM, EVM, WSJF and Kanban calculations.
-- Claim-checker and structured brief/advisory modules validate evidence and restrict rendering.
-- Consent and security modules provide session-bound review, confirmation, nonce and request controls.
-- Audit modules store hash-chained, HMAC-anchored, tamper-evident records.
-- `src/program-bridge.mjs` and `vendor/command-center-v3/` provide the synthetic Command Center integration and pre-event reference code.
-
-## Security model and limits
-
-The implementation includes session and CSRF checks, Host/Origin validation, rate limiting, expiring two-step consent, single-use nonces, idempotency controls and a content security policy. These controls are not production certification. Keep credentials server-side and obtain a separate deployment and identity review before exposing the server publicly.
-
-The ledger is tamper-evident, not tamper-proof. An attacker controlling local storage and all signing/anchor secrets can alter the local evidence set. Independently retained export anchors provide an additional comparison point. Use synthetic documents only; exported or quarantined model text may contain untrusted input.
-
-## Provenance and rights
-
-Read [PROVENANCE.md](PROVENANCE.md), the historical [derivation table](docs/PROVENANCE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The existing proprietary [LICENSE](LICENSE) is preserved; this is not an MIT release. Vendored code and artwork require supporting rights evidence before submission.
-
-## Demo video
-
-Placeholder: add a public video URL after the eligible October 26–November 4, 2026 contribution scope is evidenced. Clearly identify original event work and pre-event foundation. Pre-event demo materials do not prove event-period development.
+The existing [LICENSE](LICENSE) is **proprietary, all rights reserved**. Public visibility allows judges to inspect the source; it does not grant an open-source license or permission to reuse it. No license grant or rights clearance is invented by this build.
