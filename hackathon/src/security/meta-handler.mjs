@@ -9,15 +9,15 @@ function equal(a, b) {
   return left.length === right.length && timingSafeEqual(left, right);
 }
 
-export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fetch } = {}) {
+export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fetch, workflow } = {}) {
   const sessions = new Map();
   let windowStart = 0;
   let requests = 0;
   return async function handle(req, res, path, guards, snapshot) {
-    if (!['/api/meta/session', '/api/meta/respond'].includes(path)) return null;
+    if (!['/api/meta/session', '/api/meta/respond'].includes(path) && !path.startsWith('/api/workflow/')) return null;
     guards.assertOrigin(req);
     if (Date.now() - windowStart > 60_000) { windowStart = Date.now(); requests = 0; }
-    if (++requests > 20) { res.setHeader('Retry-After', '60'); throw fail(429, 'Meta route rate limit exceeded'); }
+    if (++requests > 120) { res.setHeader('Retry-After', '60'); throw fail(429, 'Meta route rate limit exceeded'); }
     if (req.method !== 'POST') throw fail(405, 'POST required');
     if (path === '/api/meta/session') {
       if (!env.HACKATHON_ADMIN_TOKEN) throw fail(503, 'HACKATHON_ADMIN_TOKEN is not configured');
@@ -33,13 +33,29 @@ export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fe
     if (!session || session.expires <= Date.now()) throw fail(401, 'Valid session required');
     if (!equal(req.headers['x-csrf-token'], session.csrf)) throw fail(403, 'Valid CSRF token required');
     const body = await guards.readJson(req);
+    if(path.startsWith('/api/workflow/')) {
+      if(!workflow)throw fail(503,'Workflow requires HACKATHON_LEDGER_KEY and private state configuration');
+      const actor=req.headers['x-session-token'];
+      if(path==='/api/workflow/status')return workflow.status();
+      if(path==='/api/workflow/review')return workflow.review(body.runId,body.optionId,actor);
+      if(path==='/api/workflow/confirm')return workflow.confirm(body.nonce,body.typed,actor);
+      if(path==='/api/workflow/revoke')return workflow.revoke();
+      if(path==='/api/workflow/shock')return workflow.shock(body.cellId);
+      if(path==='/api/workflow/reset')return workflow.reset();
+      if(path==='/api/workflow/verify')return workflow.verify();
+      if(path==='/api/workflow/export')return workflow.exportPacket();
+      if(path!=='/api/workflow/investigate')throw fail(404,'Unknown workflow route');
+      if(body.provider==='sample')return workflow.investigate(createModelClient('sample'));
+    }
     if (!['wonder', 'baseten', 'fireworks'].includes(body.provider)) throw fail(400, 'Select wonder, baseten or fireworks');
-    if (typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 4000) throw fail(400, 'Prompt must contain 1 to 4000 characters');
+    if (path==='/api/meta/respond' && (typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 4000)) throw fail(400, 'Prompt must contain 1 to 4000 characters');
     const authEnv = { wonder: 'MUSE_API_KEY', baseten: 'BASETEN_API_KEY', fireworks: 'FIREWORKS_API_KEY' }[body.provider];
-    if (!env[authEnv]?.trim()) throw fail(503, `${authEnv} is unavailable`);
+    const apiKey=env[authEnv]?.trim() || (body.provider==='wonder'?env.MODEL_API_KEY?.trim():null);
+    if (!apiKey) throw fail(503, `${authEnv} is unavailable`);
     const client = body.provider === 'wonder'
-      ? createModelClient('wonder', { apiKey: env[authEnv], fetchImpl })
-      : createModelClient('spark-open', { apiKey: env[authEnv], route: body.provider === 'baseten' ? SPARK_BASETEN_ROUTE : SPARK_FIREWORKS_ROUTE, fetchImpl });
+      ? createModelClient('wonder', { apiKey, fetchImpl })
+      : createModelClient('spark-open', { apiKey, route: body.provider === 'baseten' ? SPARK_BASETEN_ROUTE : SPARK_FIREWORKS_ROUTE, fetchImpl });
+    if(path==='/api/workflow/investigate')return workflow.investigate(client);
     let result;
     try {
       result = await client.complete({ prompt: `Read-only advisory response. Synthetic scenario ${snapshot.snapshotDigest}. Never approve operational release. User request: ${body.prompt}` });

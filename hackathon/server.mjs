@@ -6,6 +6,8 @@
  */
 
 import http from "node:http";
+import { createWorkflow } from './src/workflow.mjs';
+import { join } from 'node:path';
 import { createMetaHandler } from "./src/security/meta-handler.mjs";
 import { fileURLToPath } from "node:url";
 import { ERROR_CODES } from "./src/contracts.mjs";
@@ -39,7 +41,9 @@ function sendError(res, err) {
 
 export function createApp(options = {}) {
   const guards = createRequestGuards(options.guards);
-  const handleMeta = createMetaHandler(options.models);
+  const env=options.models?.env??process.env;
+  const workflow=options.workflow??(env.HACKATHON_LEDGER_KEY?createWorkflow({directory:env.HACKATHON_STATE_DIR??join(process.cwd(),'data','hackathon'),key:env.HACKATHON_LEDGER_KEY,secrets:[env.MUSE_API_KEY,env.MODEL_API_KEY,env.BASETEN_API_KEY,env.FIREWORKS_API_KEY,env.HACKATHON_ADMIN_TOKEN,env.HACKATHON_LEDGER_KEY]}):null);
+  const handleMeta = createMetaHandler({...options.models,workflow});
   let snapshot = options.snapshot || createSnapshot(buildDemoScenarioInput());
   let tools = createToolDispatcher(snapshot);
 
