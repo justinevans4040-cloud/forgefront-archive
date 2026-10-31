@@ -1,4 +1,4 @@
-﻿# CURSOR_AUDIT_REPORT_4
+# CURSOR_AUDIT_REPORT_4
 
 Auditor: Cursor (Izzy lane). Branch: `meta-rebuild`. Repository: real `forgefront-factory-resilience` (no clone). Base: `00ba18c` (Cursor audit three inventory sync).
 
@@ -70,7 +70,7 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `f8be8c8` - Retain run-six verification evidence artifacts. (`2026-10-31 12:50:59 -0700`)
 - `2c02c57` - Record Codex run-six handoff and Cursor audit four report. (`2026-10-31 12:51:08 -0700`)
 - `9766874` - Finalize Cursor audit four commit inventory. (`2026-10-31 12:51:30 -0700`)
-- sync commit - Include the audit inventory synchronization commit.
+- `60d1266` - Include the audit inventory synchronization commit. ($ci)
 
 ## Remaining gaps (honest)
 
