@@ -1,4 +1,4 @@
-# CURSOR_AUDIT_REPORT_2
+﻿# CURSOR_AUDIT_REPORT_2
 
 Auditor: Cursor (Izzy lane). Branch: `meta-rebuild`. Repository: real `forgefront-factory-resilience` (no clone). Base: `d67d083` (Cursor audit 1 SHA record).
 
