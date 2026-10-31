@@ -12,39 +12,19 @@
       "sha256": "25048ac4df85bc536469941b9757935e5d1ccfcbe0f61ba001c9d8ac40b0d3e0"
     },
     {
-      "path": "HACKATHON_CONTRIBUTIONS.md",
-      "bytes": 13108,
-      "sha256": "50b6392f4a2a2a239c896d869e67cce9ef7b725b83e66b03a25a408c2a4461f1"
-    },
-    {
-      "path": "README.md",
-      "bytes": 5997,
-      "sha256": "0e446594002676eb3e1beb8cca32f80d64f271144adb20b3472844825f30f5e6"
-    },
-    {
-      "path": "RUN_GUIDE.md",
-      "bytes": 13511,
-      "sha256": "451e89275108753ff4671aea884691e9255e85b51aad0af1b84698a036459610"
-    },
-    {
-      "path": "SECURITY_CONTROLS.md",
-      "bytes": 12926,
-      "sha256": "b70b3157bb6883aa0e314e434ce408101624c8c8db396388a9f4ec1466cf4476"
-    },
-    {
-      "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 970,
-      "sha256": "ecf8b4ceebde68c8005347d93343cf9a64ab92332e2ca85b4ab62a7a66c3d9f5"
-    },
-    {
       "path": "docs/API_CONTRACT.md",
-      "bytes": 3642,
-      "sha256": "dfd81130477626528429e316c6f0d49067aa85d95dba846e36e6e70df156d9f5"
+      "bytes": 4579,
+      "sha256": "835d80796b14c6b7251e06403ef0f90e5706e48c2402d6527634d4f2d1de95ea"
     },
     {
       "path": "docs/ARCHITECTURE.md",
-      "bytes": 4677,
-      "sha256": "4fd6e485f347acfa4dca253f5581fed068cb36e295fd8a202ae4210ea909bd31"
+      "bytes": 8010,
+      "sha256": "e7e7ebd096cbfb3550be7f0728baeb2cbdaa1e5d160c5291f83dede1902e738f"
+    },
+    {
+      "path": "docs/CAPTIONS_DRAFT.srt",
+      "bytes": 1401,
+      "sha256": "3600942ea6b3073b2b44e07fb5fb1a155691509075a84effc7f98993e913d7fd"
     },
     {
       "path": "docs/CV_CHECKLIST.md",
@@ -53,8 +33,8 @@
     },
     {
       "path": "docs/DEMO_RUNBOOK.md",
-      "bytes": 5112,
-      "sha256": "4a7ecc043a09a310b5b1f1eaec3f8a1fd39e35ddca9ce0ea997224b88787342e"
+      "bytes": 5481,
+      "sha256": "fcb4ec2969e1fca85c323627ea9422e0271911aac404381e83782d2ec7579ec2"
     },
     {
       "path": "docs/EVAL_SPEC.md",
@@ -83,8 +63,8 @@
     },
     {
       "path": "docs/PLAN_COVERAGE.md",
-      "bytes": 14943,
-      "sha256": "075fc1cf07cc8f57f65603b4a77bbb452656aecdaebff559524dbfe61340f4aa"
+      "bytes": 18126,
+      "sha256": "c7f490ef54d82794e45d3749b6a272027637d0a94f7f1c18b2fca06c336c423a"
     },
     {
       "path": "docs/RELEASE_GATES.md",
@@ -107,6 +87,11 @@
       "sha256": "edc3f9122c4c2d5728da9165561e0f53def8fb071675d5d98da1385eb96edcd1"
     },
     {
+      "path": "docs/SUBMISSION_CHECKLIST.md",
+      "bytes": 3290,
+      "sha256": "5342174f4c4db89770a28a3af245765f08bb26b1c3a37ecb1de954d850d1c3e4"
+    },
+    {
       "path": "docs/SUBMISSION_DRAFT.md",
       "bytes": 2018,
       "sha256": "cdd193ebcad3eb397f4326fc405c3dae92eb1dd5380b4dfa3879ebb470850848"
@@ -117,14 +102,14 @@
       "sha256": "0821d75d01e5fde71909432a2f27bdde211d41b54a6426d6b34c49671ec11f44"
     },
     {
-      "path": "fixtures/CALCULATION_NOTES.md",
-      "bytes": 3080,
-      "sha256": "d952aa1252168383185f9384fe0f0b580cbae02d2d58595f9ff2eac084b7a862"
-    },
-    {
       "path": "fixtures/adversarial.json",
       "bytes": 6194,
       "sha256": "059e6265a24f54168c1c0ac4058bd0bdc35574a06c35857e7e593c76eac80100"
+    },
+    {
+      "path": "fixtures/CALCULATION_NOTES.md",
+      "bytes": 3080,
+      "sha256": "d952aa1252168383185f9384fe0f0b580cbae02d2d58595f9ff2eac084b7a862"
     },
     {
       "path": "fixtures/expected-outputs.json",
@@ -147,34 +132,54 @@
       "sha256": "4720557c501cfcb98527ceb611d9f198e4b026ffe2aeece88c06cb27d6dfd52f"
     },
     {
+      "path": "HACKATHON_CONTRIBUTIONS.md",
+      "bytes": 16564,
+      "sha256": "ba2d39da0707dd2184a3118e527d2a1a202230681c7376f082f23b659d7fe094"
+    },
+    {
       "path": "package.json",
       "bytes": 930,
       "sha256": "bff160f8dc313698f0247f2ee63ad7aba2b71b30d55b3fc1b462aa296b0d75ce"
     },
     {
       "path": "public/app.mjs",
-      "bytes": 15024,
-      "sha256": "19135d22ba493f92d7bde4b7afd8293128640578b84982ae17d5556e4763bfe4"
+      "bytes": 15707,
+      "sha256": "296d2008c25a6142defd6462be08d84dd8e4219bc9e8cde2e905c24580f010c2"
     },
     {
       "path": "public/guide.mjs",
-      "bytes": 2175,
-      "sha256": "9b7d8d7ccd4777aec7ac4d220cb8be30d44c44c6c99e5463cecaff9b9833731d"
+      "bytes": 2201,
+      "sha256": "8b9c3ae3271712f468726b136939f998abb2d9be8acc0e0346638dea82be07b9"
     },
     {
       "path": "public/index.html",
-      "bytes": 6598,
-      "sha256": "8562aac15c93ecc575742461de036d07ef4ddf79a3d93df7a16fb7785026ac65"
+      "bytes": 7210,
+      "sha256": "124d36e4be9f51c172a075e681fc844162a7b1faa126c24d77e1deadd68a2ae2"
     },
     {
       "path": "public/style.css",
-      "bytes": 7194,
-      "sha256": "48381f9bed5524ae8cd4e4624a6ddf0c82ed74a9227f1794e9176d4c077f7c19"
+      "bytes": 7544,
+      "sha256": "d00cc9b1177f23035bced2337ca578c40f37d69af64ce5bbc7bd2661653e6fbf"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6637,
+      "sha256": "ced8b8e038ddfe9dd829259637cf6b1bb471a1bba82d05c56e3bdd10673d6ff6"
+    },
+    {
+      "path": "RUN_GUIDE.md",
+      "bytes": 16855,
+      "sha256": "6b902d52dc5cfe6d8f6bb5ace6e8fa07bf6331f7bbf9640b65ce2bea4f8464ad"
     },
     {
       "path": "scripts/browser-smoke.mjs",
-      "bytes": 13129,
-      "sha256": "50c8eff1e24ef62dfd1ca9832e0c62c2d5959cc36226968819b14ae4ea85b9a8"
+      "bytes": 14047,
+      "sha256": "156bd38a75cfd3e78a81ebae9015dfeea142d8591877447067300e8a8de3300f"
+    },
+    {
+      "path": "scripts/decrypt-export.mjs",
+      "bytes": 759,
+      "sha256": "5fdfa2db9c9258d1b3ce0dd60bdd8c47af194eece5e0c98f4e06ba29d268d7eb"
     },
     {
       "path": "scripts/live-investigation.mjs",
@@ -222,9 +227,14 @@
       "sha256": "5bb55e40451495fab93cdb45efe9e79127c9a86cb68990c47b728897c3b58144"
     },
     {
+      "path": "SECURITY_CONTROLS.md",
+      "bytes": 17412,
+      "sha256": "4f35aff4ee9739971c497f4ebbbf5eb37d1b7fed4c2b7e2baff14f762ee913c4"
+    },
+    {
       "path": "server.mjs",
-      "bytes": 7907,
-      "sha256": "4ad8116ddf93451c9922512e570a5ce9a65dadbb47dd81973e593a9e15996b61"
+      "bytes": 8271,
+      "sha256": "b338c83d2f27af2f439509a78722f82a82d30bd0606c459f83e516152ac07409"
     },
     {
       "path": "src/agent/investigation.mjs",
@@ -298,13 +308,18 @@
     },
     {
       "path": "src/security/client-limit.mjs",
-      "bytes": 682,
-      "sha256": "5a2d94499c636b68ed6eddf8b8b6ec2bce874d8397c2f12df9f73334e780169f"
+      "bytes": 1936,
+      "sha256": "e004035b8e5193d9fd2cf7da44c5aa476e9b5be1c30a8baf5261203113446f02"
+    },
+    {
+      "path": "src/security/export-codec.mjs",
+      "bytes": 1869,
+      "sha256": "e3cf6c491cc9d8244d28507beead9c579315c46a1f64fa628756c288f1dfc353"
     },
     {
       "path": "src/security/meta-handler.mjs",
-      "bytes": 10602,
-      "sha256": "0e847285df631261ff0e734aa3921b2e422df5e103a860f1553ac74c10ead901"
+      "bytes": 10932,
+      "sha256": "92803e00cb35e2d748dafdb97da0d38b1e7a3cd45c895c36e47856de91558a26"
     },
     {
       "path": "src/security/migrate-state.mjs",
@@ -338,8 +353,8 @@
     },
     {
       "path": "src/workflow.mjs",
-      "bytes": 12887,
-      "sha256": "37908d659f2eeac7010eb945dc4fe574b35ad93bec591f232ad3908f3ff730cf"
+      "bytes": 13278,
+      "sha256": "db4b3496e3d899ba983079f4602f0b6384e6b289202f9a9751aca1855eadd2ba"
     },
     {
       "path": "tests/integration/launch.test.mjs",
@@ -360,6 +375,16 @@
       "path": "tests/integration/run5-controls.test.mjs",
       "bytes": 4967,
       "sha256": "c0f9ff02cbbe03f761742e40b5085fb6d2b34c1e753a3506ffcf2c967d1ad01c"
+    },
+    {
+      "path": "tests/integration/run6-export.test.mjs",
+      "bytes": 1790,
+      "sha256": "8da69f83fa23f8a25a4f91cf8744bf2637c373ac2a7342a409d2c69aa8e9c7f0"
+    },
+    {
+      "path": "tests/integration/run6-quota.test.mjs",
+      "bytes": 1088,
+      "sha256": "066c7c6376a25533762d00fabca8e72f1e3140171464e3c3383e9d2b04f06d82"
     },
     {
       "path": "tests/integration/security.test.mjs",
@@ -477,6 +502,16 @@
       "sha256": "1f377a7292cda0fd9220c3688881bfcca8acbbadaa4927d54ec1279a6f77d57b"
     },
     {
+      "path": "tests/unit/run6-controls.test.mjs",
+      "bytes": 3250,
+      "sha256": "2c1648d1cfc23fe52e03e30da911633ed074d30de0cbef4c27ecdd1c5a0e934c"
+    },
+    {
+      "path": "tests/unit/run6-export.test.mjs",
+      "bytes": 2505,
+      "sha256": "3d9536f73e21cc314608607a282331f5837250727c9af13c532992018783ab42"
+    },
+    {
       "path": "tests/unit/runtime-oracle.test.mjs",
       "bytes": 1267,
       "sha256": "83b0f03c2f4384449c36ddd98c9c6cdccd002b100e4141fdb4a2f99ef0823cc8"
@@ -500,6 +535,11 @@
       "path": "tests/unit/workflow.test.mjs",
       "bytes": 4191,
       "sha256": "3695ebc761ee2b520df051b62e14d548eabb98a264cbe9847576001de86ae2b2"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 970,
+      "sha256": "ecf8b4ceebde68c8005347d93343cf9a64ab92332e2ca85b4ab62a7a66c3d9f5"
     }
   ]
 }

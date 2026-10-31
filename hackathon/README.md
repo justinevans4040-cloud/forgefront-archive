@@ -43,11 +43,11 @@ flowchart TD
   V --> H[Human typed single-use advisory consent]
   H --> A[AES-GCM encrypted events, durable consent and HMAC anchor]
   A --> W[Encrypted forward-only write-ahead intent]
-  A --> P[Acknowledged plaintext packet/report, separate checkpoint]
+  A --> P[Passphrase-encrypted packet; acknowledged plaintext alternatives; checkpoint]
   P --> C[Independent offline checkpoint verifier]
 ```
 
-A second shock changes the digest, invalidates prior decisions and prevents stale consent. Hash-chain/HMAC integrity is checked from disk at startup, on workflow operations, periodically and on demand. AES-256-GCM encrypts local events/anchors using an HKDF domain-separated key. Independently retained checkpoints detect inconsistency with a previously trusted head; substituting both exports defeats that trust assumption. Encrypted intent recovers interrupted appends by verified forward completion, never prior-anchor rollback. Pending consent survives encrypted replay and requires the same named identity after reauthentication. Packet/report exports are plaintext behind explicit acknowledgement and must be protected by their holder.
+A second shock changes the digest, invalidates prior decisions and prevents stale consent. Hash-chain/HMAC integrity is checked from disk at startup, on workflow operations, periodically and on demand. AES-256-GCM encrypts local events/anchors using an HKDF domain-separated key. Independently retained checkpoints detect inconsistency with a previously trusted head; substituting both exports defeats that trust assumption. Encrypted intent recovers interrupted appends by verified forward completion, never prior-anchor rollback. Pending consent survives encrypted replay and requires the same named identity after reauthentication. The primary packet export uses a separate passphrase with scrypt and AES-GCM. Advanced plaintext packet/report exports require explicit acknowledgement and must be protected by their holder.
 
 ## Reproduce checks
 
@@ -59,8 +59,10 @@ node hackathon/scripts/browser-smoke.mjs --live --guided
 npm run smoke:investigation --prefix hackathon
 ```
 
-Browser checks require installed Chrome or Edge (or CHROME_PATH); they fail rather than skip. Tools use disposable state and close server/browser in finally blocks. Live commands make real requests. Run-specific test counts, live/offline browser checks, scans and remaining gates are recorded in the root CODEX_BUILD_RUN5_REPORT.md and evidence/run5. Earlier candidate evidence remains in evidence/run4; it is not a claim about a changed candidate. The independent runtime oracle is tests/unit/runtime-oracle.test.mjs; planning fixtures are not product inputs or observed results.
+Browser checks require installed Chrome or Edge (or CHROME_PATH); they fail rather than skip. Tools use disposable state and close server/browser in finally blocks. Live commands make real requests. Run-specific test counts, live/offline browser checks, scans and remaining gates are recorded in the root CODEX_BUILD_RUN6_REPORT.md and evidence/run6. Earlier candidate evidence remains in evidence/run4; it is not a claim about a changed candidate. The independent runtime oracle is tests/unit/runtime-oracle.test.mjs; planning fixtures are not product inputs or observed results.
 
 ## Submission and boundaries
 
 [Contributions](HACKATHON_CONTRIBUTIONS.md), [timed shots and captions](docs/DEMO_RUNBOOK.md), [plan coverage](docs/PLAN_COVERAGE.md), [security controls](SECURITY_CONTROLS.md), [release gates](docs/RELEASE_GATES.md) and [submission draft](docs/SUBMISSION_DRAFT.md) are text-only artifacts. Legacy root footage is excluded. No filming, publication, deployment, eligibility certification or submission receipt is claimed. Source stays private pending explicit release authorization and rights review.
+
+[Submission checklist](docs/SUBMISSION_CHECKLIST.md) separates repo evidence from owner filming/upload/form actions. [Timed caption draft](docs/CAPTIONS_DRAFT.srt) must be retimed to actual narration; no film is claimed. Normal encrypted quota counters survive restart with the same private state directory/key; disposable demo launches intentionally start fresh. Failed-login audit growth is capped globally at twelve records per minute, including an omission warning. See [security controls](SECURITY_CONTROLS.md) for trust limits.

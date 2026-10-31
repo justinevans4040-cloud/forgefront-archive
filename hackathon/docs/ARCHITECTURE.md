@@ -1,6 +1,6 @@
 # Recovery-room architecture
 
-Synthetic manufacturing data and illustrative costs only. Meta models investigate and explain; deterministic code controls feasibility. Every advisory decision keeps operationalRelease false. Current implementation evidence belongs to the root run-five report and evidence/run5; this document is not a compliance or safety certification.
+Synthetic manufacturing data and illustrative costs only. Meta models investigate and explain; deterministic code controls feasibility. Every advisory decision keeps operationalRelease false. Current implementation evidence belongs to the root run-six report and evidence/run6; this document is not a compliance or safety certification.
 
 ```mermaid
 flowchart TD
@@ -19,7 +19,9 @@ flowchart TD
   Review --> Ledger[Encrypted event chain and HMAC head anchor]
   Ledger --> Intent[Encrypted write-ahead intent: forward completion only]
   Ledger --> Replay[Restore unexpired pending consent after original-identity login]
-  Ledger --> Export[Explicitly acknowledged plaintext packet and report]
+  Ledger --> Encrypted[Separate passphrase: scrypt and AES-GCM packet]
+  Ledger --> Export[Advanced acknowledged plaintext packet and report]
+  Guard --> Quotas[Encrypted persistent quota counters; global login audit cap]
   Ledger --> Pin[Separately retained checkpoint and prefix verifier]
 ```
 
@@ -34,3 +36,15 @@ An append writes and flushes an encrypted intent, appends and flushes the encryp
 Admin alone resets scenarios; named operators alone revoke advisory acceptance. Both may investigate/review/confirm and apply shocks. Auditors inspect/verify/export but cannot mutate. This is separated rights rather than two-person confirmation. Login failures contain only a hashed direct client address and fixed reason. Quotas ignore forwarded headers; direct socket clients share limits behind NAT. Private directory ACLs and AES-GCM protect new event/anchor/intent files; plaintext exports require explicit acknowledgement. Historical backups and a privileged process/key/all-anchor attacker remain outside that guarantee.
 
 Independent planning fixtures are a different schema and scheduling model. [FIXTURE_RUNTIME_ALIGNMENT.md](FIXTURE_RUNTIME_ALIGNMENT.md) lists every material difference and identifies the runtime oracle. Neither planning expected outputs nor retained evidence drive production calculations.
+
+# Build run six: current controls and evidence
+
+This run adds a global rolling failed-login audit budget: at most twelve login_failed records in any minute across all socket identities, recovered from verified ledger history across restart. The first eleven retain hashed client identity and INVALID_CREDENTIAL; the twelfth marks GLOBAL_AUDIT_CAP_REACHED and furtherAttemptsOmitted. The marker warns that subsequent attempts may be omitted; it does not claim an exact attack count. No login failure initializes a snapshot. Continued attacks can produce capped growth over time; this is not a finite lifetime retention policy.
+
+Normal startup persists independent API 240/min, login 12/min and authenticated Meta/workflow 120/min counters in encrypted quota files before granting requests. Counters retain hashed direct socket identities, bounded map size and original window starts. Corruption/wrong key/configuration mismatch blocks startup; clock rollback conservatively extends active windows. Files use flush plus atomic replacement, with no backup rollback. An interrupted pre-rename request is not granted. Quota files are separate from the audit chain; privileged file deletion/replacement or multiple simultaneous processes sharing a directory is outside this single-process local guarantee. Sessions remain ephemeral; the isolated demo deliberately uses fresh state/key each launch. NAT clients share a socket-identity budget.
+
+Encrypted evidence packet export is now the primary UI action, available to authenticated readers including auditors. A separate 16–160 character passphrase derives a key with scrypt N=16384, r=8, p=1; fresh salt and IV protect each AES-256-GCM packet. No export passphrase is stored in the ledger or quota files. The browser clears the field on export/lock/expiry. This HTTP interface is loopback-only; no remote transport-security claim is made. Advanced plaintext JSON/Markdown downloads retain the exact API acknowledgement and PLAINTEXT EXPORT banners. Integrity checkpoints remain plaintext metadata. Historical exports/backups remain outside encryption claims.
+
+Use a strong unique export passphrase; minimum length does not prove entropy. Losing it loses access. Securely provision FFR_EXPORT_PASSPHRASE and run `node hackathon/scripts/decrypt-export.mjs input.encrypted.json new-private-output.json` to produce intentional plaintext for inspection/checkpoint verification. The decoder refuses an existing output; wrong password or modified ciphertext fails authentication. Keep passphrase, decrypted packet and independently retained checkpoint secure and separate.
+
+Tests: tests/unit/run6-controls.test.mjs, tests/unit/run6-export.test.mjs, tests/integration/run6-export.test.mjs and tests/integration/run6-quota.test.mjs. Current counts, scans, process cleanup and browser evidence are recorded in the root CODEX_BUILD_RUN6_REPORT.md and evidence/run6. Prior run evidence remains historical. Meta-only providers, fail-closed keys, explicit Sample, verified ledger recovery, durable consent and separated rights remain unchanged. No external account, eligibility, filming, publication or submission evidence is invented.
