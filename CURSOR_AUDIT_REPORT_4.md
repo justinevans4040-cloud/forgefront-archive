@@ -70,7 +70,8 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `f8be8c8` - Retain run-six verification evidence artifacts. (`2026-10-31 12:50:59 -0700`)
 - `2c02c57` - Record Codex run-six handoff and Cursor audit four report. (`2026-10-31 12:51:08 -0700`)
 - `9766874` - Finalize Cursor audit four commit inventory. (`2026-10-31 12:51:30 -0700`)
-- `60d1266` - Include the audit inventory synchronization commit. ($ci)
+- `60d1266` - Include the audit inventory synchronization commit. (`2026-10-31 12:52:27 -0700`)
+- `f4867e5` - Synchronize audit four inventory SHA list. (`2026-10-31 12:52:29 -0700`)
 
 ## Remaining gaps (honest)
 
