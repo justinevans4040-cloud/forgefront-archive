@@ -98,7 +98,12 @@ export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
   return {
     verify,
     pendingFor(session,operator){verify();return [...pending.values()].filter(e=>e.expires>now()&&e.operatorId===operator.id&&e.operatorRole===operator.role&&(e.actor===hash(session)||recoveredNonces.has(e.nonce)));},
-    recordLoginFailure(client){return append('login_failed',{clientDigest:hash(client),reason:'INVALID_CREDENTIAL',operationalRelease:false});},
+    recordLoginFailure(client){
+      // Global rolling budget, recovered from verified events: address rotation/restart cannot reset it.
+      verify();const recent=events.filter(e=>e.type==='login_failed'&&e.epochMs>now()-60000);
+      if(recent.length>=12)return {recorded:false,reason:'GLOBAL_AUDIT_CAP_REACHED'};
+      return append('login_failed',{clientDigest:hash(client),reason:recent.length===11?'GLOBAL_AUDIT_CAP_REACHED':'INVALID_CREDENTIAL',furtherAttemptsOmitted:recent.length===11,operationalRelease:false});
+    },
     recordModelCall(entry){return append('model_call',redact(entry));},
     status(){verify();return {snapshot,pendingConsents:[...pending.values()].filter(e=>e.expires>now()),analysis:analyzeSnapshot(snapshot),evidence:buildEvidenceRegistry(snapshot).list(),runs,decision,busy:active,ledger:verify(),storageProtection:{...storageProtection,encryption:'AES-256-GCM; HKDF-SHA256 domain-separated key'},synthetic:true,operationalRelease:false};},
     startInvestigation(client,actor,operator){

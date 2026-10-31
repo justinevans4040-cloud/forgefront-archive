@@ -72,10 +72,12 @@ export function createApp(options = {}) {
   const env=options.models?.env??process.env;
   const operatorSecrets=loadOperators(env).map(o=>o.token);
   const workflow=options.workflow??(env.HACKATHON_LEDGER_KEY?createWorkflow({directory:env.HACKATHON_STATE_DIR?.trim()||join(process.cwd(),'data','hackathon'),key:env.HACKATHON_LEDGER_KEY,secrets:[...operatorSecrets,env.HACKATHON_OPERATORS_JSON,env.MUSE_API_KEY,env.MODEL_API_KEY,env.BASETEN_API_KEY,env.FIREWORKS_API_KEY,env.HACKATHON_ADMIN_TOKEN,env.HACKATHON_LEDGER_KEY]}):null);
-  const handleMeta = createMetaHandler({...options.models,workflow});
+  // A configured persistent workflow has already verified its private directory and encryption key.
+  const quotaPersistence=env.HACKATHON_LEDGER_KEY?name=>({path:join(env.HACKATHON_STATE_DIR?.trim()||join(process.cwd(),'data','hackathon'),'quota-'+name+'.json'),key:env.HACKATHON_LEDGER_KEY}):undefined;
+  const handleMeta = createMetaHandler({...options.models,workflow,quotaPersistence});
   let snapshot = options.snapshot || createSnapshot(buildDemoScenarioInput());
   let tools = createToolDispatcher(snapshot);
-  const apiLimit=createClientLimiter();
+  const apiLimit=createClientLimiter({persistence:quotaPersistence?.('api')});
   let ledgerFailure=false;
   const verificationTimer=workflow?setInterval(()=>{try{workflow.verify();}catch{ledgerFailure=true;}},30000):null;
   verificationTimer?.unref();

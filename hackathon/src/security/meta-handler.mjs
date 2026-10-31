@@ -1,3 +1,4 @@
+import { encryptPacket } from './export-codec.mjs';
 import { createClientLimiter } from './client-limit.mjs';
 import { randomBytes, timingSafeEqual, createHash } from 'node:crypto';
 import { loadOperators } from './operators.mjs';
@@ -12,11 +13,11 @@ function equal(a, b) {
   return left.length === right.length && timingSafeEqual(left, right);
 }
 
-export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fetch, workflow } = {}) {
+export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fetch, workflow, quotaPersistence } = {}) {
   const accounts=loadOperators(env);
   const sessions = new Map();
-  const limit=createClientLimiter({maximum:120});
-  const loginLimit=createClientLimiter({maximum:12});
+  const limit=createClientLimiter({maximum:120,persistence:quotaPersistence?.('meta')});
+  const loginLimit=createClientLimiter({maximum:12,persistence:quotaPersistence?.('login')});
   return async function handle(req, res, path, guards, snapshot) {
     if (!path.startsWith('/api/')) return null;
     guards.assertOrigin(req);
@@ -46,7 +47,7 @@ export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fe
       const allowance=limit(req);
       if(!allowance.allowed){res.setHeader('Retry-After',String(allowance.retryAfter));throw fail(429,'Client request rate limit exceeded');}
     }
-    const readOnlyPaths=new Set(['/api/workflow/status','/api/workflow/verify','/api/workflow/export','/api/workflow/checkpoint','/api/workflow/report','/api/workflow/investigation-status','/api/scenario','/api/analysis','/api/tools','/api/tools/invoke','/api/meta/logout']);
+    const readOnlyPaths=new Set(['/api/workflow/status','/api/workflow/verify','/api/workflow/export','/api/workflow/encrypted-export','/api/workflow/checkpoint','/api/workflow/report','/api/workflow/investigation-status','/api/scenario','/api/analysis','/api/tools','/api/tools/invoke','/api/meta/logout']);
     if(session.operator.role==='auditor'&&!readOnlyPaths.has(path))throw fail(403,'Auditor role is read-only');
     if(path==='/api/workflow/reset'||path==='/api/scenario/reset-demo'){if(session.operator.role!=='admin')throw fail(403,'Scenario reset requires admin rights');}
     if(path==='/api/workflow/revoke'&&session.operator.role!=='operator')throw fail(403,'Revocation requires a named operator');
@@ -56,7 +57,7 @@ export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fe
     if(!body||typeof body!=='object'||Array.isArray(body))throw fail(400,'JSON object required');
     if(path.startsWith('/api/workflow/')) {
       const fieldsByRoute=Object.create(null);
-      Object.assign(fieldsByRoute,{status:[],review:['runId','optionId'],confirm:['nonce','typed'],revoke:[],shock:['cellId'],reset:[],verify:[],export:['acknowledgePlaintext'],checkpoint:[],report:['acknowledgePlaintext'],investigate:['provider'],'investigation-start':['provider'],'investigation-status':['jobId']});
+      Object.assign(fieldsByRoute,{status:[],review:['runId','optionId'],confirm:['nonce','typed'],revoke:[],shock:['cellId'],reset:[],verify:[],export:['acknowledgePlaintext'],'encrypted-export':['passphrase'],checkpoint:[],report:['acknowledgePlaintext'],investigate:['provider'],'investigation-start':['provider'],'investigation-status':['jobId']});
       const route=path.slice('/api/workflow/'.length);
       if(!Object.prototype.hasOwnProperty.call(fieldsByRoute,route))throw fail(404,'Unknown workflow route');
       const fields=fieldsByRoute[route];
@@ -72,6 +73,7 @@ export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fe
       if(path==='/api/workflow/shock')return workflow.shock(body.cellId,session.operator);
       if(path==='/api/workflow/reset')return workflow.reset(session.operator);
       if(path==='/api/workflow/verify')return workflow.verify();
+      if(path==='/api/workflow/encrypted-export')return encryptPacket(workflow.exportPacket(),body.passphrase);
       if(path==='/api/workflow/export')return workflow.exportPacket();
       if(path==='/api/workflow/checkpoint')return workflow.exportCheckpoint();
       if(path==='/api/workflow/report')return workflow.exportReport();
