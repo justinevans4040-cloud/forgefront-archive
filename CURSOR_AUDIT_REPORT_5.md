@@ -71,7 +71,7 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `6df914c` - Extend browser smoke for passphrase feedback, reset, timeout and accessibility. (`2026-10-31 13:34:00 -0700`)
 - `6d3a41b` - Document run-seven controls and audit-five security evidence mapping. (`2026-10-31 13:34:07 -0700`)
 - `057cdbc` - Retain run-seven verification evidence artifacts. (`2026-10-31 13:34:13 -0700`)
-- (final) Record Codex run-seven handoff and Cursor audit five report — SHA filled after this commit lands.
+- fa9312d - Record Codex run-seven handoff and Cursor audit five report. (2026-10-31 13:34:35 -0700)
 
 ## Remaining gaps (honest) — priority for next Codex run
 
