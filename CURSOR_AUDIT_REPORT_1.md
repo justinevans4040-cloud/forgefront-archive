@@ -67,7 +67,8 @@ True timestamps (no `--date` override; no amend/rebase/push):
 
 - `8e12c48` — Fail closed Meta Wonder and Spark clients when API keys are missing. (`2026-10-31 10:26:30 -0700`)
 - `02d44a8` — Sanitize unexpected API errors and timing-safe-compare ledger HMAC signatures. (`2026-10-31 10:26:36 -0700`)
-- Docs/controls/report commit SHA filled after the final commit in this series.
+- `6f618d2` — Document security controls, Cursor audit findings and keep planning artifacts. (`2026-10-31 10:26:46 -0700`)
+- Follow-up report SHA commit records this completed list without rewriting history.
 
 ## Remaining gaps (honest)
 
