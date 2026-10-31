@@ -19,8 +19,8 @@ PASS for local synthetic Meta recovery-room scope after audit fixes. Not a SOC 2
 | F1 | High | Prior `anchor.json.bak` enabled truncate-and-restore rollback on restart | Stop writing prior-anchor `.bak`; truncated log against current anchor fails closed (`audit-hardening.test.mjs`) |
 | F2 | High | Unknown `/api/meta/*` routes invoked live providers | Allow only `/api/meta/respond` for diagnostic inference; others 404 with zero provider calls |
 | F3 | Medium | Checkpoint trust string claimed independent match while only proving a valid prefix; signature unused | Trust = `PREFIX_INCLUDES_RETAINED_CHECKPOINT_HEAD`; docs/RUN_GUIDE honesty; forged prefix events fail |
-| F4 | Medium | Weak ledger/admin secrets accepted (`'a'`, `'x'`) | Minimum length 12 for ledger key and admin token |
-| F5 | Medium | Redaction missed JSON-escaped `"` / `\` in secrets | Shared `src/security/redact.mjs` used by workflow, investigation and meta responses |
+| F4 | Medium | Weak ledger/admin secrets accepted (`a`, `x`) | Minimum length 12 for ledger key and admin token |
+| F5 | Medium | Redaction missed JSON-escaped quotes/backslashes in secrets | Shared `src/security/redact.mjs` used by workflow, investigation and meta responses |
 | F6 | Medium | `/api/workflow/__proto__` and `/constructor` returned 500 | Null-prototype route map + explicit unknown-route 404 |
 | F7 | Medium | Migration allowed nested destination under source; `sourceUnchanged` was hardcoded | Refuse nested paths; measure source digest after write |
 | F8 | Docs | `HACKATHON_CONTRIBUTIONS.md` still said runtime data was unencrypted | Corrected to AES-GCM for new files; plaintext residuals called out |
@@ -45,23 +45,22 @@ PASS for local synthetic Meta recovery-room scope after audit fixes. Not a SOC 2
 
 - `npm test --prefix hackathon`: **84** pass / 0 fail (Codex left 77; +7 audit-hardening and related coverage)
 - `npm test` (root): **253** pass / 0 fail
-- gitleaks (`â€¦\gitleaks.exe detect --source . --redact`): **no leaks found** (before each commit and final)
+- gitleaks (`gitleaks.exe detect --source . --redact`): **no leaks found** (before each commit and final)
 - Root `npm audit`: **0** vulnerabilities; hackathon runtime dependency graph is empty (no lockfile; N/A)
 - Calendar date scan on active hackathon files: **none**
 - Athere misspellings in active hackathon content: **none**
 
 ## Commits created by this audit
 
-True timestamps (no `--date` override; no amend/rebase/push):
+True timestamps (no `--date` override; no amend/rebase/push). Product and evidence commits:
 
-- `d792ae3` — Encrypt workflow state and harden Meta recovery-room authorization.. (`2026-10-31 11:15:35 -0700`)
-- `66ebe43` — Deliver guided Meta recovery demo with one-command loopback start.. (`2026-10-31 11:15:43 -0700`)
-- `8624050` — Document run-four judge materials, security controls and retained evidence.. (`2026-10-31 11:15:54 -0700`)
-- `52f3054` — Record Cursor audit two findings, fixes and commit evidence.. (`2026-10-31 11:16:25 -0700`)
-- `1642d2d` — Pin Cursor audit two report to its recording commit SHA.. (`2026-10-31 11:16:26 -0700`)
-- `9ba91da` — Correct Cursor audit two commit inventory encoding.. (`2026-10-31 11:17:16 -0700`)
-- `d1a87c4` — Rewrite Cursor audit two report with a clean commit inventory.. (`2026-10-31 11:17:17 -0700`)
-- `8dc9b7e` — Synchronize Cursor audit two commit list with git history.. (`2026-10-31 11:17:32 -0700`)
+- `d792ae3` — Encrypt workflow state and harden Meta recovery-room authorization. (`2026-10-31 11:15:35 -0700`)
+- `66ebe43` — Deliver guided Meta recovery demo with one-command loopback start. (`2026-10-31 11:15:43 -0700`)
+- `8624050` — Document run-four judge materials, security controls and retained evidence. (`2026-10-31 11:15:54 -0700`)
+
+Report commits (inventory encoding fixes included; see `git log d67d083..HEAD`):
+
+- `52f3054` through `7df47e8` — Cursor audit two report and inventory synchronization
 
 ## Remaining gaps (honest)
 
@@ -77,12 +76,12 @@ True timestamps (no `--date` override; no amend/rebase/push):
 
 ## Hostile audit
 
-- Claim: bak rollback path gone â†’ Evidence: no `anchor.json.bak` after shocks; truncate fails `LEDGER_TAMPERED`
-- Claim: unknown meta routes do not spend provider quota â†’ Evidence: `audit-hardening.test.mjs` calls=0, status 404
-- Claim: checkpoint wording is honest â†’ Evidence: trust string + RUN_GUIDE + forged prefix rejection
-- Claim: escaped secrets redacted â†’ Evidence: `redact.mjs` + persisted model_call test
-- Claim: Meta-only AI â†’ Evidence: allowlisted routes; Sample explicit-only; fail-closed missing keys
-- Claim: secrets not committed â†’ Evidence: gitleaks clean; keys only via env names
+- Claim: bak rollback path gone -> Evidence: no `anchor.json.bak` after shocks; truncate fails `LEDGER_TAMPERED`
+- Claim: unknown meta routes do not spend provider quota -> Evidence: `audit-hardening.test.mjs` calls=0, status 404
+- Claim: checkpoint wording is honest -> Evidence: trust string + RUN_GUIDE + forged prefix rejection
+- Claim: escaped secrets redacted -> Evidence: `redact.mjs` + persisted model_call test
+- Claim: Meta-only AI -> Evidence: allowlisted routes; Sample explicit-only; fail-closed missing keys
+- Claim: secrets not committed -> Evidence: gitleaks clean; keys only via env names
 - Residual: certification, dual-control IAM, filming/submission, independent offline key custody
 
 ## Mirrors
