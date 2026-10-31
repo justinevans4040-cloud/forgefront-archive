@@ -68,13 +68,15 @@ PASS for local synthetic Meta recovery-room freeze-candidate scope after audit-s
 
 ## Commits created by this audit
 
-True timestamps (no `--date` override; no amend/rebase/push). SHAs filled after commit:
+True timestamps (no `--date` override; no amend/rebase/push):
 
-- (public hygiene + evidence redaction + path scrub + CI/templates)
-- (judge README showcase + contribution/security docs)
-- (UI accessibility focus + browser smoke)
-- (run-eight evidence artifacts)
-- (approval-expiry reliability + audit-six report)
+- `64aea55` - Sanitize public paths and redact evidence writers for portable judge artifacts. (`2026-10-31 14:31:44 -0700`)
+- `f1420fd` - Present a judge-facing README with showcase imagery and credential-free CI. (`2026-10-31 14:31:49 -0700`)
+- `d7611ee` - Focus guided recovery transitions and deepen keyboard accessibility checks. (`2026-10-31 14:31:58 -0700`)
+- `8d628fc` - Document run-eight public readiness and map audit-six security evidence. (`2026-10-31 14:31:58 -0700`)
+- `96ebe2d` - Retain run-eight verification evidence for public readiness review. (`2026-10-31 14:32:04 -0700`)
+- `1dc2729` - Stabilize approval-expiry under load and record run-eight audit six. (`2026-10-31 14:32:05 -0700`)
+- Inventory synchronization commit for this SHA list is recorded immediately below after creation.
 
 ## Remaining gaps (honest) — priority for next build run
 
