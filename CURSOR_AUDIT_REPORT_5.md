@@ -73,6 +73,8 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `057cdbc` - Retain run-seven verification evidence artifacts. (`2026-10-31 13:34:13 -0700`)
 - `fa9312d` - Record Codex run-seven handoff and Cursor audit five report. (`2026-10-31 13:34:35 -0700`)
 - `1bece61` - Finalize Cursor audit five commit inventory. (`2026-10-31 13:34:46 -0700`)
+- `b2e94d4` - Synchronize audit five inventory SHA list. (`2026-10-31 13:35:01 -0700`)
+- Final inventory inclusion commit follows immediately after this list is written; verify with `git log --oneline c33eca4..HEAD`.
 
 ## Remaining gaps (honest) — priority for next Codex run
 
