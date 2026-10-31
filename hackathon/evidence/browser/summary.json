@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "live": false,
+  "live": true,
   "checks": [
     "explicit authentication",
     "source inspection",

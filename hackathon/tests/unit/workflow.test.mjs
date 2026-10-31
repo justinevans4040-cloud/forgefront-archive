@@ -37,3 +37,16 @@ test('expired review and pending consent after restart are denied',async()=>{
   clock+=300001;assert.throws(()=>w.confirm(e.nonce,`APPROVE ${option}`,'s'));
   const next=createWorkflow(options);assert.throws(()=>next.confirm(e.nonce,`APPROVE ${option}`,'s'));
 });
+test('confirmation races succeed at most once and cannot resurrect after restart',async()=>{
+ const options=setup();const w=createWorkflow(options);const r=await w.investigate(model);const option=r.analysis.recovery.options.find(o=>o.feasible).optionId;const e=w.review(r.runId,option,'s');
+ const attempts=await Promise.allSettled([Promise.resolve().then(()=>w.confirm(e.nonce,`APPROVE ${option}`,'s')),Promise.resolve().then(()=>w.confirm(e.nonce,`APPROVE ${option}`,'s'))]);assert.equal(attempts.filter(r=>r.status==='fulfilled').length,1);
+ assert.throws(()=>createWorkflow(options).confirm(e.nonce,`APPROVE ${option}`,'s'));
+ w.shock('CELL-MILL-2');assert.equal(w.status().decision.status,'invalidated');
+});
+test('shock during inference records calls but rejects the stale completed proposal',async()=>{
+ const w=createWorkflow(setup());let finish;const stalled={...model,complete:()=>new Promise(resolve=>finish=resolve)};
+ const task=w.investigate(stalled);w.shock('CELL-MILL-2');finish({sample:true,text:'Offline',toolCalls:[]});await assert.rejects(task,/STALE_INVESTIGATION/);assert.equal(w.status().runs.length,0);assert.ok(w.exportPacket().events.some(e=>e.type==='model_call'));
+});
+test('reset never revives a previously successful investigation',async()=>{
+ const w=createWorkflow(setup());const r=await w.investigate(model);w.reset();assert.notEqual(w.status().snapshot.snapshotDigest,r.run.snapshotDigest);assert.throws(()=>w.review(r.runId,r.analysis.recovery.options[0].optionId,'s'));
+});

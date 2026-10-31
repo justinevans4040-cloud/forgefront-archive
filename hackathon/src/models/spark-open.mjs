@@ -10,6 +10,7 @@ import { createSampleClient } from "./sample.mjs";
  * Muse Spark Open client (Baseten preferred, Fireworks fallback). Sample when no key.
  */
 export function createSparkOpenClient(options = {}) {
+  if(options.route && ![SPARK_BASETEN_ROUTE,SPARK_FIREWORKS_ROUTE].some(route=>route.endpoint===options.route.endpoint && route.model===options.route.model && route.provider===options.route.provider))throw new Error('Spark route must be allowlisted');
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const env = options.env || process.env;
   const resolved =
@@ -37,7 +38,7 @@ export function createSparkOpenClient(options = {}) {
     });
   }
 
-  const route = resolved.route;
+  const route = [SPARK_BASETEN_ROUTE,SPARK_FIREWORKS_ROUTE].find(route=>route.endpoint===resolved.route.endpoint && route.model===resolved.route.model);
   const apiKey = resolved.apiKey;
 
   return Object.freeze({

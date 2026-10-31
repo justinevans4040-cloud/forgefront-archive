@@ -28,12 +28,15 @@ describe("server skeleton", () => {
   let app;
   let baseUrl;
   let port;
+  let auth;
+  const authenticatedFetch=(url,options={})=>fetch(url,{...options,headers:{...options.headers,...auth}});
 
   before(async () => {
-    app = createApp();
+    app = createApp({models:{env:{HACKATHON_ADMIN_TOKEN:'test-admin'}}});
     const addr = await app.listen(0, "127.0.0.1");
     port = addr.port;
     baseUrl = `http://127.0.0.1:${port}`;
+    const response=await fetch(baseUrl+'/api/meta/session',{method:'POST',headers:{Authorization:'Bearer test-admin'}});const session=await response.json();auth={'X-Session-Token':session.session,'X-CSRF-Token':session.csrf};
   });
 
   after(async () => {
@@ -58,13 +61,13 @@ describe("server skeleton", () => {
   });
 
   it("returns scenario and analysis from the live snapshot", async () => {
-    const scenarioRes = await fetch(`${baseUrl}/api/scenario`);
+    const scenarioRes = await authenticatedFetch(`${baseUrl}/api/scenario`);
     assert.equal(scenarioRes.status, 200);
     const scenario = await scenarioRes.json();
     assert.ok(scenario.snapshotDigest);
     assert.equal(scenario.label, "SYNTHETIC");
 
-    const analysisRes = await fetch(`${baseUrl}/api/analysis`);
+    const analysisRes = await authenticatedFetch(`${baseUrl}/api/analysis`);
     assert.equal(analysisRes.status, 200);
     const analysis = await analysisRes.json();
     assert.equal(analysis.snapshotDigest, scenario.snapshotDigest);
@@ -72,7 +75,7 @@ describe("server skeleton", () => {
   });
 
   it("invokes a read-only tool through the HTTP API", async () => {
-    const res = await fetch(`${baseUrl}/api/tools/invoke`, {
+    const res = await authenticatedFetch(`${baseUrl}/api/tools/invoke`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: "list_impacted_jobs", arguments: {} }),
@@ -84,7 +87,7 @@ describe("server skeleton", () => {
   });
 
   it("rejects unknown tool invocations", async () => {
-    const res = await fetch(`${baseUrl}/api/tools/invoke`, {
+    const res = await authenticatedFetch(`${baseUrl}/api/tools/invoke`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: "approve_plan", arguments: {} }),

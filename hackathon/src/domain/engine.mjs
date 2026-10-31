@@ -136,11 +136,12 @@ function computeSubstitute(snapshot, impact) {
   let remaining = unitsNeeded;
   const draws = [];
   let materialPremium = 0;
+  const remainingCapacity=new Map(snapshot.cells.map(c=>[c.cellId,c.availableHours]));
 
   for (const subId of held.substitutes) {
     const sub = materialById(snapshot, subId);
     if (!sub || sub.available <= 0) continue;
-    const cells = onlineCompatibleCells(snapshot, sub.materialId);
+    const cells = onlineCompatibleCells(snapshot, sub.materialId).map(c=>({...c,availableHours:remainingCapacity.get(c.cellId)}));
     if (!cells.length) continue;
     const take = Math.min(sub.available, remaining);
     if (take <= 0) continue;
@@ -151,6 +152,7 @@ function computeSubstitute(snapshot, impact) {
     );
     const { allocations, unmetHours } = allocateHoursAcrossCells(cells, proportionalHours);
     if (unmetHours > 0) continue;
+    for(const a of allocations)remainingCapacity.set(a.cellId,round2(remainingCapacity.get(a.cellId)-a.hours));
     const premium = round2(Math.max(0, sub.unitCostUsd - held.unitCostUsd) * take);
     materialPremium = round2(materialPremium + premium);
     const labor = round2(allocations.reduce((s, a) => s + a.costUsd, 0));
@@ -178,7 +180,8 @@ function computeSubstitute(snapshot, impact) {
     });
   }
 
-  const finishHours = round2(Math.max(...draws.map((d) => d.hours), 0));
+  const cellTotals=new Map();for(const draw of draws)for(const a of draw.cells)cellTotals.set(a.cellId,(cellTotals.get(a.cellId)||0)+a.hours);
+  const finishHours = round2(Math.max(...cellTotals.values(), 0));
   const laborCost = round2(draws.reduce((s, d) => s + d.laborCostUsd, 0));
   return optionBase(RECOVERY_OPTION_IDS.ALLOCATE_SUBSTITUTE, true, {
     impactedUnits: unitsNeeded,

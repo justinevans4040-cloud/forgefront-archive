@@ -15,6 +15,7 @@ const address=await app.listen(0);const base=`http://127.0.0.1:${address.port}`;
 const browser=spawn(binary,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+join(scratch,'browser'),'about:blank'],{stdio:'ignore',windowsHide:true});
 let ws;const errors=[];const checks=[];
 const output=new URL('../evidence/browser/',import.meta.url);mkdirSync(output,{recursive:true});
+const liveBrowser=process.env.FFR_LIVE_BROWSER==='1'||process.argv.includes('--live');
 function save(name,contents){const file=new URL(name,output);if(existsSync(file))copyFileSync(file,new URL(name+'.bak',output));writeFileSync(file,contents);}
 try{
  const portFile=join(scratch,'browser','DevToolsActivePort');await until(()=>existsSync(portFile),'browser launch',15000);const port=Number(readFileSync(portFile,'utf8').split('\n')[0]);
@@ -28,13 +29,15 @@ try{
  await value('#admin',token);await click('#login button');await until(()=>evaluate(`!document.querySelector('#room').hidden`),'authenticated room');checks.push('explicit authentication');
  await evaluate(`document.querySelector('#evidence').parentElement.open=true`);assert.ok(await evaluate(`document.querySelector('#evidence').textContent.includes('120 each')`));checks.push('source inspection');
  const runInvestigation=async provider=>{await value('#provider',provider);await click('#investigate');await until(()=>evaluate(`!document.querySelector('#investigate').disabled`),'investigation '+provider);assert.ok(await evaluate(`document.querySelector('#run-summary').textContent.includes('${provider==='sample'?'SAMPLE_COMPLETE':'MODEL_STOP'}')`));};
- await runInvestigation(process.env.FFR_LIVE_BROWSER==='1'?'wonder':'sample');checks.push('investigation');
+ await runInvestigation(liveBrowser?'wonder':'sample');checks.push('investigation');
  async function approve(){await click('[data-option="allocate_substitute"]');await until(()=>evaluate(`!document.querySelector('#consent').hidden`),'review');const phrase=await evaluate(`document.querySelector('#confirm-phrase').textContent`);await value('#typed',phrase);await click('#confirm');await until(()=>evaluate(`document.querySelector('#decision-state').textContent==='Advisory acceptance recorded'`),'acceptance');}
  await approve();checks.push('typed acceptance');
  await click('#shock');await until(()=>evaluate(`document.querySelector('#decision-state').textContent.includes('Scenario changed')`),'shock invalidation');assert.equal(await evaluate(`document.querySelector('[data-option="split_capacity"]').disabled`),true);checks.push('second shock and stale proposal rejection');
- await runInvestigation(process.env.FFR_LIVE_BROWSER==='1'?'wonder':'sample');await approve();checks.push('reinvestigation and fresh acceptance');
+ await runInvestigation(liveBrowser?'wonder':'sample');await approve();checks.push('reinvestigation and fresh acceptance');
  await click('#verify');await until(()=>evaluate(`document.querySelector('#notice').textContent.includes('Ledger verified')`),'ledger');await click('#export');await until(()=>evaluate(`document.querySelector('#notice').textContent.includes('exported')`),'export');checks.push('ledger verification and export');
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});save('desktop.png',Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})).data,'base64'));
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await delay(200);assert.equal(await evaluate('document.documentElement.scrollWidth<=window.innerWidth'),true);save('mobile.png',Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})).data,'base64'));checks.push('mobile overflow check');
- assert.deepEqual(errors,[]);save('summary.json',JSON.stringify({ok:true,live:process.env.FFR_LIVE_BROWSER==='1',checks,consoleErrors:errors},null,2));console.log(JSON.stringify({ok:true,checks,consoleErrors:errors}));
+ const login=await fetch(base+'/api/meta/session',{method:'POST',headers:{Authorization:'Bearer '+token}}).then(r=>r.json());
+ const packet=await fetch(base+'/api/workflow/export',{method:'POST',headers:{'Content-Type':'application/json','X-Session-Token':login.session,'X-CSRF-Token':login.csrf},body:'{}'}).then(r=>r.json());assert.equal(packet.decision.status,'accepted');assert.equal(packet.operationalRelease,false);assert.equal(packet.runs.length,2);assert.ok(packet.runs.every(r=>r.proposalValid));save('packet.json',JSON.stringify(packet,null,2));
+ assert.deepEqual(errors,[]);save('summary.json',JSON.stringify({ok:true,live:liveBrowser,checks,consoleErrors:errors},null,2));console.log(JSON.stringify({ok:true,checks,consoleErrors:errors}));
 }finally{ws?.close();browser.kill();await app.close();}

@@ -13,9 +13,9 @@ export const LOOP_LIMITS = Object.freeze({
  * Read-only tools only; write/approve names never dispatched.
  */
 export function createAgentLoop(options = {}) {
-  const maxTurns = options.maxTurns ?? LOOP_LIMITS.maxTurns;
-  const maxToolCalls = options.maxToolCalls ?? LOOP_LIMITS.maxToolCalls;
-  const maxWallClockMs = options.maxWallClockMs ?? LOOP_LIMITS.maxWallClockMs;
+  const maxTurns = Math.min(options.maxTurns ?? LOOP_LIMITS.maxTurns,LOOP_LIMITS.maxTurns);
+  const maxToolCalls = Math.min(options.maxToolCalls ?? LOOP_LIMITS.maxToolCalls,LOOP_LIMITS.maxToolCalls);
+  const maxWallClockMs = Math.min(options.maxWallClockMs ?? LOOP_LIMITS.maxWallClockMs,LOOP_LIMITS.maxWallClockMs);
   const now = options.now || (() => Date.now());
 
   return Object.freeze({
@@ -75,6 +75,7 @@ export function createAgentLoop(options = {}) {
         }
 
         finalText = completion.text || finalText;
+        if(now()>deadline){stopReason='WALL_CLOCK_EXCEEDED';break;}
         const calls = Array.isArray(completion.toolCalls) ? completion.toolCalls : [];
         trace.push({
           type: "model_turn",
@@ -135,7 +136,7 @@ export function createAgentLoop(options = {}) {
                 message: String(err.message || err),
               },
             };
-            if (err.code === "UNKNOWN_TOOL" || err.code === "FORBIDDEN") {
+            if (["UNKNOWN_TOOL","FORBIDDEN","TOOL_SCHEMA","CROSS_SNAPSHOT"].includes(err.code)) {
               stopReason = err.code;
             }
           }
@@ -155,7 +156,7 @@ export function createAgentLoop(options = {}) {
             content: JSON.stringify(observation),
           });
 
-          if (stopReason === "UNKNOWN_TOOL" || stopReason === "FORBIDDEN") break;
+          if (stopReason) break;
         }
 
         if (stopReason) break;

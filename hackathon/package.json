@@ -9,6 +9,10 @@
   },
   "scripts": {
     "smoke:meta": "node scripts/smoke-meta.mjs",
+    "smoke:investigation": "node scripts/live-investigation.mjs",
+    "smoke:browser": "node scripts/browser-smoke.mjs",
+    "smoke:browser:live": "node scripts/browser-smoke.mjs --live",
+    "rehearse": "node scripts/rehearse.mjs",
     "test": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
     "test:unit": "node --test tests/unit/*.test.mjs",
     "test:integration": "node --test tests/integration/*.test.mjs",

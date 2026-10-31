@@ -8,6 +8,13 @@ import {
 import { buildDemoScenarioInput, createSnapshot } from "../../src/domain/scenario.mjs";
 
 describe("calculation engine", () => {
+  it('never reuses cell capacity across substitute material draws',()=>{
+    const input=buildDemoScenarioInput();input.materials[1].onHand=40;input.materials.push({...input.materials[1],materialId:'MAT-C',onHand:30});input.materials[0].substitutes.push('MAT-C');input.cells[0].compatibleMaterials.push('MAT-C');input.cells[0].availableHours=20;input.cells[1].availableHours=0;
+    const option=()=>compareRecoveryOptions(createSnapshot(input)).options.find(o=>o.optionId==='allocate_substitute');assert.equal(option().feasible,false);input.cells[0].availableHours=40;assert.equal(option().feasible,true);assert.equal(option().finishHours,35);
+  });
+  it('rejects invalid references, duplicate IDs and inconsistent or nonfinite quantities',()=>{
+    for(const mutate of [s=>s.materials[0].held=999,s=>s.materials[0].unitCostUsd=-1,s=>s.materials[0].replenishmentHours=Infinity,s=>s.jobs[0].materialId='missing',s=>s.cells.push(s.cells[0]),s=>s.materials[1].unit='kg']){const input=buildDemoScenarioInput();mutate(input);assert.throws(()=>createSnapshot(input));}
+  });
   it('splits real production work across cells and recomputes after outage',()=>{
     const input=buildDemoScenarioInput();let option=compareRecoveryOptions(createSnapshot(input)).options.find(o=>o.optionId==='split_capacity');
     assert.equal(option.detail.allocations.length,2);assert.equal(option.finishHours,17.5);assert.equal(option.detail.allocations.reduce((n,a)=>n+a.hours,0),35);
@@ -58,6 +65,7 @@ describe("calculation engine", () => {
     input.materials[0].substitutes = [];
     input.materials[0].replenishmentHours = null;
     input.materials = [input.materials[0]];
+    input.cells=input.cells.map(c=>({...c,compatibleMaterials:c.compatibleMaterials.filter(id=>id===input.materials[0].materialId)}));
     const snapshot = createSnapshot(input);
     const recovery = compareRecoveryOptions(snapshot);
     assert.equal(recovery.feasibleCount, 0);

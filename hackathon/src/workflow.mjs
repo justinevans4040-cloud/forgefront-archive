@@ -5,14 +5,16 @@ import { createSnapshot, buildDemoScenarioInput } from './domain/scenario.mjs';
 import { analyzeSnapshot } from './domain/engine.mjs';
 import { buildEvidenceRegistry } from './domain/evidence.mjs';
 import { investigate } from './agent/investigation.mjs';
+import { protectDirectory } from './security/private-directory.mjs';
 
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const fail=message=>{throw Object.assign(new Error(message),{status:409});};
 export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
   if(!directory || !key)throw new Error('Workflow requires private state directory and HMAC key');
-  mkdirSync(directory,{recursive:true,mode:0o700});
+  const storageProtection=protectDirectory(directory);
   const log=join(directory,'events.jsonl'),anchor=join(directory,'anchor.json');
   const hmac=head=>createHmac('sha256',key).update(head).digest('hex');
+  const redact=value=>{let encoded=JSON.stringify(value);for(const secret of secrets.filter(Boolean))encoded=encoded.split(secret).join('[REDACTED]');return JSON.parse(encoded);};
   let events=[];let snapshot=createSnapshot(buildDemoScenarioInput());let runs=[];let decision={status:'none',operationalRelease:false};
   const pending=new Map();let active=false;
   function verify(){
@@ -44,10 +46,11 @@ export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
     writeFileSync(anchor,JSON.stringify({count:events.length+1,head:event.eventHash,signature:hmac(event.eventHash)}),{mode:0o600});
     events.push(event);return event;
   }
-  function currentRun(id){verify();const r=runs.find(r=>r.runId===id);if(!r||r.run.snapshotDigest!==snapshot.snapshotDigest||!r.run.ok)fail('STALE_OR_FAILED_INVESTIGATION');return r;}
+  function currentRun(id){verify();const r=runs.find(r=>r.runId===id);if(!r||r.run.snapshotDigest!==snapshot.snapshotDigest||!r.proposalValid)fail('STALE_OR_FAILED_INVESTIGATION');return r;}
   return {
     verify,
-    status(){verify();return {snapshot,analysis:analyzeSnapshot(snapshot),evidence:buildEvidenceRegistry(snapshot).list(),runs,decision,busy:active,ledger:verify(),synthetic:true,operationalRelease:false};},
+    recordModelCall(entry){return append('model_call',redact(entry));},
+    status(){verify();return {snapshot,analysis:analyzeSnapshot(snapshot),evidence:buildEvidenceRegistry(snapshot).list(),runs,decision,busy:active,ledger:verify(),storageProtection,synthetic:true,operationalRelease:false};},
     async investigate(client){
       verify();if(active)fail('INVESTIGATION_IN_PROGRESS');active=true;const bound=snapshot;
       try{const r=await investigate({snapshot:bound,client,secrets,record:async entry=>append('model_call',entry)});
@@ -57,11 +60,13 @@ export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
     },
     review(runId,optionId,session){
       const r=currentRun(runId);const option=analyzeSnapshot(snapshot).recovery.options.find(o=>o.optionId===optionId&&o.feasible);if(!option)fail('INFEASIBLE_OPTION');
-      const envelope={nonce:randomUUID(),runId,optionId,planDigest:hash(option),snapshotDigest:snapshot.snapshotDigest,actor:hash(session),expires:now()+300000,operationalRelease:false};
+      const body={nonce:randomUUID(),runId,optionId,planDigest:hash(option),snapshotDigest:snapshot.snapshotDigest,actor:hash(session),expires:now()+300000,operationalRelease:false};
+      const envelope=Object.freeze({...body,signature:hmac(hash(body))});
       append('consent_reviewed',envelope);pending.set(envelope.nonce,envelope);return envelope;
     },
     confirm(nonce,typed,session){
       verify();const e=pending.get(nonce);if(!e||e.expires<=now()||e.actor!==hash(session)||e.snapshotDigest!==snapshot.snapshotDigest||typed!==`APPROVE ${e.optionId}`)fail('INVALID_EXPIRED_OR_STALE_CONSENT');
+      const {signature,...body}=e;if(signature!==hmac(hash(body)))fail('CONSENT_SIGNATURE_INVALID');
       currentRun(e.runId);const option=analyzeSnapshot(snapshot).recovery.options.find(o=>o.optionId===e.optionId&&o.feasible);if(!option||hash(option)!==e.planDigest)fail('PLAN_CHANGED');
       const next={...e,status:'accepted',operationalRelease:false};append('decision_accepted',next);pending.delete(nonce);decision=next;return decision;
     },

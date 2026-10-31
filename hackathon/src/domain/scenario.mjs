@@ -32,6 +32,9 @@ export function createSnapshot(input) {
       assertNonEmptyString(m.unit, "material.unit");
       assertPositiveNumber(m.onHand, "material.onHand");
       assertPositiveNumber(m.held, "material.held");
+      if(m.held>m.onHand)throw new Error('material.held exceeds onHand');
+      assertPositiveNumber(m.unitCostUsd??0,'material.unitCostUsd');
+      if(m.replenishmentHours!=null)assertPositiveNumber(m.replenishmentHours,'material.replenishmentHours');
       const substitutes = Object.freeze([...(m.substitutes || [])].map(String));
       return Object.freeze({
         materialId: m.materialId,
@@ -67,6 +70,7 @@ export function createSnapshot(input) {
       assertNonEmptyString(j.materialId, "job.materialId");
       assertPositiveNumber(j.unitsRequired, "job.unitsRequired");
       assertPositiveNumber(j.hoursPerUnit, "job.hoursPerUnit");
+      if(j.dueHours!=null)assertPositiveNumber(j.dueHours,'job.dueHours');
       assertNonEmptyString(j.preferredCellId, "job.preferredCellId");
       return Object.freeze({
         jobId: j.jobId,
@@ -85,6 +89,7 @@ export function createSnapshot(input) {
       assertNonEmptyString(e.documentId, "evidence.documentId");
       assertNonEmptyString(e.recordId, "evidence.recordId");
       assertNonEmptyString(e.excerpt, "evidence.excerpt");
+      if(e.quantity){assertPositiveNumber(e.quantity.value,'evidence.quantity.value');assertNonEmptyString(e.quantity.unit,'evidence.quantity.unit');}
       return Object.freeze({
         evidenceId: e.evidenceId,
         documentId: e.documentId,
@@ -100,6 +105,12 @@ export function createSnapshot(input) {
     }),
   );
 
+  for(const [items,field]of [[materials,'materialId'],[cells,'cellId'],[jobs,'jobId'],[evidenceRecords,'evidenceId']])if(new Set(items.map(i=>i[field])).size!==items.length)throw new Error(`Duplicate ${field}`);
+  const materialMap=new Map(materials.map(m=>[m.materialId,m]));
+  if(!materialMap.has(input.incident.heldMaterialId))throw new Error('Unknown incident material');
+  for(const m of materials)for(const id of m.substitutes)if(!materialMap.has(id)||materialMap.get(id).unit!==m.unit)throw new Error('Unknown or incompatible substitute unit');
+  for(const j of jobs)if(!materialMap.has(j.materialId)||!cells.some(c=>c.cellId===j.preferredCellId))throw new Error('Unknown job material or preferred cell');
+  for(const c of cells)if(c.compatibleMaterials.some(id=>!materialMap.has(id)))throw new Error('Unknown compatible material');
   const body = {
     version: SNAPSHOT_VERSION,
     scenarioId: input.scenarioId,

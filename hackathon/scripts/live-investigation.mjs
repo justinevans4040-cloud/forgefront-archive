@@ -13,7 +13,7 @@ for(const provider of ['wonder','baseten','fireworks']){
  if(!apiKey){outcomes.push({provider,ok:false,reason:'KEY_UNAVAILABLE'});continue;}
  const client=provider==='wonder'?createModelClient('wonder',{apiKey}):createModelClient('spark-open',{apiKey,route:provider==='baseten'?SPARK_BASETEN_ROUTE:SPARK_FIREWORKS_ROUTE});
  const result=await workflow.investigate(client);
- outcomes.push({provider,ok:result.run.ok && result.run.toolCalls>=2 && result.claims.accepted.length>0,stopReason:result.run.stopReason,turns:result.run.turns,toolCalls:result.run.toolCalls,validatedClaims:result.claims.accepted.length,rejectedClaims:result.claims.rejected.length,elapsedMs:result.run.elapsedMs,runId:result.runId});
+ outcomes.push({provider,ok:result.proposalValid && result.run.toolCalls>=2 && result.claims.accepted.length>0,stopReason:result.run.stopReason,turns:result.run.turns,toolCalls:result.run.toolCalls,validatedClaims:result.claims.accepted.length,rejectedClaims:result.claims.rejected.length,elapsedMs:result.run.elapsedMs,runId:result.runId});
  console.log(JSON.stringify(outcomes.at(-1)));
 }
 const evidence=new URL('../evidence/investigation/',import.meta.url);mkdirSync(evidence,{recursive:true});

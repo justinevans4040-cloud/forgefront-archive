@@ -9,11 +9,16 @@ test('investigation dispatches multiple read-only steps and validates exact sour
   const result=await investigate({snapshot,client:client([
     {action:'tool',name:'get_incident',arguments:{}},
     {action:'tool',name:'compare_recovery_options',arguments:{}},
-    {action:'final',optionId:'allocate-substitute',claims:[{evidenceId:'ev-cert-qty',value:120,unit:'each',documentId:'doc-cert-441',recordId:'rec-cert-line-3',field:'quantity'}], narrative:'Advisory only'}
+    {action:'final',optionId:'allocate_substitute',claims:[{evidenceId:'ev-cert-qty',value:120,unit:'each',documentId:'doc-cert-441',recordId:'rec-cert-line-3',field:'quantity'}], narrative:'Advisory only'}
   ]),record:async r=>records.push(r)});
   assert.equal(result.run.toolCalls,2); assert.equal(records.length,3);
   assert.equal(result.claims.accepted.length,1);
   assert.equal(result.operationalRelease,false);
+  assert.equal(result.proposalValid,true);
+});
+test('one transient retry is logged, stays on the same model and cannot hide outages',async()=>{
+ let attempts=0;const records=[];const c=client([]);c.complete=async()=>{if(++attempts===1)throw Object.assign(new Error('HTTP failure'),{status:429});return {modelId:'verified-meta',text:'{"action":"final","claims":[]}'};};
+ const result=await investigate({snapshot,client:c,record:async r=>records.push(r)});assert.equal(attempts,2);assert.equal(records.length,2);assert.equal(records[0].failure,'MODEL_HTTP_429');assert.equal(result.proposalValid,false);
 });
 test('wrong values, units, source entities and fabricated citations are rejected',async()=>{
   const result=await investigate({snapshot,client:client([{action:'final',claims:[
@@ -21,6 +26,11 @@ test('wrong values, units, source entities and fabricated citations are rejected
     {evidenceId:'ev-cert-qty',value:120,unit:'kg'},
     {evidenceId:'invented',value:120,unit:'each'}]}])});
   assert.equal(result.claims.accepted.length,0); assert.equal(result.claims.rejected.length,3);
+});
+test('malformed claims, invented relationships and wrong source lines cannot gain validation',async()=>{
+ const exact={evidenceId:'ev-cert-qty',value:120,unit:'each',documentId:'doc-cert-441',recordId:'rec-cert-line-3',field:'quantity'};
+ const result=await investigate({snapshot,client:client([{action:'final',claims:[null,{...exact,entity:'invented-supplier-commitment'},{...exact,lineId:'L999'}]}])});
+ assert.equal(result.claims.accepted.length,0);assert.equal(result.claims.rejected.length,3);assert.equal(result.proposalValid,false);
 });
 test('unknown tools, malformed JSON and wrong returned model stop visibly',async()=>{
   const bad=await investigate({snapshot,client:client([{action:'tool',name:'approve_plan',arguments:{}}])});

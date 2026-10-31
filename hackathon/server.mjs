@@ -43,10 +43,14 @@ function sendError(res, err) {
 export function createApp(options = {}) {
   const guards = createRequestGuards(options.guards);
   const env=options.models?.env??process.env;
-  const workflow=options.workflow??(env.HACKATHON_LEDGER_KEY?createWorkflow({directory:env.HACKATHON_STATE_DIR??join(process.cwd(),'data','hackathon'),key:env.HACKATHON_LEDGER_KEY,secrets:[env.MUSE_API_KEY,env.MODEL_API_KEY,env.BASETEN_API_KEY,env.FIREWORKS_API_KEY,env.HACKATHON_ADMIN_TOKEN,env.HACKATHON_LEDGER_KEY]}):null);
+  const workflow=options.workflow??(env.HACKATHON_LEDGER_KEY?createWorkflow({directory:env.HACKATHON_STATE_DIR?.trim()||join(process.cwd(),'data','hackathon'),key:env.HACKATHON_LEDGER_KEY,secrets:[env.MUSE_API_KEY,env.MODEL_API_KEY,env.BASETEN_API_KEY,env.FIREWORKS_API_KEY,env.HACKATHON_ADMIN_TOKEN,env.HACKATHON_LEDGER_KEY]}):null);
   const handleMeta = createMetaHandler({...options.models,workflow});
   let snapshot = options.snapshot || createSnapshot(buildDemoScenarioInput());
   let tools = createToolDispatcher(snapshot);
+  let requestWindow=Date.now(),requestCount=0;
+  let ledgerFailure=false;
+  const verificationTimer=workflow?setInterval(()=>{try{workflow.verify();}catch{ledgerFailure=true;}},30000):null;
+  verificationTimer?.unref();
 
   function replaceSnapshot(next) {
     snapshot = next;
@@ -62,13 +66,20 @@ export function createApp(options = {}) {
 
       const url = new URL(req.url || "/", `http://${req.headers.host || "127.0.0.1"}`);
       const path = url.pathname;
+      if(path.startsWith('/api/')){
+        if(ledgerFailure)throw Object.assign(new Error('LEDGER_TAMPERED'),{status:409});
+        if(Date.now()-requestWindow>=60000){requestWindow=Date.now();requestCount=0;}
+        if(++requestCount>240){res.setHeader('Retry-After','60');throw Object.assign(new Error('API rate limit exceeded'),{status:429});}
+        guards.assertOrigin(req);
+      }
       const assets={'/':['index.html','text/html'],'/app.mjs':['app.mjs','text/javascript'],'/style.css':['style.css','text/css']};
       if(req.method==='GET' && assets[path]){
         const [name,type]=assets[path];const content=readFileSync(new URL('./public/'+name,import.meta.url));
         res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});res.end(content);return;
       }
       const meta = await handleMeta(req, res, path, guards, snapshot);
-      if (meta) { sendJson(res, 200, meta); return; }
+      if (meta && !meta.legacyAuthorized) { sendJson(res, 200, meta); return; }
+      if(meta?.legacyAuthorized && workflow)replaceSnapshot(workflow.status().snapshot);
 
       if (req.method === "GET" && path === "/health") {
         sendJson(res, 200, { ok: true, service: "forgefront-hackathon" });
@@ -109,7 +120,8 @@ export function createApp(options = {}) {
       }
 
       if (req.method === "POST" && path === "/api/scenario/reset-demo") {
-        replaceSnapshot(createSnapshot(buildDemoScenarioInput()));
+        if(workflow)replaceSnapshot(workflow.reset().snapshot);
+        else replaceSnapshot(createSnapshot(buildDemoScenarioInput()));
         sendJson(res, 200, {
           ok: true,
           scenarioId: snapshot.scenarioId,
@@ -136,6 +148,7 @@ export function createApp(options = {}) {
       });
     },
     close() {
+      clearInterval(verificationTimer);
       return new Promise((resolve, reject) => {
         server.close((err) => (err ? reject(err) : resolve()));
       });

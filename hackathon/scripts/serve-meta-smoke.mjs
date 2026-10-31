@@ -1,8 +1,11 @@
 import { randomBytes } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createApp } from '../server.mjs';
 const admin = process.env.HACKATHON_ADMIN_TOKEN || randomBytes(32).toString('hex');
-const app = createApp({ models: { env: { ...process.env, HACKATHON_ADMIN_TOKEN: admin } } });
+const app = createApp({ models: { env: { ...process.env, HACKATHON_ADMIN_TOKEN: admin,HACKATHON_LEDGER_KEY:randomBytes(32).toString('hex'),HACKATHON_STATE_DIR:mkdtempSync(join(tmpdir(),'ffr-diagnostic-smoke-')) } } });
 const address = await app.listen();
 const base = `http://127.0.0.1:${address.port}`;
 const login = await fetch(`${base}/api/meta/session`, { method: 'POST', headers: { Authorization: `Bearer ${admin}` } });

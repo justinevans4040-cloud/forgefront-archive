@@ -39,7 +39,7 @@ export function createRequestGuards(options = {}) {
         err.status = 403;
         throw err;
       }
-      if (!allowedHosts.has(url.hostname.toLowerCase())) {
+      if (!allowedHosts.has(url.hostname.toLowerCase()) || (req.headers.host && url.origin!==`http://${req.headers.host}`)) {
         const err = new Error("Origin not allowed");
         err.code = ERROR_CODES.FORBIDDEN;
         err.status = 403;
@@ -60,6 +60,9 @@ export function createRequestGuards(options = {}) {
         chunks.push(chunk);
       }
       if (chunks.length === 0) return {};
+      if(!/^application\/json(?:\s*;|$)/i.test(String(req.headers['content-type']||''))){
+        throw Object.assign(new Error('JSON content type required'),{code:ERROR_CODES.BAD_REQUEST,status:415});
+      }
       const raw = Buffer.concat(chunks).toString("utf8");
       try {
         return JSON.parse(raw);
