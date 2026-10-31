@@ -1,5 +1,5 @@
-import { createHash, createHmac, randomUUID } from 'node:crypto';
-import { mkdirSync, existsSync, readFileSync, writeFileSync, appendFileSync, copyFileSync } from 'node:fs';
+import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync, appendFileSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createSnapshot, buildDemoScenarioInput } from './domain/scenario.mjs';
 import { analyzeSnapshot } from './domain/engine.mjs';
@@ -9,6 +9,7 @@ import { protectDirectory } from './security/private-directory.mjs';
 
 const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const fail=message=>{throw Object.assign(new Error(message),{status:409});};
+const safeEqual=(a,b)=>{const left=Buffer.from(String(a||''));const right=Buffer.from(String(b||''));return left.length===right.length&&timingSafeEqual(left,right);};
 export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
   if(!directory || !key)throw new Error('Workflow requires private state directory and HMAC key');
   const storageProtection=protectDirectory(directory);
@@ -23,7 +24,7 @@ export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
     try{
       const disk=readFileSync(log,'utf8').trim().split('\n').filter(Boolean).map(line=>JSON.parse(line));let head='GENESIS';
       for(const event of disk){const {eventHash,...body}=event;if(body.previousHash!==head||hash(body)!==eventHash)fail('LEDGER_TAMPERED');head=eventHash;}
-      const a=JSON.parse(readFileSync(anchor,'utf8'));if(a.head!==head||a.signature!==hmac(head)||a.count!==disk.length)fail('LEDGER_TAMPERED');
+      const a=JSON.parse(readFileSync(anchor,'utf8'));if(a.head!==head||!safeEqual(a.signature,hmac(head))||a.count!==disk.length)fail('LEDGER_TAMPERED');
       if(events.length && (disk.length!==events.length||disk.at(-1)?.eventHash!==events.at(-1)?.eventHash))fail('LEDGER_TAMPERED');
       return {ok:true,count:disk.length,head,signature:a.signature};
     }catch{fail('LEDGER_TAMPERED');}
@@ -66,7 +67,7 @@ export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
     },
     confirm(nonce,typed,session){
       verify();const e=pending.get(nonce);if(!e||e.expires<=now()||e.actor!==hash(session)||e.snapshotDigest!==snapshot.snapshotDigest||typed!==`APPROVE ${e.optionId}`)fail('INVALID_EXPIRED_OR_STALE_CONSENT');
-      const {signature,...body}=e;if(signature!==hmac(hash(body)))fail('CONSENT_SIGNATURE_INVALID');
+      const {signature,...body}=e;if(!safeEqual(signature,hmac(hash(body))))fail('CONSENT_SIGNATURE_INVALID');
       currentRun(e.runId);const option=analyzeSnapshot(snapshot).recovery.options.find(o=>o.optionId===e.optionId&&o.feasible);if(!option||hash(option)!==e.planDigest)fail('PLAN_CHANGED');
       const next={...e,status:'accepted',operationalRelease:false};append('decision_accepted',next);pending.delete(nonce);decision=next;return decision;
     },

@@ -30,12 +30,37 @@ function sendJson(res, status, body) {
   res.end(payload);
 }
 
-function sendError(res, err) {
-  const status = err.status || (err.code === ERROR_CODES.NOT_FOUND ? 404 : 400);
+const STATUS_BY_CODE = Object.freeze({
+  [ERROR_CODES.BAD_REQUEST]: 400,
+  [ERROR_CODES.UNAUTHORIZED]: 401,
+  [ERROR_CODES.FORBIDDEN]: 403,
+  [ERROR_CODES.NOT_FOUND]: 404,
+  [ERROR_CODES.CONFLICT]: 409,
+  [ERROR_CODES.RATE_LIMITED]: 429,
+  [ERROR_CODES.VALIDATION]: 400,
+  [ERROR_CODES.INFEASIBLE]: 409,
+  [ERROR_CODES.CROSS_SNAPSHOT]: 409,
+  [ERROR_CODES.UNKNOWN_TOOL]: 400,
+  [ERROR_CODES.TOOL_SCHEMA]: 400,
+  [ERROR_CODES.INTERNAL]: 500,
+});
+
+export function sendError(res, err) {
+  const knownCode = err?.code && Object.values(ERROR_CODES).includes(err.code) ? err.code : null;
+  const intentional = Number.isInteger(err?.status) || Boolean(knownCode);
+  const status = Number.isInteger(err?.status)
+    ? err.status
+    : knownCode
+      ? STATUS_BY_CODE[knownCode]
+      : 500;
+  const message =
+    intentional && typeof err.message === "string" && err.message.length > 0 && err.message.length <= 180
+      ? err.message
+      : "request failed";
   sendJson(res, status, {
     error: {
-      code: err.code || ERROR_CODES.INTERNAL,
-      message: err.message || "request failed",
+      code: knownCode || ERROR_CODES.INTERNAL,
+      message,
     },
   });
 }

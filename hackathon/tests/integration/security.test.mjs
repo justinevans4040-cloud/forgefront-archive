@@ -17,3 +17,18 @@ test('API attempts are rate limited with Retry-After',async()=>{
  const app=createApp({models:{env:{}}});const a=await app.listen(0);const base=`http://127.0.0.1:${a.port}`;
  try{let response;for(let i=0;i<245;i++)response=await fetch(base+'/api/scenario');assert.equal(response.status,429);assert.ok(response.headers.get('Retry-After'));}finally{await app.close();}
 });
+test('live Meta routes fail closed without keys and never return sample bodies',async()=>{
+ const {mkdtempSync}=await import('node:fs');const {tmpdir}=await import('node:os');const {join}=await import('node:path');
+ const app=createApp({models:{env:{HACKATHON_ADMIN_TOKEN:'test-admin',HACKATHON_LEDGER_KEY:'test-ledger',HACKATHON_STATE_DIR:mkdtempSync(join(tmpdir(),'ffr-sec-'))}}});
+ const a=await app.listen(0);const base=`http://127.0.0.1:${a.port}`;
+ try{
+  const login=await fetch(base+'/api/meta/session',{method:'POST',headers:{Authorization:'Bearer test-admin'}});const s=await login.json();
+  const headers={'Content-Type':'application/json','X-Session-Token':s.session,'X-CSRF-Token':s.csrf};
+  for(const provider of ['wonder','baseten','fireworks']){
+   const missing=await fetch(base+'/api/workflow/investigate',{method:'POST',headers,body:JSON.stringify({provider})});
+   assert.equal(missing.status,503);const missingBody=await missing.json();
+   assert.match(missingBody.error.message,/API_KEY/);
+   assert.equal(missingBody.sample,undefined);assert.equal(missingBody.mode,undefined);assert.equal(missingBody.text,undefined);
+  }
+ }finally{await app.close();}
+});
