@@ -45,7 +45,7 @@ PASS for local synthetic Meta recovery-room scope after audit fixes. Not a SOC 2
 
 - `npm test --prefix hackathon`: **84** pass / 0 fail (Codex left 77; +7 audit-hardening and related coverage)
 - `npm test` (root): **253** pass / 0 fail
-- gitleaks (`…\gitleaks.exe detect --source . --redact`): **no leaks found** (before each commit and final)
+- gitleaks (`â€¦\gitleaks.exe detect --source . --redact`): **no leaks found** (before each commit and final)
 - Root `npm audit`: **0** vulnerabilities; hackathon runtime dependency graph is empty (no lockfile; N/A)
 - Calendar date scan on active hackathon files: **none**
 - Athere misspellings in active hackathon content: **none**
@@ -61,6 +61,7 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `1642d2d` — Pin Cursor audit two report to its recording commit SHA.. (`2026-10-31 11:16:26 -0700`)
 - `9ba91da` — Correct Cursor audit two commit inventory encoding.. (`2026-10-31 11:17:16 -0700`)
 - `d1a87c4` — Rewrite Cursor audit two report with a clean commit inventory.. (`2026-10-31 11:17:17 -0700`)
+- `8dc9b7e` — Synchronize Cursor audit two commit list with git history.. (`2026-10-31 11:17:32 -0700`)
 
 ## Remaining gaps (honest)
 
@@ -76,12 +77,12 @@ True timestamps (no `--date` override; no amend/rebase/push):
 
 ## Hostile audit
 
-- Claim: bak rollback path gone → Evidence: no `anchor.json.bak` after shocks; truncate fails `LEDGER_TAMPERED`
-- Claim: unknown meta routes do not spend provider quota → Evidence: `audit-hardening.test.mjs` calls=0, status 404
-- Claim: checkpoint wording is honest → Evidence: trust string + RUN_GUIDE + forged prefix rejection
-- Claim: escaped secrets redacted → Evidence: `redact.mjs` + persisted model_call test
-- Claim: Meta-only AI → Evidence: allowlisted routes; Sample explicit-only; fail-closed missing keys
-- Claim: secrets not committed → Evidence: gitleaks clean; keys only via env names
+- Claim: bak rollback path gone â†’ Evidence: no `anchor.json.bak` after shocks; truncate fails `LEDGER_TAMPERED`
+- Claim: unknown meta routes do not spend provider quota â†’ Evidence: `audit-hardening.test.mjs` calls=0, status 404
+- Claim: checkpoint wording is honest â†’ Evidence: trust string + RUN_GUIDE + forged prefix rejection
+- Claim: escaped secrets redacted â†’ Evidence: `redact.mjs` + persisted model_call test
+- Claim: Meta-only AI â†’ Evidence: allowlisted routes; Sample explicit-only; fail-closed missing keys
+- Claim: secrets not committed â†’ Evidence: gitleaks clean; keys only via env names
 - Residual: certification, dual-control IAM, filming/submission, independent offline key custody
 
 ## Mirrors
