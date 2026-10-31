@@ -4,18 +4,22 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { randomBytes } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { verifyCheckpoint } from '../src/packet.mjs';
 import { createApp } from '../server.mjs';
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,label,timeout=75000){const end=Date.now()+timeout;while(Date.now()<end){if(await fn())return;await delay(100);}throw new Error('Timed out: '+label);}
 const binaries=[process.env.CHROME_PATH,...[process.env.PROGRAMFILES,process.env['PROGRAMFILES(X86)'],process.env.LOCALAPPDATA].filter(Boolean).flatMap(p=>[join(p,'Google','Chrome','Application','chrome.exe'),join(p,'Microsoft','Edge','Application','msedge.exe')])];
 const binary=binaries.find(p=>p&&existsSync(p));if(!binary)throw new Error('Browser unavailable; smoke cannot pass');
 const scratch=mkdtempSync(join(tmpdir(),'ffr-ui-smoke-'));const token=randomBytes(24).toString('hex');
-const app=createApp({models:{env:{...process.env,HACKATHON_ADMIN_TOKEN:token,HACKATHON_LEDGER_KEY:randomBytes(32).toString('hex'),HACKATHON_STATE_DIR:join(scratch,'state')}}});
+const auditorToken=randomBytes(24).toString('hex');
+const app=createApp({models:{env:{...process.env,HACKATHON_OPERATORS_JSON:JSON.stringify([{id:'judge-auditor',role:'auditor',token:auditorToken}]),HACKATHON_ADMIN_TOKEN:token,HACKATHON_LEDGER_KEY:randomBytes(32).toString('hex'),HACKATHON_STATE_DIR:join(scratch,'state')}}});
 const address=await app.listen(0);const base=`http://127.0.0.1:${address.port}`;
 const browser=spawn(binary,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+join(scratch,'browser'),'about:blank'],{stdio:'ignore',windowsHide:true});
 let ws;const errors=[];const checks=[];
-const output=new URL('../evidence/browser/',import.meta.url);mkdirSync(output,{recursive:true});
+
+const guided=process.argv.includes('--guided');
 const liveBrowser=process.env.FFR_LIVE_BROWSER==='1'||process.argv.includes('--live');
+const output=new URL('../evidence/run4/'+(liveBrowser?'browser/':'browser-offline/'),import.meta.url);mkdirSync(output,{recursive:true});
 function save(name,contents){const file=new URL(name,output);if(existsSync(file))copyFileSync(file,new URL(name+'.bak',output));writeFileSync(file,contents);}
 try{
  const portFile=join(scratch,'browser','DevToolsActivePort');await until(()=>existsSync(portFile),'browser launch',15000);const port=Number(readFileSync(portFile,'utf8').split('\n')[0]);
@@ -26,10 +30,12 @@ try{
  const click=selector=>evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
  const value=(selector,value)=>evaluate(`document.querySelector(${JSON.stringify(selector)}).value=${JSON.stringify(value)}`);
  await send('Runtime.enable');await send('Page.enable');await send('Log.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:base});await until(()=>evaluate(`!!document.querySelector('#admin')`),'login');
+ await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});assert.equal(await evaluate(`document.activeElement.className`),'skip');checks.push('keyboard skip link');
  await value('#admin',token);await click('#login button');await until(()=>evaluate(`!document.querySelector('#room').hidden`),'authenticated room');checks.push('explicit authentication');
+ if(guided){await click('#guide-start');await until(()=>evaluate(`document.querySelector('#guide-title').textContent.includes('Inspect the discrepancy')`),'guided start');await click('#guide-next');assert.ok(await evaluate(`document.querySelector('#guide-title').textContent.includes('Spark Open')`));}
  await evaluate(`document.querySelector('#evidence').parentElement.open=true`);assert.ok(await evaluate(`document.querySelector('#evidence').textContent.includes('120 each')`));checks.push('source inspection');
  const runInvestigation=async provider=>{await value('#provider',provider);await click('#investigate');await until(()=>evaluate(`!document.querySelector('#investigate').disabled`),'investigation '+provider);assert.ok(await evaluate(`document.querySelector('#run-summary').textContent.includes('${provider==='sample'?'SAMPLE_COMPLETE':'MODEL_STOP'}')`));};
- await runInvestigation(liveBrowser?'wonder':'sample');checks.push('investigation');
+ await runInvestigation(liveBrowser?(guided?'baseten':'wonder'):'sample');if(guided){assert.ok(await evaluate(`document.querySelector('#guide-title').textContent.includes('Wonder')`));await runInvestigation('wonder');assert.ok(await evaluate(`document.querySelector('#guide-title').textContent.includes('human decision')`));checks.push('guided live Spark and Wonder on same snapshot');}checks.push('investigation');
  async function approve(){await click('[data-option="allocate_substitute"]');await until(()=>evaluate(`!document.querySelector('#consent').hidden`),'review');const phrase=await evaluate(`document.querySelector('#confirm-phrase').textContent`);await value('#typed',phrase);await click('#confirm');await until(()=>evaluate(`document.querySelector('#decision-state').textContent==='Advisory acceptance recorded'`),'acceptance');}
  await approve();checks.push('typed acceptance');
  await click('#shock');await until(()=>evaluate(`document.querySelector('#decision-state').textContent.includes('Scenario changed')`),'shock invalidation');assert.equal(await evaluate(`document.querySelector('[data-option="split_capacity"]').disabled`),true);checks.push('second shock and stale proposal rejection');
@@ -38,6 +44,13 @@ try{
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});save('desktop.png',Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})).data,'base64'));
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await delay(200);assert.equal(await evaluate('document.documentElement.scrollWidth<=window.innerWidth'),true);save('mobile.png',Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})).data,'base64'));checks.push('mobile overflow check');
  const login=await fetch(base+'/api/meta/session',{method:'POST',headers:{Authorization:'Bearer '+token}}).then(r=>r.json());
- const packet=await fetch(base+'/api/workflow/export',{method:'POST',headers:{'Content-Type':'application/json','X-Session-Token':login.session,'X-CSRF-Token':login.csrf},body:'{}'}).then(r=>r.json());assert.equal(packet.decision.status,'accepted');assert.equal(packet.operationalRelease,false);assert.equal(packet.runs.length,2);assert.ok(packet.runs.every(r=>r.proposalValid));save('packet.json',JSON.stringify(packet,null,2));
+ const packet=await fetch(base+'/api/workflow/export',{method:'POST',headers:{'Content-Type':'application/json','X-Session-Token':login.session,'X-CSRF-Token':login.csrf},body:'{}'}).then(r=>r.json());assert.equal(packet.decision.status,'accepted');assert.equal(packet.operationalRelease,false);assert.equal(packet.runs.length,guided?3:2);assert.ok(packet.runs.every(r=>r.proposalValid));save('packet.json',JSON.stringify(packet,null,2));
+ const post=action=>fetch(base+'/api/workflow/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Session-Token':login.session,'X-CSRF-Token':login.csrf},body:'{}'}).then(r=>r.json());
+ const checkpoint=await post('checkpoint');assert.equal(verifyCheckpoint(packet,checkpoint).ok,true);save('checkpoint.json',JSON.stringify(checkpoint,null,2));const report=await post('report');assert.ok(report.text.includes(packet.snapshot.snapshotDigest));save('report.md',report.text);await click('#checkpoint');await until(()=>evaluate(`!document.querySelector('#checkpoint').disabled`),'checkpoint download');await click('#report');await until(()=>evaluate(`!document.querySelector('#report').disabled`),'readable download');if(guided)assert.ok(await evaluate(`document.querySelector('#guide-title').textContent.includes('Recovery story complete')`));checks.push('independent checkpoint and readable report');
+ await click('#logout');await until(()=>evaluate(`!document.querySelector('#login').hidden`),'logout');
+ assert.equal(await evaluate(`document.cookie.includes('ffr_session')`),false);
+ assert.equal(await evaluate(`(async()=>{const r=await fetch('/api/workflow/status',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':'stale'},body:'{}'});return r.status;})()`),401);
+ checks.push('HttpOnly session and explicit lock');
+ await value('#admin',auditorToken);await click('#login button');await until(()=>evaluate(`!document.querySelector('#room').hidden`),'auditor login');assert.ok(await evaluate(`document.querySelector('#operator-identity').textContent.includes('judge-auditor')`));assert.equal(await evaluate(`document.querySelector('#investigate').disabled&&document.querySelector('#shock').disabled&&document.querySelector('#reset').disabled`),true);assert.equal(await evaluate(`document.querySelector('#export').disabled`),false);await click('#logout');await until(()=>evaluate(`!document.querySelector('#login').hidden`),'auditor logout');checks.push('named auditor UI and read-only controls');
  assert.deepEqual(errors,[]);save('summary.json',JSON.stringify({ok:true,live:liveBrowser,checks,consoleErrors:errors},null,2));console.log(JSON.stringify({ok:true,checks,consoleErrors:errors}));
 }finally{ws?.close();browser.kill();await app.close();}
