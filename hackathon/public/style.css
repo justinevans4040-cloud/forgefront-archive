@@ -8,3 +8,8 @@ svg.timeline{width:100%;height:18px;display:block}
 /* Programmatic focus remains visible at workflow transitions and source targets. */
 [tabindex="-1"]:focus{outline:2px solid #dafb9a;outline-offset:4px;scroll-margin:24px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.login{display:grid;grid-template-columns:minmax(250px,1fr) auto;gap:12px 20px;align-items:center}
+.login>label,.login>#sign-in-help{grid-column:1/-1}.login>#sign-in-help{margin:0 0 8px;max-width:85ch}
+.login>input{width:100%}.login>button{white-space:nowrap}#investigation-pending{width:100%;accent-color:#c6ed8d}
+@media(max-width:800px){.login{grid-template-columns:minmax(0,1fr)}.login>label,.login>#sign-in-help{grid-column:1}.login>button{width:100%}.model-controls{min-width:0;max-width:100%}}

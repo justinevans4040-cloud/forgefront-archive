@@ -20,6 +20,7 @@
     "test:unit": "node scripts/test.mjs unit",
     "test:integration": "node scripts/test.mjs integration",
     "start": "node server.mjs",
-    "check:judge": "node scripts/judge-check.mjs"
+    "check:judge": "node scripts/judge-check.mjs",
+    "check:public-tree": "node scripts/public-tree-check.mjs"
   }
 }
