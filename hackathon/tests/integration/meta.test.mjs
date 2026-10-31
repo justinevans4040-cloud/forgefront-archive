@@ -7,7 +7,7 @@ import { join } from 'node:path';
 
 it('authenticates Meta requests, enforces CSRF and origin, and returns provider text',async()=>{
   let calls=0;
-  const app=createApp({models:{env:{HACKATHON_ADMIN_TOKEN:'synthetic-admin',MUSE_API_KEY:'synthetic-wonder',HACKATHON_LEDGER_KEY:'test-ledger',HACKATHON_STATE_DIR:mkdtempSync(join(tmpdir(),'ffr-diagnostic-'))},fetchImpl:async()=>{calls++;return {ok:true,text:async()=>JSON.stringify({model:'muse-wonder-1.0',output_text:'Live-shaped synthetic-wonder response'})};}}});
+  const app=createApp({models:{env:{HACKATHON_ADMIN_TOKEN:'synthetic-admin',MUSE_API_KEY:'synthetic-wonder',HACKATHON_LEDGER_KEY:'test-ledger-ok',HACKATHON_STATE_DIR:mkdtempSync(join(tmpdir(),'ffr-diagnostic-'))},fetchImpl:async()=>{calls++;return {ok:true,text:async()=>JSON.stringify({model:'muse-wonder-1.0',output_text:'Live-shaped synthetic-wonder response'})};}}});
   const address=await app.listen(0); const base=`http://127.0.0.1:${address.port}`;
   const post=(path,body={},headers={})=>fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});
   try {

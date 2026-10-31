@@ -32,11 +32,11 @@ describe("server skeleton", () => {
   const authenticatedFetch=(url,options={})=>fetch(url,{...options,headers:{...options.headers,...auth}});
 
   before(async () => {
-    app = createApp({models:{env:{HACKATHON_ADMIN_TOKEN:'test-admin'}}});
+    app = createApp({models:{env:{HACKATHON_ADMIN_TOKEN:'test-admin-ok'}}});
     const addr = await app.listen(0, "127.0.0.1");
     port = addr.port;
     baseUrl = `http://127.0.0.1:${port}`;
-    const response=await fetch(baseUrl+'/api/meta/session',{method:'POST',headers:{Authorization:'Bearer test-admin'}});const session=await response.json();auth={'X-Session-Token':session.session,'X-CSRF-Token':session.csrf};
+    const response=await fetch(baseUrl+'/api/meta/session',{method:'POST',headers:{Authorization:'Bearer test-admin-ok'}});const session=await response.json();auth={'X-Session-Token':session.session,'X-CSRF-Token':session.csrf};
   });
 
   after(async () => {

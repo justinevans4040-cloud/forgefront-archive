@@ -6,6 +6,7 @@
  */
 
 import http from "node:http";
+import { loadOperators } from './src/security/operators.mjs';
 import { createWorkflow } from './src/workflow.mjs';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
@@ -68,7 +69,8 @@ export function sendError(res, err) {
 export function createApp(options = {}) {
   const guards = createRequestGuards(options.guards);
   const env=options.models?.env??process.env;
-  const workflow=options.workflow??(env.HACKATHON_LEDGER_KEY?createWorkflow({directory:env.HACKATHON_STATE_DIR?.trim()||join(process.cwd(),'data','hackathon'),key:env.HACKATHON_LEDGER_KEY,secrets:[env.MUSE_API_KEY,env.MODEL_API_KEY,env.BASETEN_API_KEY,env.FIREWORKS_API_KEY,env.HACKATHON_ADMIN_TOKEN,env.HACKATHON_LEDGER_KEY]}):null);
+  const operatorSecrets=loadOperators(env).map(o=>o.token);
+  const workflow=options.workflow??(env.HACKATHON_LEDGER_KEY?createWorkflow({directory:env.HACKATHON_STATE_DIR?.trim()||join(process.cwd(),'data','hackathon'),key:env.HACKATHON_LEDGER_KEY,secrets:[...operatorSecrets,env.HACKATHON_OPERATORS_JSON,env.MUSE_API_KEY,env.MODEL_API_KEY,env.BASETEN_API_KEY,env.FIREWORKS_API_KEY,env.HACKATHON_ADMIN_TOKEN,env.HACKATHON_LEDGER_KEY]}):null);
   const handleMeta = createMetaHandler({...options.models,workflow});
   let snapshot = options.snapshot || createSnapshot(buildDemoScenarioInput());
   let tools = createToolDispatcher(snapshot);
@@ -97,7 +99,7 @@ export function createApp(options = {}) {
         if(++requestCount>240){res.setHeader('Retry-After','60');throw Object.assign(new Error('API rate limit exceeded'),{status:429});}
         guards.assertOrigin(req);
       }
-      const assets={'/':['index.html','text/html'],'/app.mjs':['app.mjs','text/javascript'],'/style.css':['style.css','text/css']};
+      const assets={'/':['index.html','text/html'],'/app.mjs':['app.mjs','text/javascript'],'/guide.mjs':['guide.mjs','text/javascript'],'/style.css':['style.css','text/css']};
       if(req.method==='GET' && assets[path]){
         const [name,type]=assets[path];const content=readFileSync(new URL('./public/'+name,import.meta.url));
         res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});res.end(content);return;
@@ -145,7 +147,7 @@ export function createApp(options = {}) {
       }
 
       if (req.method === "POST" && path === "/api/scenario/reset-demo") {
-        if(workflow)replaceSnapshot(workflow.reset().snapshot);
+        if(workflow)replaceSnapshot(workflow.reset(meta?.operator).snapshot);
         else replaceSnapshot(createSnapshot(buildDemoScenarioInput()));
         sendJson(res, 200, {
           ok: true,
@@ -168,8 +170,9 @@ export function createApp(options = {}) {
     getSnapshot: () => snapshot,
     replaceSnapshot,
     listen(port = DEFAULT_PORT, host = DEFAULT_HOST) {
-      return new Promise((resolve) => {
-        server.listen(port, host, () => resolve(server.address()));
+      return new Promise((resolve,reject) => {
+        const onError=error=>reject(error);server.once('error',onError);
+        server.listen(port, host, () => {server.off('error',onError);resolve(server.address());});
       });
     },
     close() {

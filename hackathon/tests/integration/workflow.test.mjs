@@ -5,12 +5,12 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { createApp } from '../../server.mjs';
 test('authenticated workflow completes investigation, acceptance, shock and evidence export',async()=>{
- const app=createApp({models:{env:{HACKATHON_ADMIN_TOKEN:'test-admin',HACKATHON_LEDGER_KEY:'test-ledger',HACKATHON_STATE_DIR:mkdtempSync(join(tmpdir(),'ffr-http-'))}}});
+ const app=createApp({models:{env:{HACKATHON_ADMIN_TOKEN:'test-admin-ok',HACKATHON_LEDGER_KEY:'test-ledger-ok',HACKATHON_STATE_DIR:mkdtempSync(join(tmpdir(),'ffr-http-'))}}});
  const a=await app.listen(0);const base=`http://127.0.0.1:${a.port}`;let auth={};
  const post=async(path,body={})=>fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json',...auth},body:JSON.stringify(body)});
  try{
  assert.equal((await post('/api/workflow/status')).status,401);
- const login=await fetch(base+'/api/meta/session',{method:'POST',headers:{Authorization:'Bearer test-admin'}});const s=await login.json();auth={'X-Session-Token':s.session,'X-CSRF-Token':s.csrf};
+ const login=await fetch(base+'/api/meta/session',{method:'POST',headers:{Authorization:'Bearer test-admin-ok'}});const s=await login.json();auth={'X-Session-Token':s.session,'X-CSRF-Token':s.csrf};
  const r=await (await post('/api/workflow/investigate',{provider:'sample'})).json();assert.equal(r.run.ok,true);
  const optionId=r.analysis.recovery.options.find(o=>o.feasible).optionId;
  const e=await (await post('/api/workflow/review',{runId:r.runId,optionId})).json();

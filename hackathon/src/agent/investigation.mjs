@@ -3,11 +3,12 @@ import { createAgentLoop } from './loop.mjs';
 import { createToolDispatcher, listToolDefinitions } from './tools.mjs';
 import { analyzeSnapshot } from '../domain/engine.mjs';
 import { buildEvidenceRegistry } from '../domain/evidence.mjs';
+import { redactSecrets } from '../security/redact.mjs';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 export async function investigate({snapshot,client,record=async()=>{},secrets=[]}) {
   const runId=randomUUID(); const calls=[]; let final=null;let retryUsed=false;
-  const clean=value=>{let s=JSON.stringify(value);for(const secret of secrets.filter(Boolean))s=s.split(secret).join('[REDACTED]');return JSON.parse(s);};
+  const clean=value=>redactSecrets(value,secrets);
   const wrapped={...client, async complete(request){
     let started=Date.now();const deadline=started+request.timeoutMs; let result; let status='rejected'; let failure=null;
     try {
