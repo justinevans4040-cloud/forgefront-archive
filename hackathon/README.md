@@ -41,12 +41,13 @@ flowchart TD
   T --> E
   L --> V[Exact source validation and visible rejection]
   V --> H[Human typed single-use advisory consent]
-  H --> A[AES-GCM encrypted state and HMAC head anchor]
-  A --> P[JSON packet, readable report, separate checkpoint]
+  H --> A[AES-GCM encrypted events, durable consent and HMAC anchor]
+  A --> W[Encrypted forward-only write-ahead intent]
+  A --> P[Acknowledged plaintext packet/report, separate checkpoint]
   P --> C[Independent offline checkpoint verifier]
 ```
 
-A second shock changes the digest, invalidates prior decisions and prevents stale consent. Hash-chain/HMAC integrity is checked from disk at startup, on workflow operations, periodically and on demand. AES-256-GCM encrypts local events/anchors using an HKDF domain-separated key. Independently retained checkpoints detect inconsistency with a previously trusted head; substituting both exports defeats that trust assumption. Exports are plaintext and must be protected by their holder.
+A second shock changes the digest, invalidates prior decisions and prevents stale consent. Hash-chain/HMAC integrity is checked from disk at startup, on workflow operations, periodically and on demand. AES-256-GCM encrypts local events/anchors using an HKDF domain-separated key. Independently retained checkpoints detect inconsistency with a previously trusted head; substituting both exports defeats that trust assumption. Encrypted intent recovers interrupted appends by verified forward completion, never prior-anchor rollback. Pending consent survives encrypted replay and requires the same named identity after reauthentication. Packet/report exports are plaintext behind explicit acknowledgement and must be protected by their holder.
 
 ## Reproduce checks
 
@@ -58,7 +59,7 @@ node hackathon/scripts/browser-smoke.mjs --live --guided
 npm run smoke:investigation --prefix hackathon
 ```
 
-Browser checks require installed Chrome or Edge (or CHROME_PATH); they fail rather than skip. Tools use disposable state and close server/browser in finally blocks. Live commands make real requests. Verified: 77 hackathon tests on Node 20 and Node 24, 253 root regression tests, full offline/live guided browser flow with zero console errors, and Node 20 legacy Prove-it 5/5 plus mission chain. Final scan logs and detailed outcomes are in the root build report and evidence/run4. The independent runtime oracle is tests/unit/runtime-oracle.test.mjs; planning fixtures are not product inputs or observed results.
+Browser checks require installed Chrome or Edge (or CHROME_PATH); they fail rather than skip. Tools use disposable state and close server/browser in finally blocks. Live commands make real requests. Run-specific test counts, live/offline browser checks, scans and remaining gates are recorded in the root CODEX_BUILD_RUN5_REPORT.md and evidence/run5. Earlier candidate evidence remains in evidence/run4; it is not a claim about a changed candidate. The independent runtime oracle is tests/unit/runtime-oracle.test.mjs; planning fixtures are not product inputs or observed results.
 
 ## Submission and boundaries
 

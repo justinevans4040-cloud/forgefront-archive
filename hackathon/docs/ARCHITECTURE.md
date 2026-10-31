@@ -1,17 +1,36 @@
-# Architecture and implementation boundary
+# Recovery-room architecture
 
-Synthetic manufacturing recovery is advisory only. operationalRelease is always false. All costs are illustrative. This is the intended architecture plus a read-only implementation inventory, not a runtime certification.
+Synthetic manufacturing data and illustrative costs only. Meta models investigate and explain; deterministic code controls feasibility. Every advisory decision keeps operationalRelease false. Current implementation evidence belongs to the root run-five report and evidence/run5; this document is not a compliance or safety certification.
 
-Browser -> explicit admin authentication/operator session -> guarded Node API -> immutable snapshot -> deterministic engine/evidence registry -> bounded read-only Meta investigation -> structured citation validation -> proposal -> review/typed confirmation -> hash-chained, tamper-evident ledger -> sanitized evidence export.
+```mermaid
+flowchart TD
+  Browser[Recovery room: keyboard, source links, live labels] --> Guard[Loopback API: Host/Origin, per-client quotas, session and CSRF]
+  Guard --> Identity[Env-provisioned admin, operator and auditor rights]
+  Guard --> Snapshot[Immutable snapshot and exact source registry]
+  Snapshot --> Engine[Deterministic stock and capacity calculations]
+  Guard --> Job[Session-owned bounded investigation job]
+  Job --> Loop[Six turns, ten read-only tools, one-minute deadline]
+  Loop <--> Meta[Selected Meta Wonder or Spark Open route]
+  Loop --> Tools[Five allowlisted read-only tools]
+  Tools --> Snapshot
+  Tools --> Engine
+  Loop --> Claims[Exact evidence field, value, unit and digest checks]
+  Claims --> Review[Human review and typed five-minute consent]
+  Review --> Ledger[Encrypted event chain and HMAC head anchor]
+  Ledger --> Intent[Encrypted write-ahead intent: forward completion only]
+  Ledger --> Replay[Restore unexpired pending consent after original-identity login]
+  Ledger --> Export[Explicitly acknowledged plaintext packet and report]
+  Ledger --> Pin[Separately retained checkpoint and prefix verifier]
+```
 
-The inspected files src/contracts.mjs, src/domain/scenario.mjs, src/domain/engine.mjs, src/domain/evidence.mjs and src/agent/tools.mjs implement contract, scenario, calculations, registry and tool dispatch. server.mjs was an assembly skeleton at inspection. Concurrent edits can supersede this observation. Full session, model, loop, consent, ledger, export and UI behavior requires candidate-specific verification.
+server.mjs assembles guards, static assets and authenticated API. src/security/meta-handler.mjs checks roles and workflow fields; unknown diagnostic routes never reach inference. Only /api/meta/respond runs diagnostic provider inference; investigation endpoints run the bounded evidence workflow. No arbitrary URL/model override, shell, supplier messaging, inventory writes or model approval exists. Sample is explicit-only, cannot satisfy live guide stages and never replaces a failed/missing-key route.
 
-The independent fixtures use pieces, illustrative credits, indivisible jobs, per-job setup, earliest-start availability and a hard horizon. The inspected runtime uses unitsRequired, hoursPerUnit, availableHours as capacity and incrementalCostUsd including labor. These are material semantic differences. Never silently map earliest-start hours into capacity, credits into a real price, or claim the independent oracle passed against that engine. Cursor owns reconciliation. Keep expected-outputs.json out of production computation.
+src/domain/scenario.mjs builds and validates frozen digest-bound inputs. src/domain/engine.mjs computes wait, cost-first substitute and concurrent split options from stock, compatibility, hours and online state. src/domain/evidence.mjs builds the server registry. src/agent/tools.mjs exposes get_incident, read_evidence, list_impacted_jobs, compare_recovery_options and get_capacity. Structured claims require exact source fields/values/units; free model narrative stays visibly unvalidated.
 
-Tools are get_incident, read_evidence, list_impacted_jobs, compare_recovery_options and get_capacity. Bind every observation to the server-selected snapshot digest. No shell, arbitrary URL/path, supplier messaging, approval or write tool. Intended loop bounds are six turns, ten calls and 60 seconds total, with at most one transient retry inside the same budget and repeated-call detection.
+src/workflow.mjs serializes synchronous ledger transitions. Review binds run, original session actor, named identity, snapshot, feasible recomputed plan, nonce and five-minute expiry. Confirmation consumes once; shock/reset/revoke invalidate pending reviews. Sessions/jobs are ephemeral. Startup replays unexpired consent from encrypted events; resumption requires fresh authentication as the original identity/role and does not extend expiry. Same-process cross-session confirmation remains denied.
 
-Evidence binds source locator, entity, quantity, unit and digest. Validate factual claims against fields and computed relationships; citation existence alone is insufficient. Reject uncited facts, invented citations, wrong values/units and unsupported commitments. Model text remains untrusted.
+An append writes and flushes an encrypted intent, appends and flushes the encrypted event, atomically replaces the encrypted anchor, then replaces intent with its committed head/count. Startup validates the prior chain and exact intended event, HMAC and ciphertext suffix before completing forward. A newer committed anchor never authorizes reconstruction of a truncated log. A completed intent pins its current head/count and cannot serve as a prior-anchor rollback file. Corruption, unknown tails, wrong keys or inconsistent head/count fail closed. No historical-anchor backups or automatic damaged-ledger resets are created. Storage hardware/OS power-loss durability is not independently certified.
 
-Review recomputes a feasible plan. Consent binds actor/session, snapshot digest, plan digest, expiry and single-use nonce. A second shock changes the snapshot digest and invalidates old proposal, envelope and acceptance on the server. Export ties calculations, validated citations, mode/model identity, decision state and verified ledger anchor to the same run.
+Admin alone resets scenarios; named operators alone revoke advisory acceptance. Both may investigate/review/confirm and apply shocks. Auditors inspect/verify/export but cannot mutate. This is separated rights rather than two-person confirmation. Login failures contain only a hashed direct client address and fixed reason. Quotas ignore forwarded headers; direct socket clients share limits behind NAT. Private directory ACLs and AES-GCM protect new event/anchor/intent files; plaintext exports require explicit acknowledgement. Historical backups and a privileged process/key/all-anchor attacker remain outside that guarantee.
 
-No integration, browser, live model or security acceptance run is claimed by this documentation pass.
+Independent planning fixtures are a different schema and scheduling model. [FIXTURE_RUNTIME_ALIGNMENT.md](FIXTURE_RUNTIME_ALIGNMENT.md) lists every material difference and identifies the runtime oracle. Neither planning expected outputs nor retained evidence drive production calculations.

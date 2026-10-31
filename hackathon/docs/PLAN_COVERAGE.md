@@ -14,12 +14,12 @@ Sources: supplied REBUILD_PLAN and WIN_PLAN, root run-three report and Cursor au
 - Already implemented: immutable digests; finite quantities/units/references; generic cells; three calculated options; shared stock/capacity accounting; insufficient-options result; six-turn/ten-tool/one-minute limits; repeated/unknown/write tool rejection; exact source validation; explicit outages. Consolidated existing files fulfill proposed domain/claims/tool modules; no dummy files mimic the old proposed tree.
 - New: independent hand-derived runtime oracle for 70 units, finish/cost arithmetic and second shock. Independent planning fixtures intentionally remain separate inputs with different semantics; the corrected shot list never quotes them as runtime results.
 - Existing controlled regressions cover fabricated value/unit/source, invalid tools, identity, timeout/429/retry and malformed replies. They are labeled controlled, not live evidence. Actual baseline/shock provider outputs are retained. A live provider cannot be required to hallucinate on demand; controlled rejection tests establish those guards without fabricating live failures.
-- New: schema-checked workflow fields and session-owner-bound asynchronous start/status jobs with bounded retention and active-investigation lock. UI polls while the same inference deadline applies. Restart intentionally drops handles/seats/pending consent. No provider switch.
+- New: schema-checked workflow fields and session-owner-bound asynchronous start/status jobs with bounded retention and active-investigation lock. UI polls while the same inference deadline applies. Restart drops handles/seats. Run five restores pending consent from encrypted events after original-identity reauthentication. No provider switch.
 
 ## Wonder, consent and ledger
 
 - Already implemented: real Wonder tradeoff/counterfactual prompt, deterministic timeline, source fields checked exactly, unvalidated free narrative label, recomputed plan/snapshot/run/session-bound HMAC review, deliberate typed five-minute consent, single-use replay/race/stale/expiry rejection and revoke.
-- Already implemented: disk hash chain/HMAC anchor; startup/read/mutate/periodic/on-demand verification; fail-closed partial writes and persisted accepted nonce history. Pending consent is intentionally invalidated on restart, explicitly allowed by the rebuild plan; it is not silently made durable without durable sessions.
+- Already implemented: disk hash chain/HMAC anchor; startup/read/mutate/periodic/on-demand verification; verified forward-only intent recovery for interrupted writes, with fail-closed corruption and persisted accepted nonce history. Run five supersedes the original pending-consent restart policy: encrypted replay restores unexpired envelopes; sessions remain ephemeral and resumption requires the original named identity.
 - New: AES-256-GCM encryption of local event/anchor files with random per-record nonces, purpose-bound AAD and HKDF domain separation from HMAC. Tests prove wrong key, altered ciphertext and purpose mismatch fail. Legacy migration verifies sequence/hash/HMAC before writing only a new private destination; original plaintext files/backups remain unchanged and plaintext. No automatic damaged-ledger reset.
 - New: separate checkpoint export and secret-free offline prefix-chain verifier; older/truncated/altered chains fail against a previously retained checkpoint. Independence depends on storage chosen by the operator. Process/key/all-anchor control remains outside the guarantee.
 - Remaining report residuals: synthetic-only data, illustrative costs, no SOC 2/safety certification, self-reported provider identity and no physical phone test. The audit residual for multi-operator IAM is closed by named env-provisioned seats, operator/auditor server permissions, invalid/duplicate-config rejection and named decision/model/shock attribution. External SSO/MFA/HSM/KMS and production multi-tenancy are separate deployment concerns, not certification claims.
@@ -27,7 +27,7 @@ Sources: supplied REBUILD_PLAN and WIN_PLAN, root run-three report and Cursor au
 ## Second shock and packet
 
 - Already implemented: outage changes digest, invalidates decision/review/proposal, recalculates constraints, requires fresh investigation and typed acceptance; unique reset identity; restart history; sanitized JSON packet with calls/claims/snapshots/transitions and no raw provider envelopes.
-- New: full initial/changed immutable snapshot retention for new ledgers; readable report with exact snapshot, decision, options/assumptions/constraints/source locators and model provenance. Independent checkpoint workflow makes retention concrete. Exports remain deliberately plaintext.
+- New: full initial/changed immutable snapshot retention for new ledgers; readable report with exact snapshot, decision, options/assumptions/constraints/source locators and model provenance. Independent checkpoint workflow makes retention concrete. Packet/report exports remain plaintext behind explicit UI and API acknowledgement; checkpoints contain integrity metadata.
 - New: actual-state guided judge story: source inspection; live Spark and Wonder on same initial digest; typed acceptance; changed capacity; successful reinvestigation and revised human decision; verify/export. Comparison displays observed same-snapshot identities/duration/claim counts, not an invented benchmark.
 
 ## Hostile audit, UI and freeze
@@ -50,3 +50,32 @@ Sources: supplied REBUILD_PLAN and WIN_PLAN, root run-three report and Cursor au
 - Non-code gates cannot be closed by code: signed-in official form, applied credits, rights/license authorization, actual capture/playback, publication/access and receipt. They remain explicit external release blockers rather than fabricated local features.
 
 Compatibility audit: Windows Node 20 does not expand the old test-command wildcard. scripts/test.mjs enumerates explicit test paths; full tests are verified on Node 20 and Node 24. The legacy root smoke uses a test-only preload to retain disposable scratch under the no-deletion instruction; root source is unchanged. Historical migrated ledgers retain only snapshots originally recorded; no missing historical data is invented.
+
+
+## Run five reconciliation of every unfinished plan milestone
+
+The ordered runtime residuals are implemented and linked to tests/*/run5-* and evidence/run5: verified forward recovery, encrypted durable consent, client quotas/login-failure events, separated admin/operator mutations, acknowledged plaintext export and explicit fixture/runtime comparison. The normal app's startup and guided live workflow are separately verified in the root report. Earlier run-four descriptions are superseded where this section says so.
+
+| Remaining plan milestone or gate | Current disposition and exact remaining work |
+| --- | --- |
+| Fresh empty repository, proposed separate file lanes and old dated contribution rows | Superseded by this run's explicit real-repo/hackathon/no-history-edit instruction; no clone or ancestry claim. Actual contribution history still requires owner review |
+| Proposed module tree and separate acceptance runner names | Existing consolidated engine/tools/claims/workflow/security and node:test/CDP smoke provide functional paths. No placeholder modules are needed; candidate checks are recorded in the report |
+| Independent planning fixture parity | Clearly documented in FIXTURE_RUNTIME_ALIGNMENT.md; runtime oracle checks actual schema/semantics. No parity or due-date optimizer is claimed |
+| Applied partner credits and account permissions | External account evidence not provided. Actual model calls establish access, not applied balance or billing claims |
+| Independent host/model alias attestation | Provider-reported identity is checked on each response; independent attestation remains external if required |
+| Old exposed-key rotation and production state custody | Do not rotate unknown owner credentials or rewrite old state. Owner secure rotation/custody review remains external |
+| Real phone/S24 interaction | Responsive browser emulation is verified; physical device remains unavailable and unverified |
+| Cursor hostile review and feature freeze | This uncommitted diff awaits Cursor audit. A freeze requires reviewed candidate identity and fresh affected checks after any audit change |
+| New-work, contributor, foundation eligibility and rights/license review | Contributions/source manifest/shot map are prepared. Owner and official-rule/account evidence must establish rights and eligibility; no license/eligibility certification is fabricated |
+| Capture/editor and microphone ten-second rehearsal | No audio/capture session or owner narration supplied. Must record and play back actual audio/video before claiming these gates |
+| Raw clips, exact 180-second MP4, retimed final SRT, thumbnail and media hashes | Text-only script/caption draft and VIDEO_QA exist. Actual filming/editing/full playback/probing remain external media work; no fake silent video or manufactured recording evidence |
+| Source candidate packaging and final audited reproducibility | Active source manifest plus checks support a local candidate. Final packaging/hash freeze follows Cursor audit and owner rights review; private source stays private |
+| Public source/video URLs, signed-out accessibility and required hosting | No authorized publication, upload, tunnel or public repository. Actual links and signed-out checks remain external release gates |
+| Signed-in CV fields, lengths, Indie/contributor/Representative/bonus controls | Need actual authorized form/account inspection; checklist and draft exist, unknown fields are not invented |
+| Open Weight/Agentic/Creative bonus declaration and opt-in | Actual Meta traces exist; qualification and exact form controls need official/account evidence |
+| Optional X viral post and community vote | Drafts remain unsent; official timing/mechanics and separate authorization required. No outreach, post, bought engagement or vote performed |
+| Final source/model/security/browser revalidation after freeze | Run-five checks are local evidence for this diff. Repeat affected gates if final candidate changes; later evidence must match the submitted candidate |
+| Representative submission, receipt and reopened stored entry | Requires authorized actual submission and receipt/reopen evidence. No local draft or attempted upload is a receipt |
+| Link availability through judging/finals | Cannot certify future availability. Owner must retain approved published endpoints and verify during the required period |
+
+All remaining items above are external authority, hardware, account, rights, media or final-review gates. No additional unfinished runtime feature from either plan is represented as completed through prose alone. Current model behavior remains Meta-only, explicit Sample, fail-closed keys and advisory-only. The plan's media/public-source requests do not override this run's no-publication/private-code instruction.
