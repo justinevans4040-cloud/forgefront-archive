@@ -1,0 +1,27 @@
+{
+  "sha256": "7F5957E92230F13F1B05FBCE014305B1751A939CF9695C585C4AF8E35CA24B3B",
+  "source": "C:\\Users\\justi\\Desktop\\FFR_Publish_20261028\\forgefront-factory-resilience\\CODEX_BUILD_RUN6_REPORT.md",
+  "mirrors": [
+    {
+      "sha256": "7F5957E92230F13F1B05FBCE014305B1751A939CF9695C585C4AF8E35CA24B3B",
+      "verified": true,
+      "backupSha256": null,
+      "backup": null,
+      "destination": "C:\\Users\\justi\\Desktop\\Izzy_Factory_Resilience_Build\\CODEX_BUILD_RUN6_REPORT.md"
+    },
+    {
+      "sha256": "7F5957E92230F13F1B05FBCE014305B1751A939CF9695C585C4AF8E35CA24B3B",
+      "verified": true,
+      "backupSha256": null,
+      "backup": null,
+      "destination": "C:\\Users\\justi\\Desktop\\Izzy_Brain\\CODEX_BUILD_RUN6_REPORT.md"
+    },
+    {
+      "sha256": "7F5957E92230F13F1B05FBCE014305B1751A939CF9695C585C4AF8E35CA24B3B",
+      "verified": true,
+      "backupSha256": null,
+      "backup": null,
+      "destination": "C:\\Users\\justi\\Desktop\\Izzy_Session_Memory\\CODEX_BUILD_RUN6_REPORT.md"
+    }
+  ]
+}
