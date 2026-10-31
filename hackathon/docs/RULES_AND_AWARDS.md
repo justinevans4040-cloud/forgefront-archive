@@ -1,6 +1,6 @@
 # Rules and targeted evidence register
 
-Sources are supplied saved REBUILD_PLAN and WIN_PLAN, not fresh external verification. Plan's later reconciliation supersedes older foundation/bonus/timing assumptions. Current user instructions govern local execution.
+Sources are supplied saved Meta Hackathon build_PLAN and WIN_PLAN, not fresh external verification. Plan's later reconciliation supersedes older foundation/bonus/timing assumptions. Current user instructions govern local execution.
 
 Targets: core Indie manufacturing-recovery entry; partner-hosted Spark Open substantive runs for Open Weight; bounded useful read-only investigation for Agentic; Wonder counterfactual for Creative. These are evidence proposals, not qualification/prize/opt-in/stacking guarantees. No unverified amount, credit balance, official hashtag or promotional cutoff is asserted.
 

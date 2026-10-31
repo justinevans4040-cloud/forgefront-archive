@@ -1,6 +1,18 @@
+# Meta Hackathon build: build run nine
+
+This section supersedes historical public-readiness descriptions below. The public set is the non-backup, non-state files under hackathon/, the five assets/showcase/ images, and root README.md, LICENSE, .env.example, .gitignore and .github/workflows/ci.yml. Ignored backups, browser profiles, private state, dependency directories and evidence-backups/ are excluded. Public files are copied verbatim; sanitation happens in the source tree before copying. Internal review records are outside this set.
+
+`npm run check:judge --prefix hackathon` scans file names and decoded text in that exact set, including evidence and tests, for private paths, restricted internal references and calendar dates. UTF-16 evidence is decoded; unreadable text fails closed. Only the pointer-style property in public/style.css is exempted from the corresponding restricted term. The demo import/asset closure and every root README npm command are checked. No internal report exemption list is used. Historical failure logs retain their outcomes with portable stack frames; normalized historical inventories label private entries as internal review artifacts.
+
+`npm run check:public-tree --prefix hackathon` makes a file-only copy under the OS temporary directory, omits the root package and internal build, removes provider/operator secrets from its child environment, runs the full public suite and scan, and removes only its verified temporary copy in finally. CI uses pinned actions, read-only contents, full history, checksum-pinned gitleaks and the public commands. No remote publication or hosted CI result is claimed.
+
+The sign-in screen supplies the isolated rehearsal token on screen, explains private operator provisioning and starts no inference. Route guidance separates configured live Spark Open/Wonder from explicit offline Sample. Empty, pending, elapsed slow-wait, complete and stopped states are visible. The indeterminate activity indicator never invents a completion percentage. A twelve-second status-request deadline and an overall bounded browser wait stop a disconnected view; server inference retains its independent one-minute bound. No automatic provider retry, model switch or replacement narrative is introduced. Controlled slow/timeout evidence is labeled controlled and is separate from genuine live calls.
+
+Fresh verification evidence is in evidence/run9/. Desktop and mobile-width live guided flows include same-snapshot Spark Open and Wonder, typed advisory acceptance, second-shock invalidation, fresh acceptance, ledger verification, encrypted export and checkpoint inspection. Responsive emulation is not a physical-phone result. Model identity remains provider-reported. Human filming, upload, rights/eligibility/account checks, signed-out link checks and signed-in form submission remain owner actions. No external completion or certification is claimed.
+
 # Run eight status
 
-The source repository is public for judging (verified with GitHub's repository API); these local run-eight changes are uncommitted. Root README is the judge entry. Current local verification is in ../CODEX_BUILD_RUN8_REPORT.md and evidence/run8; older sections below describe previous runs. Independent review must audit and include the complete diff before freeze. No hosted CI result for this diff, footage, upload, signed-in form completion or submission receipt is claimed.
+The source repository is public for judging (verified with GitHub's repository API); these local run-eight changes are uncommitted. Root README is the judge entry. Current local verification is in ../evidence/run8/ and evidence/run8; older sections below describe previous runs. Independent review must audit and include the complete diff before freeze. No hosted CI result for this diff, footage, upload, signed-in form completion or submission receipt is claimed.
 
 Judge: run `npm run demo --prefix hackathon`, authenticate at the printed loopback URL, explicitly run the live guided Spark/Wonder story, accept, apply the shock, reinvestigate/accept, then verify and export encrypted evidence plus an independent checkpoint. No-key use requires explicit Sample and earns no live-model evidence.
 
@@ -8,7 +20,7 @@ Justin: review eligibility/new-work/contributor/rights declarations and account/
 
 # Submission checklist: local candidate and owner actions
 
-This is a public-source candidate with uncommitted local run-eight changes for independent review. Nothing here certifies eligibility, records a film, publishes source, uploads media or submits an entry. The root CODEX_BUILD_RUN8_REPORT.md and evidence/run8 are the current verification record.
+This is a public-source candidate with uncommitted local run-eight changes for independent review. Nothing here certifies eligibility, records a film, publishes source, uploads media or submits an entry. The evidence/run8/ and evidence/run8 are the current verification record.
 
 | Item | Repository artifact or verified capability | Remaining owner action |
 | --- | --- | --- |
@@ -37,7 +49,7 @@ Provider errors stop the investigation with recorded failure, no substitute narr
 
 Reproduce locally from the repository root with `npm run demo --prefix hackathon`; authenticate using the public synthetic rehearsal token printed by that command. Configure Meta keys only through environment variables. Start the guided scenario, inspect sources, run Spark Open and Wonder, review/type acceptance, simulate the second shock, investigate/accept again, verify and export. No model starts automatically. Stop with Ctrl+C. The clean-start integration test launches this entry with a fresh temporary directory and no stored configuration; it does not claim a separate clean-checkout trial.
 
-Current-run evidence is under evidence/run7 and the root CODEX_BUILD_RUN7_REPORT.md. Automated accessibility coverage is targeted: measured visible text contrast, visible form-control names, document language, no positive tabindex, keyboard skip link and responsive overflow. It is not a complete WCAG audit or physical-phone test. The source repository is public for judging as reported by the owner; filming and submission are not claimed. Independent review must audit the uncommitted diff before an actual freeze.
+Current-run evidence is under evidence/run7 and the evidence/run7/. Automated accessibility coverage is targeted: measured visible text contrast, visible form-control names, document language, no positive tabindex, keyboard skip link and responsive overflow. It is not a complete WCAG audit or physical-phone test. The source repository is public for judging as reported by the owner; filming and submission are not claimed. Independent review must audit the uncommitted diff before an actual freeze.
 
 
-Remote handoff note: the latest unauthenticated API and git ls-remote checks expose the baseline commit as public branch meta-hackathon-build, with submission as the default branch. Local work remains on meta-rebuild; no remote branch of that name was found. See evidence/run8/github-public.json and the root run-eight report. Confirm the intended public candidate branch when integrating the reviewed diff; no branch rename, commit or push is performed by this run.
+Remote handoff note: the latest unauthenticated API and git ls-remote checks expose the baseline commit as public branch meta-hackathon-build, with submission as the default branch. The local working tree is reviewed separately from any published candidate. See evidence/run8/github-public.json and evidence/run8/. Confirm the intended public candidate branch when integrating the reviewed diff; no branch rename, commit or push is performed by this run.

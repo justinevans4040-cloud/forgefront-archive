@@ -6,9 +6,9 @@
 
 **A factory recovery room where Meta AI investigates, calculations establish feasibility, and a human records the decision.**
 
-A disputed material certificate can hold production while teams reconcile evidence, find substitute stock and rebuild a schedule. ForgeFront connects those steps: inspect the source discrepancy, compare three recovery plans computed from the current factory snapshot, investigate with read-only Meta model tools, and retain an inspectable decision trail. A second machine outage changes the constraints and invalidates the earlier acceptance.
+A disputed material certificate can hold production while teams reconcile evidence, find substitute stock and restore a workable schedule. ForgeFront connects those steps: inspect the source discrepancy, compare three recovery plans computed from the current factory snapshot, investigate with read-only Meta model tools, and retain an inspectable decision trail. A second machine outage changes the constraints and invalidates the earlier acceptance.
 
-The judge entry is the Meta Hackathon build under [`hackathon/`](hackathon/). Factory records are synthetic, costs illustrative, and every decision advisory: `operationalRelease` is always `false`. This is a local engineering demonstration. It does not control machinery or release material.
+The judge entry is the Meta Hackathon build under [`hackathon/`](hackathon/README.md). Factory records are synthetic, costs illustrative, and every decision advisory: `operationalRelease` is always `false`. This is a local engineering demonstration. It does not control machinery or release material.
 
 ## Manufacturing contexts
 
@@ -44,7 +44,7 @@ Use **Node.js 20 or later**, npm and a current browser. No npm dependencies, ins
 npm run demo --prefix hackathon
 ```
 
-Open **http://127.0.0.1:8791** and enter the public synthetic rehearsal token printed by the command. This isolated loopback demo creates fresh disposable state on each launch. Stop it with **Ctrl+C**.
+Open **http://127.0.0.1:8791** and use the public synthetic rehearsal token shown on the sign-in screen. This isolated loopback demo creates fresh disposable state on each launch. Stop it with **Ctrl+C**.
 
 - **With keys:** securely provision `MUSE_API_KEY` (or `MODEL_API_KEY`) for Wonder and `BASETEN_API_KEY` or `FIREWORKS_API_KEY` for Spark Open in the server's environment, then run the same command. Select the route explicitly. No inference starts automatically.
 - **Without keys:** run the same command, open the investigation-route selector and deliberately choose **SAMPLE - OFFLINE; NO LIVE AI**. Sample exercises the local workflow but cannot satisfy the live guided-demo gates. Missing live credentials fail closed; there is no automatic Sample substitution.
@@ -94,24 +94,23 @@ flowchart TD
 
 [SECURITY_CONTROLS.md](hackathon/SECURITY_CONTROLS.md) maps **SOC 2-style control themes** to implementation and tests. This is **not SOC 2 certification**, an attestation, a complete accessibility audit or a production-safety claim.
 
-The demo includes session/CSRF protection, Host/Origin checks, encrypted persistent quotas that fail closed, capped failed-login auditing, separated admin/operator/auditor permissions, expiring single-use sealed consent, encrypted verified ledger recovery and pinned-scrypt AES-GCM evidence export. Advanced plaintext downloads require acknowledgement. A privileged local attacker controlling keys and all anchors remains outside the authenticity guarantee. HTTP is loopback-only; no remote transport-security claim is made. Use synthetic data only. Report vulnerabilities through [SECURITY.md](SECURITY.md).
+The demo includes session/CSRF protection, Host/Origin checks, encrypted persistent quotas that fail closed, capped failed-login auditing, separated admin/operator/auditor permissions, expiring single-use sealed consent, encrypted verified ledger recovery and pinned-scrypt AES-GCM evidence export. Advanced plaintext downloads require acknowledgement. A privileged local attacker controlling keys and all anchors remains outside the authenticity guarantee. HTTP is loopback-only; no remote transport-security claim is made. Use synthetic data only. Keep vulnerability reports private through the repository security reporting interface.
 
 ## Verify locally
 
 ```sh
 npm test --prefix hackathon
-npm test
-npm run check
 npm run check:judge --prefix hackathon
+npm run check:public-tree --prefix hackathon
 npm run smoke:browser --prefix hackathon
 ```
 
-The hackathon suite exercises deterministic arithmetic, provider allowlists, evidence rejection, consent/replay, recovery, quotas, exports and public readiness without live credentials. Root tests cover the legacy reference separately. `check:judge` audits tracked public text, README script names and the tracked demo dependency closure without cloning. Browser smoke needs local Chrome/Edge (`CHROME_PATH` overrides discovery); on Node 20 enable WebSocket with `NODE_OPTIONS=--experimental-websocket`. Add `-- --live --guided` to the browser command for the real Meta flow, and `-- --live --guided --mobile` for the mobile-width flow. Supply keys privately. Sample smoke is explicitly offline.
+The hackathon suite exercises deterministic arithmetic, provider allowlists, evidence rejection, consent/replay, recovery, quotas, exports and public readiness without live credentials. `check:judge` audits the exact public text set, README script names and demo dependency closure. Browser smoke needs local Chrome/Edge (`CHROME_PATH` overrides discovery); on Node 20 enable WebSocket with `NODE_OPTIONS=--experimental-websocket`. Add `-- --live --guided` to the browser command for the real Meta flow, and `-- --live --guided --mobile` for the mobile-width flow. Supply keys privately. Sample smoke is explicitly offline.
 
-CI runs both test suites, syntax checks, judge checks and checksum-pinned gitleaks without provider secrets, using read-only permissions and commit-pinned actions. Run-eight local results and limitations are recorded in the root run-eight handoff report; hosted CI for uncommitted changes is not claimed.
+CI runs the public test suite, public-tree isolation and judge checks and checksum-pinned gitleaks without provider secrets, using read-only permissions and commit-pinned actions. Run-eight local results and limitations are recorded in the root run-eight handoff report; hosted CI for uncommitted changes is not claimed.
 
 ## Contributions and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [HACKATHON_CONTRIBUTIONS.md](hackathon/HACKATHON_CONTRIBUTIONS.md), [PROVENANCE.md](PROVENANCE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The root runtime and vendored Command Center are historical reference and are excluded from the hackathon demo.
+See [HACKATHON_CONTRIBUTIONS.md](hackathon/HACKATHON_CONTRIBUTIONS.md) and [THIRD_PARTY_NOTICES.md](hackathon/THIRD_PARTY_NOTICES.md). The root runtime and vendored Command Center are historical reference and are excluded from the hackathon demo.
 
 The existing [LICENSE](LICENSE) is **proprietary, all rights reserved**. Public visibility allows judges to inspect the source; it does not grant an open-source license or permission to reuse it. No license grant or rights clearance is invented by this build.
