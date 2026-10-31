@@ -1,4 +1,4 @@
-﻿# CURSOR_AUDIT_REPORT_2
+# CURSOR_AUDIT_REPORT_2
 
 Auditor: Cursor (Izzy lane). Branch: `meta-rebuild`. Repository: real `forgefront-factory-resilience` (no clone). Base: `d67d083` (Cursor audit 1 SHA record).
 
@@ -54,11 +54,13 @@ PASS for local synthetic Meta recovery-room scope after audit fixes. Not a SOC 2
 
 True timestamps (no `--date` override; no amend/rebase/push):
 
-- `d792ae3` — Encrypt workflow state and harden Meta recovery-room authorization. (`2026-10-31 11:15:35 -0700`)
-- `66ebe43` — Deliver guided Meta recovery demo with one-command loopback start. (`2026-10-31 11:15:43 -0700`)
-- `8624050` — Document run-four judge materials, security controls and retained evidence. (`2026-10-31 11:15:54 -0700`)
-- `52f3054` — Record Cursor audit two findings, fixes and commit evidence. (`2026-10-31 11:16:25 -0700`)
-- `1642d2d` — Pin Cursor audit two report to its recording commit SHA. (`2026-10-31 11:16:26 -0700`)
+- `d792ae3` — Encrypt workflow state and harden Meta recovery-room authorization.. (`2026-10-31 11:15:35 -0700`)
+- `66ebe43` — Deliver guided Meta recovery demo with one-command loopback start.. (`2026-10-31 11:15:43 -0700`)
+- `8624050` — Document run-four judge materials, security controls and retained evidence.. (`2026-10-31 11:15:54 -0700`)
+- `52f3054` — Record Cursor audit two findings, fixes and commit evidence.. (`2026-10-31 11:16:25 -0700`)
+- `1642d2d` — Pin Cursor audit two report to its recording commit SHA.. (`2026-10-31 11:16:26 -0700`)
+- `9ba91da` — Correct Cursor audit two commit inventory encoding.. (`2026-10-31 11:17:16 -0700`)
+- `d1a87c4` — Rewrite Cursor audit two report with a clean commit inventory.. (`2026-10-31 11:17:17 -0700`)
 
 ## Remaining gaps (honest)
 
