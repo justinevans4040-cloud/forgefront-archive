@@ -546,3 +546,9 @@ button,.btn,a.btn,.side-link,.index-link,.ask-chip,label.btn,[role=button],[data
 
 /* Pass-3 marker */
 .app-shell.plant-hmi{--pass3-ia:plant-hmi}
+
+/* CSP-compatible static presentation for evidence and computed SVG views. */
+.provenance-note { padding:12px; background:#17212b; color:#fff; }
+.viz-empty { margin:0; }
+.viz-mono { font-family:var(--mono); }
+.order-spark-path { cursor:pointer; }

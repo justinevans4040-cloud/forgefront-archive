@@ -112,6 +112,15 @@ test("R9-SL-04 mission close bound to open mission scenario hash", { timeout: 20
   const close = await fetch(s.base + "/api/mission/close", { method: "POST", headers: sess.jsonHeaders, body: JSON.stringify(matching) });
   assert.equal(close.status, 409);
   assert.equal((await close.json()).status, "MISSION_SCENARIO_MISMATCH");
+  const mission = await fetch(s.base + "/api/mission", { headers: sess.jsonHeaders }).then(r => r.json());
+  const resolution = { ...matching, previousCertificateText: INCORRECT_CERT, missionTraceId: mission.currentTraceId };
+  const postClose = body => fetch(s.base + "/api/mission/close", { method: "POST", headers: sess.jsonHeaders, body: JSON.stringify(body) });
+  assert.equal((await postClose({ ...resolution, assumptions: { substituteStock: 1 } })).status, 409);
+  assert.equal((await postClose({ ...resolution, missionTraceId: "wrong-mission" })).status, 409);
+  const resolved = await postClose(resolution);
+  assert.equal(resolved.status, 200);
+  assert.equal((await resolved.json()).missionOutcome.outcome, "INCIDENT_CLOSED");
+
 });
 
 test("R9-SL-05 double-negation release language blocked by phrase screen and claim checker", () => {

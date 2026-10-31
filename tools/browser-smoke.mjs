@@ -117,7 +117,7 @@ export async function runDemoSteps(cdp, log = () => {}) {
   const step = async (name, fn) => { await fn(); log(`  ✓ ${name}`); };
 
   await step("initial render: 40 orders, 7 impacted jobs, 4 plans", async () => {
-    await waitFor(() => ev(`document.querySelectorAll('[data-plan]').length === 4`), "plans");
+    await waitFor(() => ev(`document.querySelectorAll('#planCards button[data-plan]').length === 4`), "plans");
     assert((await text("#metricOrders")) === "40", "40 orders");
     assert((await text("#metricAffected")) === "7", "7 impacted jobs");
   });
@@ -133,7 +133,7 @@ export async function runDemoSteps(cdp, log = () => {}) {
   });
   await step("sample brief: claim-checked, tool trace, meter = 0", async () => {
     await click("#metaBtn");
-    await waitFor(async () => (await text("#aiOutput")).includes("CLAIM-CHECKED"), "brief");
+    await waitFor(async () => (await ev(`document.querySelectorAll("#aiOutput .ai-decision-panel [data-evidence]").length`)) > 0, "brief");
     assert((await text("#aiOutput")).includes("Sample mode (no live Muse Spark key)"), "brief labeled sample");
     assert((await ev(`document.querySelectorAll('#aiTrace li').length`)) >= 3, "tool trace >= 3");
     assert((await text("#claimBlockedCount")) === "0", "meter 0 for grounded brief");
@@ -166,9 +166,9 @@ export async function runDemoSteps(cdp, log = () => {}) {
     assert((await ev(`document.querySelectorAll('#littlesLawTable tbody tr').length`)) === 4, "4 cell rows");
   });
   await step("two-step consent: issue token → typed phrase → accepted", async () => {
-    const planId = await ev(`document.querySelector('.plan.best [data-plan]')?.dataset.plan`);
+    const planId = await ev(`document.querySelector('.plan.recommended button[data-plan]')?.dataset.plan`);
     assert(planId, "best plan button");
-    await click(`[data-plan="${planId}"]`);
+    await click(`#planCards button[data-plan="${planId}"]`);
     await ev(`document.getElementById('operatorInput').value = 'Justin Evans'`);
     await click("#issueToken");
     await waitFor(() => ev(`!document.getElementById('confirmApproval').disabled`), "token issued");
@@ -207,8 +207,8 @@ export async function runDemoSteps(cdp, log = () => {}) {
     await waitFor(() => ev(`document.querySelectorAll('#arbitrationPanel .arb-card').length > 0 && [...document.querySelectorAll('#arbitrationPanel .arb-card')].some(c => c.textContent.includes('HAAS-EC400'))`), "EC-400 contention arbitrated");
   });
   await step("re-approve after shock (operator bound to session, token auto-issued)", async () => {
-    const planId = await ev(`document.querySelector('.plan.best [data-plan]')?.dataset.plan`);
-    await click(`[data-plan="${planId}"]`);
+    const planId = await ev(`document.querySelector('.plan.recommended button[data-plan]')?.dataset.plan`);
+    await click(`#planCards button[data-plan="${planId}"]`);
     await waitFor(() => ev(`!document.getElementById('confirmApproval').disabled`), "token auto-issued");
     assert((await ev(`document.getElementById('operatorInput').readOnly`)) === true, "operator locked");
     await ev(`document.getElementById('approvalPhrase').value = 'APPROVE ${planId}'`);
@@ -253,12 +253,11 @@ async function main() {
     stdio: ["ignore", "pipe", "pipe"]
   });
   const browser = spawn(chrome, [`--remote-debugging-port=${debugPort}`, "--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--no-first-run", `--user-data-dir=${join(work, "profile")}`, "about:blank"], { stdio: "ignore" });
-  let ws;
+  let ws, cdp;
   let code = 0;
   try {
     await waitFor(async () => { try { return (await fetch(`${baseUrl}/api/health`)).ok; } catch { return false; } }, "app health", 20000);
     await waitFor(async () => { try { return (await fetch(`http://127.0.0.1:${debugPort}/json/version`)).ok; } catch { return false; } }, "browser CDP", 20000);
-    let cdp;
     ({ cdp, ws } = await connectCdp(debugPort));
     await cdp.send("Page.navigate", { url: `${baseUrl}/` });
     await runDemoSteps(cdp, m => console.log(m));
@@ -272,6 +271,8 @@ async function main() {
     }
   } catch (error) {
     console.error("Browser smoke failed:", error.message);
+    if (cdp) console.error('Console diagnostics:', [...new Set(cdp.consoleErrors)].map(e => e.slice(0, 240)));
+    if (cdp) console.error('Page diagnostics:', await cdp.evaluate(`({plans:document.querySelectorAll('[data-plan]').length,body:document.body.innerText.slice(-1200)})`));
     code = 1;
   } finally {
     ws?.close();

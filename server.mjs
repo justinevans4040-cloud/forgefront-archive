@@ -255,9 +255,13 @@ async function metaBrief(pack, { adversarial = false } = {}) {
     const claims = processed.decisionText
       ? checkBriefClaims(processed.decisionText, payload, { registry })
       : { blockedCount: 1, blocked: [], results: [], citations: [], totalSentences: 0 };
+    const blocked = [
+      ...processed.schemaErrors.map(error => ({ sentence: `Structured claim rejected: ${error}`, reason: "UNSUPPORTED_ASSERTION", detail: [error], evidenceIds: [] })),
+      ...(claims.blocked || [])
+    ];
     const arbitration = arbitrateAiVsEngine({
       allowed: claims.results?.filter(r => r.allowed) || [],
-      blocked: claims.blocked || [],
+      blocked,
       registry,
       modelLabel: common.verifiedLive ? common.model : "sample-mode"
     });
@@ -276,7 +280,7 @@ async function metaBrief(pack, { adversarial = false } = {}) {
       schemaErrors: processed.schemaErrors,
       allowlistArchitecture: processed.architecture,
       blockedCount: processed.blockedCount,
-      blocked: (claims.blocked || []).map(b => ({ sentence: b.sentence.slice(0, 300), reason: b.reason, detail: b.detail })),
+      blocked: blocked.map(b => ({ sentence: b.sentence.slice(0, 300), reason: b.reason, detail: b.detail })),
       citations: processed.citations,
       grounding: processed.grounding,
       provenance: PROVENANCE.MUSE,
@@ -1017,7 +1021,10 @@ const server = http.createServer(async (req, res) => {
       const inputs = scenarioInputs(body);
       const sh = scenarioHash(inputs);
       const openMission = missions.current(missionKey(auth));
-      if (openMission && openMission.scenarioHash !== sh) {
+      const certificateResolution = openMission && body.missionTraceId === openMission.traceId
+        && typeof body.previousCertificateText === "string"
+        && scenarioHash({ ...inputs, certificateText: body.previousCertificateText }) === openMission.scenarioHash;
+      if (openMission && openMission.scenarioHash !== sh && !certificateResolution) {
         return send(res, 409, { status: "MISSION_SCENARIO_MISMATCH", message: "Open mission was started for a different scenario; close or supersede it before submitting new certificate inputs." });
       }
       const ctx = buildPmContextFromState(inputs);

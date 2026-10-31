@@ -67,7 +67,7 @@ export function renderConsequenceSparkline(el, impact, plansLength = 0) {
   const blocked = Boolean(impact?.blocked);
   const stroke = blocked ? COL.alarm : COL.muted;
   el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
-    <path class="spark-line" d="${line}" style="stroke:${stroke}"/>
+    <path class="spark-line" d="${line}" stroke="${stroke}"/>
   </svg>`;
 }
 
@@ -324,7 +324,7 @@ export function renderOrderSparklines(el, plans = [], factory = {}, impact = {},
   const list = Array.isArray(plans) ? plans.slice(0, 4) : [];
   const jobs = Array.isArray(factory?.jobs) ? factory.jobs.slice(0, 40) : [];
   if (!list.length || !jobs.length) {
-    el.innerHTML = `<p class="support-text" style="margin:0">Order sparklines appear when recovery strategies are computed from engine schedules.</p>`;
+    el.innerHTML = `<p class="support-text viz-empty">Order sparklines appear when recovery strategies are computed from engine schedules.</p>`;
     return;
   }
   const rowH = 14;
@@ -357,7 +357,7 @@ export function renderOrderSparklines(el, plans = [], factory = {}, impact = {},
         const yy = y + 4 - (late * (t / (pts - 1))) * 0.35;
         return `${t ? "L" : "M"}${x.toFixed(1)},${yy.toFixed(1)}`;
       }).join(" ");
-      return `<path d="${line}" fill="none" stroke="${late > 0 ? COL.alarm : COL.ink}" stroke-width="1" data-plan="${safe(p.id)}" data-job="${safe(id)}" data-late="${late}" data-status="${safe(alloc?.status || "")}" style="cursor:pointer"/>`;
+      return `<path d="${line}" fill="none" stroke="${late > 0 ? COL.alarm : COL.ink}" stroke-width="1" data-plan="${safe(p.id)}" data-job="${safe(id)}" data-late="${late}" data-status="${safe(alloc?.status || "")}" class="order-spark-path"/>`;
     }).join("");
     return `<text x="4" y="${y + 4}" fill="${labelFill}" font-size="8" font-family="ui-monospace,monospace">${held ? "◆ " : "□ "}${safe(id)}</text>${sparks}`;
   }).join("");
@@ -413,7 +413,7 @@ export function renderLedgerChain(el, events = [], ledger = {}) {
   if (!el) return;
   const rows = (events || []).slice(0, 12);
   if (!rows.length) {
-    el.innerHTML = `<p class="support-text" style="margin:0;font-family:var(--mono)">Ledger chain fills as session events are recorded.</p>`;
+    el.innerHTML = `<p class="support-text viz-empty viz-mono">Ledger chain fills as session events are recorded.</p>`;
     return;
   }
   const ok = ledger?.ok !== false;

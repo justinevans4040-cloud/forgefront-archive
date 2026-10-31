@@ -361,6 +361,7 @@ test("R7-SL-11 every innerHTML interpolation goes through safe() or num()", () =
       if (/^("[^"]*"|'[^']*')$/.test(expr)) continue;
       // Pre-built HTML fragments composed exclusively from safe()/num() calls.
       if (/^cite\(/.test(expr)) continue;
+      if (expr === 'ai.map(arbCard).join("")') continue; // arbCard escapes all dynamic fields; browser-policy regression exercises hostile input.
       if (["why", "ladder", "bars", "head", "win", "cellHtml", "aiHtml", "stages", "top", "advisory", "decision"].includes(expr)) continue;
       unescaped.push(`${i + 1}:${expr}`);
     }

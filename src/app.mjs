@@ -463,7 +463,7 @@ function renderPlans() {
       selectPlanCard(card.dataset.planCard);
     });
   }
-  for (const button of document.querySelectorAll("[data-plan]")) {
+  for (const button of document.querySelectorAll("#planCards button[data-plan]")) {
     button.addEventListener("click", e => {
       e.stopPropagation();
       selectPlanCard(button.dataset.plan);
@@ -638,20 +638,22 @@ async function confirmConsent() {
   await refreshProgramBridge();
 }
 function setCertificate(text, message) {
+  const previousCertificateText = state.text;
   const clears = !traceImpact(state.factory, validateCertificate(state.factory, text)).blocked;
   const wasBlocked = Boolean(state.impact?.blocked);
   if (text !== state.text || state.approval) resetDecision("certificate evidence changed", { serverRevoke: !clears });
   state.text = text;
   $("certText").value = text;
   recalculate(message);
-  if (clears && wasBlocked) closeMissionOnServer();
+  if (clears && wasBlocked) closeMissionOnServer(previousCertificateText);
 }
 
 /** Certificate now matches: the server re-checks it and records the mission outcome. */
-async function closeMissionOnServer() {
+async function closeMissionOnServer(previousCertificateText) {
   try {
     await ensureOperatorSession();
-    const data = await fetch("/api/mission/close", { method: "POST", headers: apiJsonHeaders(), body: JSON.stringify(currentInputs()) }).then(r => r.json());
+    const mission = await fetch("/api/mission", { headers: apiJsonHeaders() }).then(r => r.json());
+    const data = await fetch("/api/mission/close", { method: "POST", headers: apiJsonHeaders(), body: JSON.stringify({ ...currentInputs(), previousCertificateText, missionTraceId: mission.currentTraceId }) }).then(r => r.json());
     if (data.missionOutcome) addEvent(`Mission ${data.missionOutcome.traceId} closed: ${data.missionOutcome.outcome} (server re-checked the certificate).`);
     renderEvents();
     refreshLedger();
@@ -960,7 +962,7 @@ function renderArbitration() {
   const cellHtml = cells.length ? cells.map(arbCard).join("") : `<div class="support-text">No cell is contested by two shocks right now (active shocks: ${safe(shocks)}). Add a horizontal-cell outage or apply the second shock to see contention.</div>`;
   const tally = state.brief?.arbitration?.tally || {};
   const aiHtml = ai.length
-    ? `<div class="arb-tally">Last brief: ${Object.entries(tally).map(([k, v]) => `${safe(k)} ${num(v)}`).join(" · ")}</div>${num(ai.slice(0, 8).map(arbCard).join(""))}`
+    ? `<div class="arb-tally">Last brief: ${Object.entries(tally).map(([k, v]) => `${safe(k)} ${num(v)}`).join(" · ")}</div>${ai.map(arbCard).join("")}`
     : `<div class="support-text">Generate a brief (or the adversarial brief) to arbitrate model sentences against engine evidence.</div>`;
   el.innerHTML = `<div class="form-label">SHOCK CONTENTION · ${safe(cells.length)} CONTESTED CELL(S) · ACTIVE SHOCKS: ${safe(shocks)}</div>${cellHtml}<div class="form-label">AI CLAIM VS ENGINE</div>${aiHtml}`;
   // CSP forbids inline style attributes; set bar widths through the CSSOM instead.

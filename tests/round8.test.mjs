@@ -179,6 +179,8 @@ test("H6 registry is server-built: a forged client summary cannot add evidence",
   assert.doesNotMatch(res.text, /9999|Free/);
   const adv = await post(s.base, "/api/meta-brief", session.jsonHeaders, { scenarioId: "AEROSPACE-40-LOT-CONFLICT", ...INPUTS, mode: "adversarial" }).then(r => r.json());
   assert.notEqual(adv.status, "COMPLETE");
+  assert.equal(adv.blocked.length, adv.blockedCount, "schema rejections remain visible in the meter and blocked list");
+  assert.ok(adv.arbitration.tally.RESOLVED >= 6, "engine arbitrates rejected structured assertions");
   assert.ok(adv.schemaErrors?.length || adv.blockedCount > 0);
   const none = await post(s.base, "/api/meta-brief", session.jsonHeaders, { scenarioId: "AEROSPACE-40-LOT-CONFLICT", certificateText: MATCHING_CERT });
   assert.equal(none.status, 409);
