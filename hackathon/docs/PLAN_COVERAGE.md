@@ -91,3 +91,14 @@ The ordered runtime residuals are implemented and linked to tests/*/run5-* and e
 | Link availability through judging/finals | Cannot certify future availability. Owner must retain approved published endpoints and verify during the required period |
 
 All remaining items above are external authority, hardware, account, rights, media or final-review gates. No additional unfinished runtime feature from either plan is represented as completed through prose alone. Current model behavior remains Meta-only, explicit Sample, fail-closed keys and advisory-only. The plan's media/public-source requests do not override this run's no-publication/private-code instruction.
+
+
+## Build run seven candidate controls
+
+Run seven adds shared local export-passphrase feedback and API enforcement: 16–160 characters, at least eight distinct case-folded characters, and three distinct whitespace-separated words or three character types. Repeated/predictable prefixes are rejected. This heuristic does not prove entropy; use unique randomly selected words and keep the passphrase separately. Decryption retains the earlier length-only check so existing packets remain recoverable. Pinned scrypt and authenticated encryption remain unchanged.
+
+Provider errors stop the investigation with recorded failure, no substitute narrative and no automatic retry. Select the route and press Investigate to start a deliberate new attempt. The UI labels the stopped live Meta investigation and preserves its trace. No provider switch or automatic Sample occurs. A fresh scenario clears consent, export acknowledgement/passphrase and guide state; reset records a new snapshot and opening decision state, preserved on verified restart. Earlier events remain retained.
+
+Reproduce locally from the repository root with `npm run demo --prefix hackathon`; authenticate using the public synthetic rehearsal token printed by that command. Configure Meta keys only through environment variables. Start the guided scenario, inspect sources, run Spark Open and Wonder, review/type acceptance, simulate the second shock, investigate/accept again, verify and export. No model starts automatically. Stop with Ctrl+C. The clean-start integration test launches this entry with a fresh temporary directory and no stored configuration; it does not claim a separate clean-checkout trial.
+
+Current-run evidence is under evidence/run7 and the root CODEX_BUILD_RUN7_REPORT.md. Automated accessibility coverage is targeted: measured visible text contrast, visible form-control names, document language, no positive tabindex, keyboard skip link and responsive overflow. It is not a complete WCAG audit or physical-phone test. Source stays private; no publication, filming or submission is claimed. Cursor must audit the uncommitted diff before an actual freeze.

@@ -37,7 +37,7 @@ review and deliberate human acceptance.
 7
 00:02:15,000 --> 00:02:40,000
 Verify the hash-chained, tamper-evident history.
-Export with a separate passphrase.
+Export with a strong separate passphrase.
 Retain the independent checkpoint separately.
 
 8

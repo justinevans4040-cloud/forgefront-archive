@@ -18,3 +18,14 @@ Caption policy: the narration above is the manual caption draft. Retiming agains
 Recording QA remains blocked on actual capture: verify microphone and ten-second rehearsal; full playback; exactly 180 seconds; readable source claims, keyboard focus, model labels and captions; no secrets/private windows; correct candidate hashes; no legacy root footage. Final MP4/SRT, thumbnail, media hashes and signed-out links require separately authorized work.
 
 Machine-readable timed draft: [CAPTIONS_DRAFT.srt](CAPTIONS_DRAFT.srt). It follows the eight target shots and spans exactly 180 seconds, but is not final caption timing or recording evidence. Retiming and readable cue splitting must follow the actual human narration. Owner gates are in [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md).
+
+
+## Build run seven candidate controls
+
+Run seven adds shared local export-passphrase feedback and API enforcement: 16–160 characters, at least eight distinct case-folded characters, and three distinct whitespace-separated words or three character types. Repeated/predictable prefixes are rejected. This heuristic does not prove entropy; use unique randomly selected words and keep the passphrase separately. Decryption retains the earlier length-only check so existing packets remain recoverable. Pinned scrypt and authenticated encryption remain unchanged.
+
+Provider errors stop the investigation with recorded failure, no substitute narrative and no automatic retry. Select the route and press Investigate to start a deliberate new attempt. The UI labels the stopped live Meta investigation and preserves its trace. No provider switch or automatic Sample occurs. A fresh scenario clears consent, export acknowledgement/passphrase and guide state; reset records a new snapshot and opening decision state, preserved on verified restart. Earlier events remain retained.
+
+Reproduce locally from the repository root with `npm run demo --prefix hackathon`; authenticate using the public synthetic rehearsal token printed by that command. Configure Meta keys only through environment variables. Start the guided scenario, inspect sources, run Spark Open and Wonder, review/type acceptance, simulate the second shock, investigate/accept again, verify and export. No model starts automatically. Stop with Ctrl+C. The clean-start integration test launches this entry with a fresh temporary directory and no stored configuration; it does not claim a separate clean-checkout trial.
+
+Current-run evidence is under evidence/run7 and the root CODEX_BUILD_RUN7_REPORT.md. Automated accessibility coverage is targeted: measured visible text contrast, visible form-control names, document language, no positive tabindex, keyboard skip link and responsive overflow. It is not a complete WCAG audit or physical-phone test. Source stays private; no publication, filming or submission is claimed. Cursor must audit the uncommitted diff before an actual freeze.
