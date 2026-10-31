@@ -66,7 +66,7 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `88bca33` — Persist ledger recovery, durable consent, client quotas and separated rights. (`2026-10-31 12:17:41 -0700`)
 - `a223c19` — Document run-five controls, fixture alignment and judge materials. (`2026-10-31 12:17:49 -0700`)
 - `70a4034` — Retain run-five verification evidence artifacts. (`2026-10-31 12:17:58 -0700`)
-- Report commit — Record Codex run-five handoff and Cursor audit three report (this file; see `git log -1` after push-less local commit)
+- `96c3467` — Record Codex run-five handoff and Cursor audit three report. (`2026-10-31 12:18:20 -0700`)
 
 ## Remaining gaps (honest)
 
