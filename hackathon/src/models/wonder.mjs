@@ -86,7 +86,7 @@ export function createWonderClient(options = {}) {
           sample: false,
           label: "LIVE — Muse Wonder",
           provider: WONDER_ROUTE.provider,
-          modelId: body?.model ?? body?.model_id ?? WONDER_ROUTE.model,
+          modelId: body?.model ?? body?.model_id ?? null,
           requestId: body?.id ?? body?.request_id ?? null,
           text,
           toolCalls: Object.freeze([]),

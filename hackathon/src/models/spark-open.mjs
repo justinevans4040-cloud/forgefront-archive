@@ -104,7 +104,7 @@ export function createSparkOpenClient(options = {}) {
           sample: false,
           label: `LIVE — Muse Spark Open (${route.provider})`,
           provider: route.provider,
-          modelId: body?.model ?? route.model,
+          modelId: body?.model ?? null,
           requestId: body?.id ?? null,
           text: typeof message.content === "string" ? message.content : "",
           toolCalls: Object.freeze(toolCalls),

@@ -1,18 +1,13 @@
 {
-  "route": "muse-wonder",
-  "provider": "meta-model-api",
+  "provider": "wonder",
   "endpoint": "https://api.meta.ai/v1/responses",
   "requestedModel": "muse-wonder-1.0",
   "authEnv": "MUSE_API_KEY",
-  "docsAuthEnv": "MODEL_API_KEY",
-  "keyPresent": false,
-  "status": null,
-  "modelId": null,
-  "requestId": null,
-  "latencyMs": null,
-  "errorText": "MUSE_API_KEY env var is missing",
-  "notes": [
-    "Protocol from https://dev.meta.ai/docs/overview (Responses API).",
-    "Project contract reads MUSE_API_KEY; official docs show MODEL_API_KEY."
-  ]
+  "keyPresent": true,
+  "passed": true,
+  "status": "PASS",
+  "returnedModel": "muse-wonder-1.0",
+  "requestId": "resp_6ae600838cd8426459024ee5",
+  "text": "SMOKE_OK_9e6ca34a16d73214",
+  "elapsedMs": 2072
 }

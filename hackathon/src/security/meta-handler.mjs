@@ -1,0 +1,58 @@
+import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { createModelClient } from '../models/client.mjs';
+import { SPARK_BASETEN_ROUTE, SPARK_FIREWORKS_ROUTE } from '../models/routes.mjs';
+
+function fail(status, message) { return Object.assign(new Error(message), { status }); }
+function equal(a, b) {
+  const left = Buffer.from(String(a || ''));
+  const right = Buffer.from(String(b || ''));
+  return left.length === right.length && timingSafeEqual(left, right);
+}
+
+export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fetch } = {}) {
+  const sessions = new Map();
+  let windowStart = 0;
+  let requests = 0;
+  return async function handle(req, res, path, guards, snapshot) {
+    if (!['/api/meta/session', '/api/meta/respond'].includes(path)) return null;
+    guards.assertOrigin(req);
+    if (Date.now() - windowStart > 60_000) { windowStart = Date.now(); requests = 0; }
+    if (++requests > 20) { res.setHeader('Retry-After', '60'); throw fail(429, 'Meta route rate limit exceeded'); }
+    if (req.method !== 'POST') throw fail(405, 'POST required');
+    if (path === '/api/meta/session') {
+      if (!env.HACKATHON_ADMIN_TOKEN) throw fail(503, 'HACKATHON_ADMIN_TOKEN is not configured');
+      if (!equal(req.headers.authorization, `Bearer ${env.HACKATHON_ADMIN_TOKEN}`)) throw fail(401, 'Authentication required');
+      const session = randomBytes(32).toString('hex');
+      const csrf = randomBytes(32).toString('hex');
+      for (const [key, value] of sessions) if (value.expires <= Date.now()) sessions.delete(key);
+      if (sessions.size >= 100) throw fail(429, 'Session capacity reached');
+      sessions.set(session, { csrf, expires: Date.now() + 10 * 60_000 });
+      return { session, csrf };
+    }
+    const session = sessions.get(req.headers['x-session-token']);
+    if (!session || session.expires <= Date.now()) throw fail(401, 'Valid session required');
+    if (!equal(req.headers['x-csrf-token'], session.csrf)) throw fail(403, 'Valid CSRF token required');
+    const body = await guards.readJson(req);
+    if (!['wonder', 'baseten', 'fireworks'].includes(body.provider)) throw fail(400, 'Select wonder, baseten or fireworks');
+    if (typeof body.prompt !== 'string' || !body.prompt.trim() || body.prompt.length > 4000) throw fail(400, 'Prompt must contain 1 to 4000 characters');
+    const authEnv = { wonder: 'MUSE_API_KEY', baseten: 'BASETEN_API_KEY', fireworks: 'FIREWORKS_API_KEY' }[body.provider];
+    if (!env[authEnv]?.trim()) throw fail(503, `${authEnv} is unavailable`);
+    const client = body.provider === 'wonder'
+      ? createModelClient('wonder', { apiKey: env[authEnv], fetchImpl })
+      : createModelClient('spark-open', { apiKey: env[authEnv], route: body.provider === 'baseten' ? SPARK_BASETEN_ROUTE : SPARK_FIREWORKS_ROUTE, fetchImpl });
+    let result;
+    try {
+      result = await client.complete({ prompt: `Read-only advisory response. Synthetic scenario ${snapshot.snapshotDigest}. Never approve operational release. User request: ${body.prompt}` });
+    } catch { throw fail(502, 'Meta provider request failed'); }
+    if (!result.text?.trim()) throw fail(502, 'Meta provider returned no text');
+    // Provider text is untrusted, not a validated claim or an operational instruction.
+    let text = result.text;
+    for (const name of ['MUSE_API_KEY', 'MODEL_API_KEY', 'BASETEN_API_KEY', 'FIREWORKS_API_KEY', 'HACKATHON_ADMIN_TOKEN']) {
+      if (env[name]) text = text.split(env[name]).join('[REDACTED]');
+    }
+    return { mode: result.mode, sample: result.sample, provider: body.provider,
+      requestedModel: client.route.model, returnedModel: result.modelId, requestId: result.requestId,
+      text, validation: 'UNVALIDATED_MODEL_OUTPUT', label: 'SYNTHETIC; ADVISORY ONLY',
+      snapshotDigest: snapshot.snapshotDigest, operationalRelease: false };
+  };
+}

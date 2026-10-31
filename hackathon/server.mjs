@@ -2,10 +2,11 @@
 /**
  * HTTP assembly skeleton for the fresh hackathon rebuild.
  * Loopback bind by default; Host/Origin allowlist; public health only.
- * Scenario analysis is deterministic; Meta agent routes are not wired yet.
+ * Scenario analysis is deterministic; authenticated Meta responses are advisory only.
  */
 
 import http from "node:http";
+import { createMetaHandler } from "./src/security/meta-handler.mjs";
 import { fileURLToPath } from "node:url";
 import { ERROR_CODES } from "./src/contracts.mjs";
 import { analyzeSnapshot } from "./src/domain/engine.mjs";
@@ -38,6 +39,7 @@ function sendError(res, err) {
 
 export function createApp(options = {}) {
   const guards = createRequestGuards(options.guards);
+  const handleMeta = createMetaHandler(options.models);
   let snapshot = options.snapshot || createSnapshot(buildDemoScenarioInput());
   let tools = createToolDispatcher(snapshot);
 
@@ -52,6 +54,8 @@ export function createApp(options = {}) {
 
       const url = new URL(req.url || "/", `http://${req.headers.host || "127.0.0.1"}`);
       const path = url.pathname;
+      const meta = await handleMeta(req, res, path, guards, snapshot);
+      if (meta) { sendJson(res, 200, meta); return; }
 
       if (req.method === "GET" && path === "/health") {
         sendJson(res, 200, { ok: true, service: "forgefront-hackathon" });
