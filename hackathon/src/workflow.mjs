@@ -72,7 +72,7 @@ export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
     events=readEvents();
     for(const e of events){
       if(e.type==='snapshot_initialized')snapshot=createSnapshot(e.data.snapshot);
-      if(e.type==='snapshot_changed'){snapshot=createSnapshot(e.data.snapshot);decision={status:'invalidated',operationalRelease:false};pending.clear();}
+      if(e.type==='snapshot_changed'){snapshot=createSnapshot(e.data.snapshot);decision={status:e.data.reset===true?'none':'invalidated',operationalRelease:false};pending.clear();}
       if(e.type==='investigation_completed')runs.push(e.data);
       if(e.type==='consent_reviewed'&&e.data.expires>now())pending.set(e.data.nonce,e.data);
       if(e.type==='decision_accepted'){decision=e.data;pending.delete(e.data.nonce);}
@@ -110,7 +110,7 @@ export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
       verify();if(active)fail('INVESTIGATION_IN_PROGRESS');
       if(jobs.size>=32){const done=[...jobs].find(([,j])=>j.status!=='running');if(done)jobs.delete(done[0]);else fail('JOB_CAPACITY');}
       const jobId=randomUUID();const job={jobId,actor:hash(actor),status:'running'};jobs.set(jobId,job);
-      this.investigate(client,operator).then(result=>{job.status='completed';job.result=result;},()=>{job.status='failed';job.failure='INVESTIGATION_FAILED_OR_STALE';});
+      this.investigate(client,operator).then(result=>{job.status='completed';job.result=result;},error=>{job.status='failed';job.failure=typeof error?.message==='string'&&error.message?error.message:'INVESTIGATION_FAILED_OR_STALE';});
       return {jobId,status:job.status};
     },
     investigationStatus(jobId,actor){verify();const job=jobs.get(jobId);if(!job||job.actor!==hash(actor))fail('UNKNOWN_INVESTIGATION_JOB');const {actor:owner,...result}=job;return result;},
@@ -139,7 +139,7 @@ export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
       const input={...snapshot,cells:snapshot.cells.map(c=>({...c,online:c.cellId===cellId?false:c.online})),incident:{...snapshot.incident,summary:snapshot.incident.summary+` Secondary shock: ${cellId} unavailable.`}};
       const next=createSnapshot(input);append('snapshot_changed',{priorDigest:snapshot.snapshotDigest,snapshot:next,operatorId:operator.id});snapshot=next;pending.clear();decision={status:'invalidated',operationalRelease:false};return this.status();
     },
-    reset(operator={id:'local-operator'}){verify();const next=createSnapshot({...buildDemoScenarioInput(),scenarioId:'scenario-cert-hold-'+randomUUID()});append('snapshot_changed',{priorDigest:snapshot.snapshotDigest,snapshot:next,operatorId:operator.id});snapshot=next;pending.clear();decision={status:'invalidated',operationalRelease:false};return this.status();},
+    reset(operator={id:'local-operator'}){verify();const next=createSnapshot({...buildDemoScenarioInput(),scenarioId:'scenario-cert-hold-'+randomUUID()});append('snapshot_changed',{priorDigest:snapshot.snapshotDigest,snapshot:next,reset:true,operatorId:operator.id});snapshot=next;pending.clear();decision={status:'none',operationalRelease:false};return this.status();},
     exportCheckpoint(){const v=verify();return {format:'FORGEFRONT_CHECKPOINT_V1',count:v.count,head:v.head,signature:v.signature??hmac(v.head),synthetic:true,operationalRelease:false};},
     exportReport(){return {text:readablePacket(this.exportPacket()),format:'MARKDOWN',synthetic:true,operationalRelease:false};},
     exportPacket(){const state=this.status();return {...state,snapshots:[...new Map([...events.filter(e=>['snapshot_initialized','snapshot_changed'].includes(e.type)).map(e=>e.data.snapshot),snapshot].map(s=>[s.snapshotDigest,s])).values()],format:'FORGEFRONT_ADVISORY_PACKET',label:'PLAINTEXT EXPORT; SYNTHETIC; ILLUSTRATIVE COSTS; ADVISORY ONLY',ledgerDescription:'hash-chained, tamper-evident',events,operationalRelease:false};}

@@ -13,6 +13,7 @@ test('encrypted export requires session, accepts auditor and never needs plainte
   const envelope=await response.json();assert.equal(envelope.format,'FFR_ENCRYPTED_EXPORT_V1');assert.equal(envelope.kdf,'scrypt-N16384-r8-p1');
   assert.ok(!JSON.stringify(envelope).includes('events'));
   assert.equal((await post('/api/workflow/encrypted-export',{passphrase:'short'},headers)).status,400);
+  for(const passphrase of ['aaaaaaaaaaaaaaaa','passwordpasswordpassword','one one one one one'])assert.equal((await post('/api/workflow/encrypted-export',{passphrase},headers)).status,400);
   assert.equal((await post('/api/workflow/export',{},headers)).status,400);
   assert.equal((await post('/api/workflow/export',{acknowledgePlaintext:'EXPORT PLAINTEXT'},headers)).status,200);
  }finally{await app.close();}

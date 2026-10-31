@@ -16,9 +16,11 @@ test('investigation dispatches multiple read-only steps and validates exact sour
   assert.equal(result.operationalRelease,false);
   assert.equal(result.proposalValid,true);
 });
-test('one transient retry is logged, stays on the same model and cannot hide outages',async()=>{
- let attempts=0;const records=[];const c=client([]);c.complete=async()=>{if(++attempts===1)throw Object.assign(new Error('HTTP failure'),{status:429});return {modelId:'verified-meta',text:'{"action":"final","claims":[]}'};};
- const result=await investigate({snapshot,client:c,record:async r=>records.push(r)});assert.equal(attempts,2);assert.equal(records.length,2);assert.equal(records[0].failure,'MODEL_HTTP_429');assert.equal(result.proposalValid,false);
+test('provider errors and timeout stop with recorded failure and require explicit retry',async()=>{
+ for(const status of [429,503,null,'timeout']){let attempts=0;const records=[];const c=client([]);c.complete=async()=>{attempts++;throw Object.assign(Error('controlled failure'),status==='timeout'?{name:'AbortError'}:status?{status}:{});};
+ const result=await investigate({snapshot,client:c,record:async r=>records.push(r)});assert.equal(attempts,1);assert.equal(records.length,1);assert.equal(result.proposalValid,false);assert.equal(result.narrative,'');assert.equal(result.run.sample,false);assert.equal(records[0].failure,status==='timeout'?'MODEL_TIMEOUT':status?'MODEL_HTTP_'+status:'INVALID_OR_FAILED_MODEL_RESPONSE');
+ await investigate({snapshot,client:c});assert.equal(attempts,2);
+ }
 });
 test('wrong values, units, source entities and fabricated citations are rejected',async()=>{
   const result=await investigate({snapshot,client:client([{action:'final',claims:[

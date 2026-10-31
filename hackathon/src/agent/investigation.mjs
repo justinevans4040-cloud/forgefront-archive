@@ -7,10 +7,10 @@ import { redactSecrets } from '../security/redact.mjs';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 export async function investigate({snapshot,client,record=async()=>{},secrets=[]}) {
-  const runId=randomUUID(); const calls=[]; let final=null;let retryUsed=false;
+  const runId=randomUUID(); const calls=[]; let final=null;
   const clean=value=>redactSecrets(value,secrets);
   const wrapped={...client, async complete(request){
-    let started=Date.now();const deadline=started+request.timeoutMs; let result; let status='rejected'; let failure=null;
+    let started=Date.now(); let result; let status='rejected'; let failure=null;
     try {
       // A tested JSON envelope is shared across Responses and Chat Completions.
       // No native Wonder tool support is assumed.
@@ -21,14 +21,7 @@ export async function investigate({snapshot,client,record=async()=>{},secrets=[]
       const hasOptions=observations.some(o=>Array.isArray(o.options));
       const ready=hasIncident&&hasOptions;
       messages.push({role:'user',content:ready?'Evidence gathering is complete. No further tools are needed or available. Return action final now, selecting an exact feasible optionId and including source claims with exact documentId, recordId, field, value and unit from the incident registry. Add a concise counterfactual narrative comparing computed options and name assumptions. JSON only.':`Model turn ${calls.length+1} of 6. Next call ${hasIncident?'compare_recovery_options':'get_incident'} with empty arguments. Return one JSON tool envelope only.`});
-      try{result=await client.complete({messages,timeoutMs:request.timeoutMs,maxTokens:ready?2048:1024,analysis:request.analysis});}
-      catch(error){
-        if(retryUsed||![429,500,502,503,504].includes(error.status)||Date.now()>=deadline)throw error;
-        retryUsed=true;
-        const failed={type:'model_call',runId,snapshotDigest:snapshot.snapshotDigest,provider:client.route?.provider??null,requestedModel:client.route?.model??null,returnedModel:null,mode:client.mode,sample:false,status:'rejected',failure:`MODEL_HTTP_${error.status}`,latencyMs:Date.now()-started,usage:null,responseDigest:null,protocol:'JSON_ENVELOPE',operationalRelease:false};
-        calls.push(failed);await record(clean(failed));started=Date.now();
-        result=await client.complete({messages,timeoutMs:Math.max(1,deadline-Date.now()),maxTokens:ready?2048:1024,analysis:request.analysis});
-      }
+      result=await client.complete({messages,timeoutMs:request.timeoutMs,maxTokens:ready?2048:1024,analysis:request.analysis});
       if(!client.sample && result.modelId!==client.route.model)throw new Error('MODEL_IDENTITY_MISMATCH');
       if(client.sample){status='accepted';return result;}
       const text=result.text.trim().replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,'');
@@ -44,7 +37,7 @@ export async function investigate({snapshot,client,record=async()=>{},secrets=[]
       }
       if(envelope.action!=='final' || !Array.isArray(envelope.claims))throw new Error('INVALID_MODEL_ENVELOPE');
       final=clean(envelope); status='accepted';return {...result,toolCalls:[]};
-    }catch(error){failure=error?.status ? `MODEL_HTTP_${error.status}` : ['MODEL_IDENTITY_MISMATCH','INVALID_MODEL_ENVELOPE'].includes(error.message)?error.message:'INVALID_OR_FAILED_MODEL_RESPONSE'; throw new Error(failure);}
+    }catch(error){failure=error?.name==='AbortError'?'MODEL_TIMEOUT':error?.status ? `MODEL_HTTP_${error.status}` : ['MODEL_IDENTITY_MISMATCH','INVALID_MODEL_ENVELOPE'].includes(error.message)?error.message:'INVALID_OR_FAILED_MODEL_RESPONSE'; throw new Error(failure);}
     finally {
       const entry=clean({type:'model_call',runId,snapshotDigest:snapshot.snapshotDigest,provider:client.route?.provider??null,requestedModel:client.route?.model??null,returnedModel:result?.modelId??null,requestId:result?.requestId??null,mode:client.mode,sample:Boolean(client.sample),status,failure,latencyMs:Date.now()-started,usage:result?.usage??null,responseDigest:result?.text?digest(result.text):null,protocol:'JSON_ENVELOPE',operationalRelease:false});
       calls.push(entry);await record(entry);

@@ -1,3 +1,4 @@
+import {passphraseFeedback} from '../../public/passphrase.mjs';
 import {randomBytes, scrypt as derive, createCipheriv, createDecipheriv} from 'node:crypto';
 import {promisify} from 'node:util';
 const scrypt=promisify(derive);
@@ -6,7 +7,7 @@ const SCRYPT={N:16384,r:8,p:1,maxmem:64*1024*1024};
 const aad=Buffer.from('FFR_ENCRYPTED_EXPORT_V1');
 function check(passphrase){if(typeof passphrase!=='string'||passphrase.length<16||passphrase.length>160)throw Object.assign(Error('Use a separate export passphrase of 16 to 160 characters'),{status:400});}
 export async function encryptPacket(packet,passphrase){
- check(passphrase);const salt=randomBytes(16),iv=randomBytes(12);const key=await scrypt(passphrase,salt,32,SCRYPT);
+ const feedback=passphraseFeedback(passphrase);if(!feedback.ok)throw Object.assign(Error(feedback.message),{status:400});const salt=randomBytes(16),iv=randomBytes(12);const key=await scrypt(passphrase,salt,32,SCRYPT);
  const cipher=createCipheriv('aes-256-gcm',key,iv);cipher.setAAD(aad);
  const data=Buffer.concat([cipher.update(JSON.stringify(packet),'utf8'),cipher.final()]);key.fill(0);
  return {format:'FFR_ENCRYPTED_EXPORT_V1',kdf:'scrypt-N16384-r8-p1',salt:salt.toString('base64'),iv:iv.toString('base64'),tag:cipher.getAuthTag().toString('base64'),data:data.toString('base64')};
