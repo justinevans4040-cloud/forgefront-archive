@@ -9,6 +9,6 @@ export function guideStep(state,guide){
  if(current===guide.initialDigest)return step('shock',4,'Disrupt the plan again','Take CELL-MILL-2 offline. The old acceptance must become invalid.','shock');
  if(!live(current,['baseten','fireworks','meta-model-api']))return step('recover',5,'Reinvestigate changed capacity','Run your selected Meta route again. Compare the new constraints with the original run.','investigate');
  if(state.decision.status!=='accepted')return step('reaccept',6,'Review the revised recovery','Inspect the changed options and deliberately accept a feasible revised plan.','options');
- if(guide.exported!==state.ledger?.head||guide.verified!==state.ledger?.head||guide.checkpoint!==state.ledger?.head)return step('export',7,'Verify and retain evidence','Verify the ledger, export the packet and retain the independent checkpoint separately.','export');
+ if(guide.exported!==state.ledger?.head||guide.verified!==state.ledger?.head||guide.checkpoint!==state.ledger?.head)return step('export',7,'Verify and retain evidence','Verify the ledger, export with a separate passphrase and retain the independent checkpoint separately.','encrypted-export');
  return step('complete',8,'Recovery story complete','The packet preserves live routes, source claims, the invalidated decision and revised acceptance.','ledger');
 }

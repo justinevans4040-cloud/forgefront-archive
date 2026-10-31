@@ -5,7 +5,7 @@ let requestBusy=false;
 const titles={wait_replenishment:'Wait for replenishment',allocate_substitute:'Use verified substitute',split_capacity:'Split available capacity'};
 function text(tag,value,className){const e=document.createElement(tag);e.textContent=String(value??'');if(className)e.className=className;return e;}
 function notice(message,error=false){$('notice').textContent=message;$('notice').classList.toggle('error',error);}
-async function api(action,body={}){const response=await fetch('/api/workflow/'+action,{method:'POST',headers:{'Content-Type':'application/json',...auth},body:JSON.stringify(body)});const result=await response.json();if(response.status===401){auth={};envelope=null;$('plaintext-ack').checked=false;$('room').hidden=true;$('login').hidden=false;$('admin').focus();}
+async function api(action,body={}){const response=await fetch('/api/workflow/'+action,{method:'POST',headers:{'Content-Type':'application/json',...auth},body:JSON.stringify(body)});const result=await response.json();if(response.status===401){auth={};envelope=null;$('plaintext-ack').checked=false;$('export-passphrase').value='';$('room').hidden=true;$('login').hidden=false;$('admin').focus();}
 if(!response.ok)throw new Error(result.error?.message??'Request failed');return result;}
 async function busy(button,task){if(requestBusy)return;requestBusy=true;const controls=[...document.querySelectorAll('button,select')];const prior=controls.map(e=>e.disabled);controls.forEach(e=>e.disabled=true);button.setAttribute('aria-busy','true');try{await task();}catch(error){notice(error.message,true);}finally{requestBusy=false;controls.forEach((e,i)=>{if(e.isConnected)e.disabled=prior[i];});button.removeAttribute('aria-busy');if(state&&Object.keys(auth).length)render();}}
 async function refresh(){state=await api('status');if(!envelope&&state.pendingConsents?.length){envelope=state.pendingConsents.at(-1);$('consent').hidden=false;$('confirm-phrase').textContent=`APPROVE ${envelope.optionId}`;$('review-detail').textContent=`Restored encrypted review · plan ${envelope.planDigest.slice(0,12)} · expires in ${Math.max(0,Math.ceil((envelope.expires-Date.now())/1000))} seconds. Review the current option before confirming.`;$('typed').value='';}render();}
@@ -72,6 +72,14 @@ $('guide-next').addEventListener('click',()=>{
 });
 $('checkpoint').addEventListener('click',()=>busy($('checkpoint'),async()=>{const checkpoint=await api('checkpoint');download('forgefront-independent-checkpoint.json',JSON.stringify(checkpoint,null,2),'application/json');if(guide)guide.checkpoint=checkpoint.head;renderGuide();notice('Checkpoint exported. Move it to independent storage before relying on rollback detection.');}));
 $('report').addEventListener('click',()=>busy($('report'),async()=>{download('forgefront-recovery-report.md',(await api('report',{acknowledgePlaintext:'EXPORT PLAINTEXT'})).text,'text/markdown');notice('Readable synthetic evidence report downloaded.');}));
-$('logout').addEventListener('click',()=>busy($('logout'),async()=>{const r=await fetch('/api/meta/logout',{method:'POST',headers:{'Content-Type':'application/json',...auth},body:'{}'});if(!r.ok)throw Error('Lock request failed');auth={};$('plaintext-ack').checked=false;$('operator-identity').textContent='';state=null;run=null;envelope=null;guide=null;$('room').hidden=true;$('login').hidden=false;$('admin').focus();notice('Session revoked. Authenticate to continue.');}));
+$('logout').addEventListener('click',()=>busy($('logout'),async()=>{const r=await fetch('/api/meta/logout',{method:'POST',headers:{'Content-Type':'application/json',...auth},body:'{}'});if(!r.ok)throw Error('Lock request failed');auth={};$('plaintext-ack').checked=false;$('export-passphrase').value='';$('operator-identity').textContent='';state=null;run=null;envelope=null;guide=null;$('room').hidden=true;$('login').hidden=false;$('admin').focus();notice('Session revoked. Authenticate to continue.');}));
 
 $('plaintext-ack').addEventListener('change',()=>{if(state)render();});
+
+$('encrypted-export').addEventListener('click',()=>busy($('encrypted-export'),async()=>{
+ const passphrase=$('export-passphrase').value;$('export-passphrase').value='';
+ if(passphrase.length<16)throw Error('Use a separate export passphrase of at least 16 characters.');
+ const encrypted=await api('encrypted-export',{passphrase});
+ download('forgefront-evidence.encrypted.json',JSON.stringify(encrypted,null,2),'application/json');
+ if(guide)guide.exported=state.ledger.head;renderGuide();notice('Encrypted evidence packet exported. Keep the passphrase separately and retain an independent checkpoint.');
+}));
