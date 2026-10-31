@@ -26,3 +26,7 @@ All product AI is Meta Muse Wonder or Muse Spark Open only. Sample mode is a lab
 ## Provider validation contribution
 
 The provider smoke validates Wonder, Baseten and Fireworks independently with exact nonce output and returned model checks. The protected diagnostic Meta route uses authenticated sessions and CSRF and marks responses as unvalidated advisory output. Baseten smoke reserves reasoning and final-answer tokens. Live provider and protected-route evidence is in evidence/api-smoke. Root demo repairs are legacy acceptance work and are excluded from the hackathon demo contribution claim.
+
+## Bounded recovery investigation
+
+The new src/agent/investigation.mjs connects the existing read-only dispatcher and calculation engine to a shared JSON envelope protocol for Muse Wonder and Muse Spark Open. Each call records route, returned identity, latency, usage when supplied, response digest and explicit failure without raw prompts or responses. Structured source claims require exact evidence ID, source document/record/field, value and unit. Free text remains visibly unvalidated. Models cannot approve or release. Unit tests cover multi-step dispatch, fabricated quantities/units, unknown tools, identity rejection and redacted records. This is newly authored runtime work; legacy product code is not imported.
