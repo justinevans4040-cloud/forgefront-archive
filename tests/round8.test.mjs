@@ -97,14 +97,22 @@ test("H1 consent: actor bound to session, token bound to session, single use", {
 });
 
 test("H1 consent: approvals expire (APPROVAL_TTL_SEC) and Kanban is re-gated", { timeout: 20000 }, async t => {
-  const s = await boot({ APPROVAL_TTL_SEC: "1" }); t.after(() => s.child.kill());
+  // TTL must outlast approve+first-read under parallel load; wait is driven by returned expiresAt, not a fixed 1s race.
+  const s = await boot({ APPROVAL_TTL_SEC: "3" }); t.after(() => s.child.kill());
   const session = await createTestSession(s.base);
   const { body } = await approve(s.base, session);
   assert.equal(body.status, "ACCEPTED");
+  assert.ok(body.expiresAt, "confirm response exposes expiresAt for deterministic wait");
   const hdrs = { ...session.jsonHeaders, "X-Scenario-Hash": scenarioHash(INPUTS) };
   assert.equal((await fetch(`${s.base}/api/kanban`, { headers: hdrs })).status, 200);
-  await sleep(1300);
-  const expired = await fetch(`${s.base}/api/kanban`, { headers: hdrs });
+  const untilExpiry = Date.parse(body.expiresAt) - Date.now();
+  await sleep(Math.max(untilExpiry + 200, 200));
+  let expired;
+  for (let i = 0; i < 30; i++) {
+    expired = await fetch(`${s.base}/api/kanban`, { headers: hdrs });
+    if (expired.status === 403) break;
+    await sleep(100);
+  }
   assert.equal(expired.status, 403);
   assert.equal((await expired.json()).status, "CONSENT_EXPIRED");
   assert.ok((await ledgerLines(s.ledger)).some(e => e.action === "CONSENT_EXPIRED"));
@@ -424,7 +432,7 @@ test("M8 /api/session is rate limited and the session map is capped", { timeout:
 
 /* ---------------- M9 smoke finder ---------------- */
 test("M9 browser smoke finds Windows Chrome/Edge and honors CHROME_PATH", () => {
-  const win = chromeCandidates({ PROGRAMFILES: "C:\\Program Files", "PROGRAMFILES(X86)": "C:\\Program Files (x86)", LOCALAPPDATA: "C:\\Users\\j\\AppData\\Local", PATH: "" }, "win32");
+  const win = chromeCandidates({ PROGRAMFILES: "C:\\Program Files", "PROGRAMFILES(X86)": "C:\\Program Files (x86)", LOCALAPPDATA: "C:\\SyntheticProfile\\AppData\\Local", PATH: "" }, "win32");
   assert.ok(win.some(p => /Google.Chrome.Application.chrome\.exe$/.test(p)));
   assert.ok(win.some(p => /Microsoft.Edge.Application.msedge\.exe$/.test(p)));
   assert.equal(chromeCandidates({ CHROME_PATH: "/opt/x/chrome", PATH: "" }, "linux")[0], "/opt/x/chrome");
