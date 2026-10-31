@@ -1,19 +1,19 @@
 ﻿{
-    "sha256":  "865c441830f036a6283736b2fd12829c78a3a1ad13cbe09975a49e5821c4a3c7",
+    "sha256":  "bdbbb375cba22ed568c4c6f486abfde271e6db86bfdbcb727915cafc99d75c64",
     "mirrors":  [
                     {
                         "destination":  "Desktop/build-mirror/CURSOR_AUDIT_REPORT_6.md",
-                        "sha256":  "865c441830f036a6283736b2fd12829c78a3a1ad13cbe09975a49e5821c4a3c7",
+                        "sha256":  "bdbbb375cba22ed568c4c6f486abfde271e6db86bfdbcb727915cafc99d75c64",
                         "matches":  true
                     },
                     {
                         "destination":  "Desktop/brain-mirror/CURSOR_AUDIT_REPORT_6.md",
-                        "sha256":  "865c441830f036a6283736b2fd12829c78a3a1ad13cbe09975a49e5821c4a3c7",
+                        "sha256":  "bdbbb375cba22ed568c4c6f486abfde271e6db86bfdbcb727915cafc99d75c64",
                         "matches":  true
                     },
                     {
                         "destination":  "Desktop/session-memory-mirror/CURSOR_AUDIT_REPORT_6.md",
-                        "sha256":  "865c441830f036a6283736b2fd12829c78a3a1ad13cbe09975a49e5821c4a3c7",
+                        "sha256":  "bdbbb375cba22ed568c4c6f486abfde271e6db86bfdbcb727915cafc99d75c64",
                         "matches":  true
                     }
                 ],

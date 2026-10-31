@@ -16,7 +16,7 @@ PASS for local synthetic Meta recovery-room freeze-candidate scope after audit-s
 
 | Claim | Verified? | Evidence |
 |---|---|---|
-| Public-path sanitation + evidence redaction | Yes after fix | `public-evidence.mjs`, `capture-evidence.mjs`, `judge-check.mjs`; mirrors rewritten to `Desktop/<role-mirror>/â€¦`; audit-six extends scrub for file-URL drives and mirror-folder labels |
+| Public-path sanitation + evidence redaction | Yes after fix | `public-evidence.mjs`, `capture-evidence.mjs`, `judge-check.mjs`; mirrors rewritten to `Desktop/<role-mirror>/Ã¢â‚¬Â¦`; audit-six extends scrub for file-URL drives and mirror-folder labels |
 | Judge-facing root README | Yes after fix | README leads with recovery room + Meta routes + one-command demo; **five showcase images restored** from submission pattern (Codex rewrite had dropped them) |
 | CONTRIBUTING / SECURITY / issue+PR templates | Yes | New files present; SECURITY uses GitHub advisories wording; no invented contact |
 | Credential-free pinned CI | Yes | `contents: read`, pinned action SHAs, gitleaks checksum, both suites + judge check |
@@ -24,19 +24,19 @@ PASS for local synthetic Meta recovery-room freeze-candidate scope after audit-s
 | Deeper keyboard/accessibility checks | Yes (targeted) | browser-smoke CDP tree + Tab/Enter; focus after login/accept; not WCAG |
 | Docs/checklist/contributions/security refreshed | Yes after fix | Run-eight sections present; tool-vendor names removed from product docs; control map extended |
 | Hackathon 120 / root 253 / gitleaks clean (Codex) | Baseline yes; audit-six **121** hackathon | Root **253**; gitleaks clean (78 commits scanned this audit) |
-| Flaky one-second approval under parallel root runs | Gap found + fixed | `root-npm-final.txt` showed H1 403â‰ 200 before first Kanban read; TTL=3 + `expiresAt` wait/poll |
+| Flaky one-second approval under parallel root runs | Gap found + fixed | `root-npm-final.txt` showed H1 403Ã¢â€°Â 200 before first Kanban read; TTL=3 + `expiresAt` wait/poll |
 | Fresh Wonder + Baseten + Fireworks provider smoke | Yes (Codex evidence) | `evidence/run8/providers.json` (keys not printed) |
 | Meta-only AI; Sample explicit-only; `operationalRelease` false | Yes | Allowlists retained; no non-Meta providers in product code |
-| No rebuild / no tool-vendor names in judge surfaces | Gap found + fixed | Product docs called work a â€œrebuildâ€ and named Cursor/Codex; scrubbed. Internal `CODEX_*` / `CURSOR_AUDIT_*` / `AGENTS.md` may retain names |
+| No rebuild / no tool-vendor names in judge surfaces | Gap found + fixed | Product docs called work a Ã¢â‚¬Å“rebuildÃ¢â‚¬Â and named Cursor/Codex; scrubbed. Internal `CODEX_*` / `CURSOR_AUDIT_*` / `AGENTS.md` may retain names |
 
 ## Findings and fixes
 
 | ID | Severity | Finding | Fix |
 |---|---|---|---|
-| F1 | High | Root H1 approval-expiry flaky under parallel load (`APPROVAL_TTL_SEC=1`; approve+first-read could exceed 1s â†’ first Kanban already 403) | TTL=3; wait from returned `expiresAt` + poll; verified under `--test-concurrency=8` |
+| F1 | High | Root H1 approval-expiry flaky under parallel load (`APPROVAL_TTL_SEC=1`; approve+first-read could exceed 1s Ã¢â€ â€™ first Kanban already 403) | TTL=3; wait from returned `expiresAt` + poll; verified under `--test-concurrency=8` |
 | F2 | High | Judge README omitted the five `assets/showcase` images present on the public submission README | Restored hero + four manufacturing-context images without renaming files or adding dates |
-| F3 | Medium | Product docs/README named Cursor/Codex and called the work a â€œrebuildâ€ | Scrubbed judge/product surfaces; package/server wording â†’ Meta Hackathon build |
-| F4 | Medium | Evidence `report-mirrors.json` still named `Izzy_*` Desktop folders | Relative `Desktop/build-mirror|brain-mirror|session-memory-mirror/â€¦` |
+| F3 | Medium | Product docs/README named Cursor/Codex and called the work a Ã¢â‚¬Å“rebuildÃ¢â‚¬Â | Scrubbed judge/product surfaces; package/server wording Ã¢â€ â€™ Meta Hackathon build |
+| F4 | Medium | Evidence `report-mirrors.json` still named `Izzy_*` Desktop folders | Relative `Desktop/build-mirror|brain-mirror|session-memory-mirror/Ã¢â‚¬Â¦` |
 | F5 | Medium | Path scrub lacked `file:///C:/` and mirror-folder checks; docs briefly self-triggered patterns | Extended `auditPublicFiles`; rephrased control/contribution prose; `FIX_LOG*` excluded from mirror-name rule like other internals |
 | F6 | Docs | `SECURITY_CONTROLS` needed audit-six mapping for path scrub + approval timing | Added mapped rows + honest gaps; no SOC 2 certification claim |
 
@@ -80,11 +80,11 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `4bd453e` - Include the audit six inventory synchronization commit. (`2026-10-31 14:32:29 -0700`)
 - `7b88040` - Finalize Cursor audit six commit inventory. (`2026-10-31 14:32:57 -0700`)
 
-## Remaining gaps (honest) â€” priority for next build run
+## Remaining gaps (honest) Ã¢â‚¬â€ priority for next build run
 
 1. **Owner-only submission path:** physical phone device test; 180-second film + retimed captions; eligibility/rights/account credits; signed-in form; signed-out link checks
-2. **Public branch alignment:** remote exposes baseline on `meta-hackathon-build` with `submission` default; local `meta-rebuild` was 404 remotely at run-eight check â€” confirm intended public candidate before push (push only with explicit authorization)
-3. **Accessibility depth:** targeted contrast/names/lang/tabindex/skip/focus only â€” not axe/WCAG or assistive-technology certification
+2. **Public branch alignment:** remote exposes baseline on `meta-hackathon-build` with `submission` default; local `meta-rebuild` was 404 remotely at run-eight check Ã¢â‚¬â€ confirm intended public candidate before push (push only with explicit authorization)
+3. **Accessibility depth:** targeted contrast/names/lang/tabindex/skip/focus only Ã¢â‚¬â€ not axe/WCAG or assistive-technology certification
 4. **Clean-checkout clone trial:** deliberately not claimed (clone prohibition); `check:judge` is dependency closure of the real tree
 5. **Passphrase / provider / privileged-local residuals:** heuristic strength; self-reported provider identity; privileged local attacker with keys+anchors; NAT shared socket budgets; historical plaintext exports
 6. **Tracked historical evidence `.bak` files** remain tracked under no-deletion; `.gitignore` cannot untrack them without an authorized delete
@@ -103,3 +103,4 @@ True timestamps (no `--date` override; no amend/rebase/push):
 ## Mirrors
 
 This report is copied to Desktop `Izzy_Factory_Resilience_Build`, `Izzy_Brain`, and `Izzy_Session_Memory` after backup of any existing file. In-repo mirror JSON uses relative `Desktop/<role-mirror>/` destinations only. `CODEX_BUILD_RUN8_REPORT.md` remains the Codex handoff artifact and is committed with this audit pass.
+- `f875010` - Synchronize audit six inventory SHA list. (`2026-10-31 14:32:57 -0700`)
