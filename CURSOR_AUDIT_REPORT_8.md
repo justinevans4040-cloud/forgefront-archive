@@ -76,7 +76,8 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `3f082b1` - Restore sharp judge-facing README pitch and current evidence index. (`2026-10-31 16:33:32 -0700`)
 - `162071c` - Document run-ten contributions and map audit-eight security controls. (`2026-10-31 16:33:42 -0700`)
 - `fd74f2e` - Retain run-ten verification evidence for public readiness review. (`2026-10-31 16:33:54 -0700`)
-- - `971d739` - Record Meta Hackathon build audit eight findings and verification. (`2026-10-31 16:34:14 -0700`)
+- `971d739` - Record Meta Hackathon build audit eight findings and verification. (`2026-10-31 16:34:14 -0700`)
+- `4a2ab8f` - Complete audit eight commit inventory in the verification report. (`2026-10-31 16:34:16 -0700`)
 
 ## Remaining gaps (honest) — priority for next build run
 
