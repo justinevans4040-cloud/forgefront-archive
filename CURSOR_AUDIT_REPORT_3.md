@@ -67,6 +67,7 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `a223c19` — Document run-five controls, fixture alignment and judge materials. (`2026-10-31 12:17:49 -0700`)
 - `70a4034` — Retain run-five verification evidence artifacts. (`2026-10-31 12:17:58 -0700`)
 - `96c3467` — Record Codex run-five handoff and Cursor audit three report. (`2026-10-31 12:18:20 -0700`)
+- `f49db75` — Finalize Cursor audit three commit inventory. (`2026-10-31 12:18:36 -0700`)
 
 ## Remaining gaps (honest)
 
