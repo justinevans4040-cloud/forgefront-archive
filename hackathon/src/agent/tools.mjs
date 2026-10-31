@@ -134,6 +134,7 @@ export function createToolDispatcher(snapshot) {
             incident: snapshot.incident,
             label: snapshot.label,
             assumptions: snapshot.assumptions,
+            evidence: registry.list(),
           });
         case "read_evidence":
           return registry.get(args.evidenceId, boundDigest);

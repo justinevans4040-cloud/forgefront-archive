@@ -8,6 +8,12 @@ import {
 import { buildDemoScenarioInput, createSnapshot } from "../../src/domain/scenario.mjs";
 
 describe("calculation engine", () => {
+  it('splits real production work across cells and recomputes after outage',()=>{
+    const input=buildDemoScenarioInput();let option=compareRecoveryOptions(createSnapshot(input)).options.find(o=>o.optionId==='split_capacity');
+    assert.equal(option.detail.allocations.length,2);assert.equal(option.finishHours,17.5);assert.equal(option.detail.allocations.reduce((n,a)=>n+a.hours,0),35);
+    input.cells[1].availableHours=5;option=compareRecoveryOptions(createSnapshot(input)).options.find(o=>o.optionId==='split_capacity');assert.equal(option.finishHours,30);
+    input.cells[0].online=false;option=compareRecoveryOptions(createSnapshot(input)).options.find(o=>o.optionId==='split_capacity');assert.equal(option.feasible,false);
+  });
   it("computes impacted jobs and units from the held material", () => {
     const snapshot = createSnapshot(buildDemoScenarioInput());
     const impact = listImpactedJobs(snapshot);

@@ -8,6 +8,7 @@
 import http from "node:http";
 import { createWorkflow } from './src/workflow.mjs';
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { createMetaHandler } from "./src/security/meta-handler.mjs";
 import { fileURLToPath } from "node:url";
 import { ERROR_CODES } from "./src/contracts.mjs";
@@ -55,9 +56,17 @@ export function createApp(options = {}) {
   const server = http.createServer(async (req, res) => {
     try {
       guards.assertHost(req);
+      res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+      res.setHeader('X-Content-Type-Options','nosniff');
+      res.setHeader('Referrer-Policy','no-referrer');
 
       const url = new URL(req.url || "/", `http://${req.headers.host || "127.0.0.1"}`);
       const path = url.pathname;
+      const assets={'/':['index.html','text/html'],'/app.mjs':['app.mjs','text/javascript'],'/style.css':['style.css','text/css']};
+      if(req.method==='GET' && assets[path]){
+        const [name,type]=assets[path];const content=readFileSync(new URL('./public/'+name,import.meta.url));
+        res.writeHead(200,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'});res.end(content);return;
+      }
       const meta = await handleMeta(req, res, path, guards, snapshot);
       if (meta) { sendJson(res, 200, meta); return; }
 

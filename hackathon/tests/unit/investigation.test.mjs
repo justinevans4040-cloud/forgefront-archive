@@ -35,3 +35,7 @@ test('call evidence redacts credentials and excludes raw prompts and replies',as
   assert.ok(!JSON.stringify(records).includes('private-value'));
   assert.ok(records[0].responseDigest); assert.equal(records[0].snapshotDigest,snapshot.snapshotDigest);
 });
+test('Meta commentary prefixes remain data while one terminal JSON envelope dispatches',async()=>{
+ const c=client([]);let turn=0;c.complete=async()=>({modelId:'verified-meta',text:++turn===1?'Investigating.\n{"action":"tool","name":"get_incident","arguments":{}}':'<|start|>assistant<|message|>Done.<|eom|>{"action":"final","claims":[]}'});
+ const result=await investigate({snapshot,client:c});assert.equal(result.run.ok,true);assert.equal(result.run.toolCalls,1);
+});

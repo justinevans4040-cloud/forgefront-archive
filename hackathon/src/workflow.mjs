@@ -71,7 +71,7 @@ export function createWorkflow({directory,key,now=Date.now,secrets=[]}) {
       const input={...snapshot,cells:snapshot.cells.map(c=>({...c,online:c.cellId===cellId?false:c.online})),incident:{...snapshot.incident,summary:snapshot.incident.summary+` Secondary shock: ${cellId} unavailable.`}};
       const next=createSnapshot(input);append('snapshot_changed',{priorDigest:snapshot.snapshotDigest,snapshot:next});snapshot=next;pending.clear();decision={status:'invalidated',operationalRelease:false};return this.status();
     },
-    reset(){verify();const next=createSnapshot(buildDemoScenarioInput());append('snapshot_changed',{priorDigest:snapshot.snapshotDigest,snapshot:next});snapshot=next;pending.clear();decision={status:'invalidated',operationalRelease:false};return this.status();},
+    reset(){verify();const next=createSnapshot({...buildDemoScenarioInput(),scenarioId:'scenario-cert-hold-'+randomUUID()});append('snapshot_changed',{priorDigest:snapshot.snapshotDigest,snapshot:next});snapshot=next;pending.clear();decision={status:'invalidated',operationalRelease:false};return this.status();},
     exportPacket(){const state=this.status();return {...state,format:'FORGEFRONT_ADVISORY_PACKET',label:'SYNTHETIC; ILLUSTRATIVE COSTS; ADVISORY ONLY',ledgerDescription:'hash-chained, tamper-evident',events,operationalRelease:false};}
   };
 }

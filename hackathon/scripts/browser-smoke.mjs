@@ -1,0 +1,40 @@
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, readFileSync, mkdirSync, writeFileSync, copyFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { randomBytes } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { createApp } from '../server.mjs';
+const delay=ms=>new Promise(r=>setTimeout(r,ms));
+async function until(fn,label,timeout=75000){const end=Date.now()+timeout;while(Date.now()<end){if(await fn())return;await delay(100);}throw new Error('Timed out: '+label);}
+const binaries=[process.env.CHROME_PATH,...[process.env.PROGRAMFILES,process.env['PROGRAMFILES(X86)'],process.env.LOCALAPPDATA].filter(Boolean).flatMap(p=>[join(p,'Google','Chrome','Application','chrome.exe'),join(p,'Microsoft','Edge','Application','msedge.exe')])];
+const binary=binaries.find(p=>p&&existsSync(p));if(!binary)throw new Error('Browser unavailable; smoke cannot pass');
+const scratch=mkdtempSync(join(tmpdir(),'ffr-ui-smoke-'));const token=randomBytes(24).toString('hex');
+const app=createApp({models:{env:{...process.env,HACKATHON_ADMIN_TOKEN:token,HACKATHON_LEDGER_KEY:randomBytes(32).toString('hex'),HACKATHON_STATE_DIR:join(scratch,'state')}}});
+const address=await app.listen(0);const base=`http://127.0.0.1:${address.port}`;
+const browser=spawn(binary,['--headless=new','--disable-gpu','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+join(scratch,'browser'),'about:blank'],{stdio:'ignore',windowsHide:true});
+let ws;const errors=[];const checks=[];
+const output=new URL('../evidence/browser/',import.meta.url);mkdirSync(output,{recursive:true});
+function save(name,contents){const file=new URL(name,output);if(existsSync(file))copyFileSync(file,new URL(name+'.bak',output));writeFileSync(file,contents);}
+try{
+ const portFile=join(scratch,'browser','DevToolsActivePort');await until(()=>existsSync(portFile),'browser launch',15000);const port=Number(readFileSync(portFile,'utf8').split('\n')[0]);
+ const tabs=await fetch(`http://127.0.0.1:${port}/json/list`).then(r=>r.json());ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((resolve,reject)=>{ws.addEventListener('open',resolve);ws.addEventListener('error',reject);});
+ let next=0;const pending=new Map();ws.addEventListener('message',({data})=>{const m=JSON.parse(data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(new Error(m.error.message)):p.resolve(m.result);}}if(m.method==='Runtime.exceptionThrown')errors.push('Uncaught browser exception');if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')errors.push('Browser console error');if(m.method==='Log.entryAdded'&&m.params.entry.level==='error')errors.push(m.params.entry.text);});
+ const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++next;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
+ const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw new Error('Browser evaluation failed');return r.result?.value;};
+ const click=selector=>evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+ const value=(selector,value)=>evaluate(`document.querySelector(${JSON.stringify(selector)}).value=${JSON.stringify(value)}`);
+ await send('Runtime.enable');await send('Page.enable');await send('Log.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:base});await until(()=>evaluate(`!!document.querySelector('#admin')`),'login');
+ await value('#admin',token);await click('#login button');await until(()=>evaluate(`!document.querySelector('#room').hidden`),'authenticated room');checks.push('explicit authentication');
+ await evaluate(`document.querySelector('#evidence').parentElement.open=true`);assert.ok(await evaluate(`document.querySelector('#evidence').textContent.includes('120 each')`));checks.push('source inspection');
+ const runInvestigation=async provider=>{await value('#provider',provider);await click('#investigate');await until(()=>evaluate(`!document.querySelector('#investigate').disabled`),'investigation '+provider);assert.ok(await evaluate(`document.querySelector('#run-summary').textContent.includes('${provider==='sample'?'SAMPLE_COMPLETE':'MODEL_STOP'}')`));};
+ await runInvestigation(process.env.FFR_LIVE_BROWSER==='1'?'wonder':'sample');checks.push('investigation');
+ async function approve(){await click('[data-option="allocate_substitute"]');await until(()=>evaluate(`!document.querySelector('#consent').hidden`),'review');const phrase=await evaluate(`document.querySelector('#confirm-phrase').textContent`);await value('#typed',phrase);await click('#confirm');await until(()=>evaluate(`document.querySelector('#decision-state').textContent==='Advisory acceptance recorded'`),'acceptance');}
+ await approve();checks.push('typed acceptance');
+ await click('#shock');await until(()=>evaluate(`document.querySelector('#decision-state').textContent.includes('Scenario changed')`),'shock invalidation');assert.equal(await evaluate(`document.querySelector('[data-option="split_capacity"]').disabled`),true);checks.push('second shock and stale proposal rejection');
+ await runInvestigation(process.env.FFR_LIVE_BROWSER==='1'?'wonder':'sample');await approve();checks.push('reinvestigation and fresh acceptance');
+ await click('#verify');await until(()=>evaluate(`document.querySelector('#notice').textContent.includes('Ledger verified')`),'ledger');await click('#export');await until(()=>evaluate(`document.querySelector('#notice').textContent.includes('exported')`),'export');checks.push('ledger verification and export');
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});save('desktop.png',Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})).data,'base64'));
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await delay(200);assert.equal(await evaluate('document.documentElement.scrollWidth<=window.innerWidth'),true);save('mobile.png',Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})).data,'base64'));checks.push('mobile overflow check');
+ assert.deepEqual(errors,[]);save('summary.json',JSON.stringify({ok:true,live:process.env.FFR_LIVE_BROWSER==='1',checks,consoleErrors:errors},null,2));console.log(JSON.stringify({ok:true,checks,consoleErrors:errors}));
+}finally{ws?.close();browser.kill();await app.close();}

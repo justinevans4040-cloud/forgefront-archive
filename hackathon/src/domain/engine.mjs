@@ -232,7 +232,17 @@ function computeSplit(snapshot, impact) {
   }
 
   const hoursNeeded = impact.jobs.reduce((s, j) => s + j.totalHours, 0);
-  const { allocations, unmetHours } = allocateHoursAcrossCells(cells, hoursNeeded);
+  // Minimize makespan with a capped water-fill over simultaneous cell hours.
+  // This differs from the cost-first substitute path and actually uses both cells.
+  let remaining=hoursNeeded;let active=[...cells];const allocations=[];
+  while(active.length && remaining>0){
+    const share=remaining/active.length;
+    const capped=active.filter(c=>c.availableHours<share);
+    if(!capped.length){for(const c of active)allocations.push({cellId:c.cellId,hours:round2(share),costUsd:round2(share*c.hourlyCostUsd)});remaining=0;break;}
+    for(const c of capped){allocations.push({cellId:c.cellId,hours:c.availableHours,costUsd:round2(c.availableHours*c.hourlyCostUsd)});remaining-=c.availableHours;}
+    active=active.filter(c=>!capped.includes(c));
+  }
+  const unmetHours=Math.max(0,remaining);
   if (unmetHours > 0) {
     return optionBase(RECOVERY_OPTION_IDS.SPLIT_CAPACITY, false, {
       rejectReason: "Combined cell capacity cannot absorb required hours",
