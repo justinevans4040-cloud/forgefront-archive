@@ -1,0 +1,62 @@
+# ForgeFront recovery evidence
+PLAINTEXT EXPORT; SYNTHETIC DATA; ILLUSTRATIVE COSTS; ADVISORY ONLY
+Operational release: false
+Snapshot: a3419599ca680419e5a2ddc94a345fd4a68a92705065174eff77b2e283f53ef0
+Decision: accepted
+Named operator: local-admin
+Review actor digest: 32e6130c043300d378c13c0b906f82bec878c98928e13ddf60cb4e1b4b13d7f2
+Confirmation actor digest: 32e6130c043300d378c13c0b906f82bec878c98928e13ddf60cb4e1b4b13d7f2
+Resumed after restart: false
+Plan digest: 8a95f51ac7f15308ae33afddbc0eef357cb283b53498611340fc49b5e573a419
+Accepted run: 1c9fcc94-0468-4160-b6b4-f8262645a030
+Ledger: hash-chained, tamper-evident
+Verified head: 8471cbbb9c657e01bfc8dbfc4ea10e8b82bd99dde69f728a5012082a598d1d3d
+Events: 19
+
+## Deterministic options
+wait_replenishment: feasible; finish 83 hours; incremental USD 0
+Assumptions: All quantities are synthetic demo values.; Illustrative cell costs are not OEM quotes.; Documented replenishment lead time 48 hours
+Constraints: Held lot remains unavailable until replenishment posts
+Sources: ev-cert-qty, ev-recv-qty
+allocate_substitute: feasible; finish 35 hours; incremental USD 3115
+Assumptions: All quantities are synthetic demo values.; Illustrative cell costs are not OEM quotes.; Substitute allocation uses only verified available stock
+Constraints: Held MAT lot remains on hold; No supplier messaging
+Sources: ev-sub-stock, ev-recv-qty
+split_capacity: infeasible; finish unavailable hours; incremental USD unavailable
+Assumptions: All quantities are synthetic demo values.; Illustrative cell costs are not OEM quotes.
+Constraints: Offline cells excluded
+Sources: ev-sub-stock
+
+## Investigations
+Run 0cdf235a-b644-446f-9684-a8e6d81f48bd; snapshot 8b3f96357f589351adc2036f7a00bcb1f3fbd728b3f7258e2eaf375ad8f1035b; LIVE META; MODEL_STOP
+Models: meta-models/muse-spark-open, meta-models/muse-spark-open, meta-models/muse-spark-open
+Validated source claims: 3; rejected: 0
+Narrative (UNVALIDATED ADVISORY TEXT): Advisory: split_capacity recommended to finish 70 impacted units in 17.5h via MAT-ALLOY-B across CELL-MILL-1/2. Counterfactual: allocate_substitute takes 35h cost $3115, wait_replenishment takes 83h (48h lead + 35h production) cost $0 but misses due dates. Assumes synthetic demo values, illustrative costs not OEM quotes, and held MAT-ALLOY-A remains on hold.
+Validated: ev-cert-qty; doc-cert-441/rec-cert-line-3/quantity; 120 each
+Validated: ev-recv-qty; doc-recv-882/rec-recv-posted/quantity; 80 each
+Validated: ev-sub-stock; doc-inv-snap/rec-inv-alloy-b/onHand; 100 each
+Run 759664b9-5237-473c-a825-bc90cb02fb0f; snapshot 8b3f96357f589351adc2036f7a00bcb1f3fbd728b3f7258e2eaf375ad8f1035b; LIVE META; MODEL_STOP
+Models: muse-wonder-1.0, muse-wonder-1.0, muse-wonder-1.0
+Validated source claims: 3; rejected: 0
+Narrative (UNVALIDATED ADVISORY TEXT): Advisory only, unvalidated: split_capacity finishes in 17.5h for $3202.50, versus allocate_substitute at 35h/$3115 and wait_replenishment at 83h/$0. Counterfactually, waiting avoids incremental cost but exceeds the 36h and 48h job dues, while single-cell substitution meets them only narrowly; splitting adds $87.50 over single-cell for much earlier completion. Assumptions: synthetic demo quantities, illustrative cell costs are not OEM quotes, production hours split across compatible online cells, substitute uses verified available stock, and held MAT-ALLOY-A remains on hold and is not issued.
+Validated: ev-cert-qty; doc-cert-441/rec-cert-line-3/quantity; 120 each
+Validated: ev-recv-qty; doc-recv-882/rec-recv-posted/quantity; 80 each
+Validated: ev-sub-stock; doc-inv-snap/rec-inv-alloy-b/onHand; 100 each
+Run 1c9fcc94-0468-4160-b6b4-f8262645a030; snapshot a3419599ca680419e5a2ddc94a345fd4a68a92705065174eff77b2e283f53ef0; LIVE META; MODEL_STOP
+Models: muse-wonder-1.0, muse-wonder-1.0, muse-wonder-1.0
+Validated source claims: 3; rejected: 0
+Narrative (UNVALIDATED ADVISORY TEXT): Advisory only, unvalidated: allocate_substitute is feasible and computed to finish in 35 hours at $3115 incremental cost, versus the counterfactual wait_replenishment finishing in 83 hours at $0 with 48-hour replenishment; split_capacity is infeasible because it requires at least two online compatible cells. Assumptions: all quantities are synthetic demo values, illustrative cell costs are not OEM quotes, substitute allocation uses only verified available stock, and the held MAT-ALLOY-A lot remains on hold.
+Validated: ev-cert-qty; doc-cert-441/rec-cert-line-3/quantity; 120 each
+Validated: ev-recv-qty; doc-recv-882/rec-recv-posted/quantity; 80 each
+Validated: ev-sub-stock; doc-inv-snap/rec-inv-alloy-b/onHand; 100 each
+
+## Snapshot transitions
+2d248439c28d7248a0548f1c410f8e10ae1da215ce5b3ec83e2f8880361342af -> 8b3f96357f589351adc2036f7a00bcb1f3fbd728b3f7258e2eaf375ad8f1035b
+8b3f96357f589351adc2036f7a00bcb1f3fbd728b3f7258e2eaf375ad8f1035b -> a3419599ca680419e5a2ddc94a345fd4a68a92705065174eff77b2e283f53ef0
+
+## Exact source registry
+ev-cert-qty: doc-cert-441/rec-cert-line-3/quantity: Certificate line L3 quantity=120 each for lot ALLOY-A.
+ev-recv-qty: doc-recv-882/rec-recv-posted/quantity: Receiving post R1 quantity=80 each for lot ALLOY-A; hold applied.
+ev-sub-stock: doc-inv-snap/rec-inv-alloy-b/onHand: Verified substitute MAT-ALLOY-B on-hand=100 each, not held.
+
+Retain the separate checkpoint independently. Exports are plaintext intentionally; store them securely. Provider identity is self-reported. No production or compliance certification.

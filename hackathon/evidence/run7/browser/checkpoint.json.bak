@@ -1,0 +1,8 @@
+{
+  "format": "FORGEFRONT_CHECKPOINT_V1",
+  "count": 19,
+  "head": "8471cbbb9c657e01bfc8dbfc4ea10e8b82bd99dde69f728a5012082a598d1d3d",
+  "signature": "2b74705f064aa1ea7fc078deff0174483b5e44757f89c06dbe9d67013879fe92",
+  "synthetic": true,
+  "operationalRelease": false
+}

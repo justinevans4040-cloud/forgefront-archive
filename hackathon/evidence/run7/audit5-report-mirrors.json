@@ -1,0 +1,20 @@
+{
+  "sourceSha256": "b344a2a23358bd94b510398c6911c855b63a6bf694a2c1731cb192e3476cd776",
+  "mirrors": [
+    {
+      "destination": "C:\\Users\\justi\\Desktop\\Izzy_Factory_Resilience_Build\\CURSOR_AUDIT_REPORT_5.md",
+      "sha256": "b344a2a23358bd94b510398c6911c855b63a6bf694a2c1731cb192e3476cd776",
+      "matches": true
+    },
+    {
+      "destination": "C:\\Users\\justi\\Desktop\\Izzy_Brain\\CURSOR_AUDIT_REPORT_5.md",
+      "sha256": "b344a2a23358bd94b510398c6911c855b63a6bf694a2c1731cb192e3476cd776",
+      "matches": true
+    },
+    {
+      "destination": "C:\\Users\\justi\\Desktop\\Izzy_Session_Memory\\CURSOR_AUDIT_REPORT_5.md",
+      "sha256": "b344a2a23358bd94b510398c6911c855b63a6bf694a2c1731cb192e3476cd776",
+      "matches": true
+    }
+  ]
+}
