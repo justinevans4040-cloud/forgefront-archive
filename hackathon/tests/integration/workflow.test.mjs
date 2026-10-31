@@ -17,6 +17,6 @@ test('authenticated workflow completes investigation, acceptance, shock and evid
  assert.equal((await post('/api/workflow/confirm',{nonce:e.nonce,typed:`APPROVE ${optionId}`})).status,200);
  assert.equal((await post('/api/workflow/confirm',{nonce:e.nonce,typed:`APPROVE ${optionId}`})).status,409);
  assert.equal((await post('/api/workflow/shock',{cellId:'CELL-MILL-1'})).status,200);
- const packet=await (await post('/api/workflow/export')).json();assert.equal(packet.decision.status,'invalidated');assert.ok(packet.ledger.ok);assert.ok(packet.events.some(e=>e.type==='model_call'));assert.equal(packet.operationalRelease,false);
+ const packet=await (await post('/api/workflow/export',{acknowledgePlaintext:'EXPORT PLAINTEXT'})).json();assert.equal(packet.decision.status,'invalidated');assert.ok(packet.ledger.ok);assert.ok(packet.events.some(e=>e.type==='model_call'));assert.equal(packet.operationalRelease,false);
  }finally{await app.close();}
 });

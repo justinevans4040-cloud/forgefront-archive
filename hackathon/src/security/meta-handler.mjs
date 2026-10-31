@@ -1,3 +1,4 @@
+import { createClientLimiter } from './client-limit.mjs';
 import { randomBytes, timingSafeEqual, createHash } from 'node:crypto';
 import { loadOperators } from './operators.mjs';
 import { redactSecrets } from './redact.mjs';
@@ -14,18 +15,18 @@ function equal(a, b) {
 export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fetch, workflow } = {}) {
   const accounts=loadOperators(env);
   const sessions = new Map();
-  let windowStart = 0;
-  let requests = 0;
+  const limit=createClientLimiter({maximum:120});
+  const loginLimit=createClientLimiter({maximum:12});
   return async function handle(req, res, path, guards, snapshot) {
     if (!path.startsWith('/api/')) return null;
     guards.assertOrigin(req);
-    if (Date.now() - windowStart > 60_000) { windowStart = Date.now(); requests = 0; }
-    if (++requests > 120) { res.setHeader('Retry-After', '60'); throw fail(429, 'Meta route rate limit exceeded'); }
     if ((path.startsWith('/api/meta/')||path.startsWith('/api/workflow/')) && req.method !== 'POST') throw fail(405, 'POST required');
     if (path === '/api/meta/session') {
+      const loginAllowance=loginLimit(req);
+      if(!loginAllowance.allowed){res.setHeader('Retry-After',String(loginAllowance.retryAfter));throw fail(429,'Client request rate limit exceeded');}
       if (!accounts.length) throw fail(503, 'HACKATHON_ADMIN_TOKEN or HACKATHON_OPERATORS_JSON is not configured');
       const account=accounts.find(a=>equal(req.headers.authorization,`Bearer ${a.token}`));
-      if(!account)throw fail(401,'Authentication required');
+      if(!account){workflow?.recordLoginFailure(req.socket?.remoteAddress??'unknown');throw fail(401,'Authentication required');}
       const operator={id:account.id,role:account.role};
       const session = randomBytes(32).toString('hex');
       const csrf = randomBytes(32).toString('hex');
@@ -40,25 +41,33 @@ export function createMetaHandler({ env = process.env, fetchImpl = globalThis.fe
     const session = sessions.get(sessionToken);
     if (!session || session.expires <= Date.now()) throw fail(401, 'Valid session required');
     if (!equal(req.headers['x-csrf-token'], session.csrf)) throw fail(403, 'Valid CSRF token required');
+    // Authenticated meta/workflow routes get a tighter per-client ceiling; legacy /api/* keep the server 240 window only.
+    if(path.startsWith('/api/meta/')||path.startsWith('/api/workflow/')){
+      const allowance=limit(req);
+      if(!allowance.allowed){res.setHeader('Retry-After',String(allowance.retryAfter));throw fail(429,'Client request rate limit exceeded');}
+    }
     const readOnlyPaths=new Set(['/api/workflow/status','/api/workflow/verify','/api/workflow/export','/api/workflow/checkpoint','/api/workflow/report','/api/workflow/investigation-status','/api/scenario','/api/analysis','/api/tools','/api/tools/invoke','/api/meta/logout']);
     if(session.operator.role==='auditor'&&!readOnlyPaths.has(path))throw fail(403,'Auditor role is read-only');
+    if(path==='/api/workflow/reset'||path==='/api/scenario/reset-demo'){if(session.operator.role!=='admin')throw fail(403,'Scenario reset requires admin rights');}
+    if(path==='/api/workflow/revoke'&&session.operator.role!=='operator')throw fail(403,'Revocation requires a named operator');
     if(!path.startsWith('/api/meta/')&&!path.startsWith('/api/workflow/'))return {legacyAuthorized:true,operator:session.operator};
     if(path==='/api/meta/logout'){sessions.delete(sessionToken);res.setHeader('Set-Cookie','ffr_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');return {ok:true};}
     const body = await guards.readJson(req);
     if(!body||typeof body!=='object'||Array.isArray(body))throw fail(400,'JSON object required');
     if(path.startsWith('/api/workflow/')) {
       const fieldsByRoute=Object.create(null);
-      Object.assign(fieldsByRoute,{status:[],review:['runId','optionId'],confirm:['nonce','typed'],revoke:[],shock:['cellId'],reset:[],verify:[],export:[],checkpoint:[],report:[],investigate:['provider'],'investigation-start':['provider'],'investigation-status':['jobId']});
+      Object.assign(fieldsByRoute,{status:[],review:['runId','optionId'],confirm:['nonce','typed'],revoke:[],shock:['cellId'],reset:[],verify:[],export:['acknowledgePlaintext'],checkpoint:[],report:['acknowledgePlaintext'],investigate:['provider'],'investigation-start':['provider'],'investigation-status':['jobId']});
       const route=path.slice('/api/workflow/'.length);
       if(!Object.prototype.hasOwnProperty.call(fieldsByRoute,route))throw fail(404,'Unknown workflow route');
       const fields=fieldsByRoute[route];
       if(Object.keys(body).some(k=>!fields.includes(k))||fields.some(k=>typeof body[k]!=='string'||!body[k].trim()||body[k].length>160))throw fail(400,'Invalid workflow fields');
       if(!workflow)throw fail(503,'Workflow requires HACKATHON_LEDGER_KEY and private state configuration');
+      if(['export','report'].includes(route)&&body.acknowledgePlaintext!=='EXPORT PLAINTEXT')throw fail(400,'Explicit plaintext export acknowledgement required');
       const actor=sessionToken;
       if(path==='/api/workflow/investigation-status')return workflow.investigationStatus(body.jobId,actor);
-      if(path==='/api/workflow/status')return {...workflow.status(),operator:session.operator,providers:{wonder:Boolean(env.MUSE_API_KEY?.trim()||env.MODEL_API_KEY?.trim()),baseten:Boolean(env.BASETEN_API_KEY?.trim()),fireworks:Boolean(env.FIREWORKS_API_KEY?.trim())}};
+      if(path==='/api/workflow/status')return {...workflow.status(),pendingConsents:workflow.pendingFor(sessionToken,session.operator),operator:session.operator,providers:{wonder:Boolean(env.MUSE_API_KEY?.trim()||env.MODEL_API_KEY?.trim()),baseten:Boolean(env.BASETEN_API_KEY?.trim()),fireworks:Boolean(env.FIREWORKS_API_KEY?.trim())}};
       if(path==='/api/workflow/review')return workflow.review(body.runId,body.optionId,actor,session.operator);
-      if(path==='/api/workflow/confirm')return workflow.confirm(body.nonce,body.typed,actor);
+      if(path==='/api/workflow/confirm')return workflow.confirm(body.nonce,body.typed,actor,session.operator);
       if(path==='/api/workflow/revoke')return workflow.revoke(session.operator);
       if(path==='/api/workflow/shock')return workflow.shock(body.cellId,session.operator);
       if(path==='/api/workflow/reset')return workflow.reset(session.operator);

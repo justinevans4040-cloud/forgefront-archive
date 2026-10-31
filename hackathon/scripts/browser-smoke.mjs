@@ -19,7 +19,7 @@ let ws;const errors=[];const checks=[];
 
 const guided=process.argv.includes('--guided');
 const liveBrowser=process.env.FFR_LIVE_BROWSER==='1'||process.argv.includes('--live');
-const output=new URL('../evidence/run4/'+(liveBrowser?'browser/':'browser-offline/'),import.meta.url);mkdirSync(output,{recursive:true});
+const output=new URL('../evidence/run5/'+(liveBrowser?'browser/':'browser-offline/'),import.meta.url);mkdirSync(output,{recursive:true});
 function save(name,contents){const file=new URL(name,output);if(existsSync(file))copyFileSync(file,new URL(name+'.bak',output));writeFileSync(file,contents);}
 try{
  const portFile=join(scratch,'browser','DevToolsActivePort');await until(()=>existsSync(portFile),'browser launch',15000);const port=Number(readFileSync(portFile,'utf8').split('\n')[0]);
@@ -30,11 +30,29 @@ try{
  const click=selector=>evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
  const value=(selector,value)=>evaluate(`document.querySelector(${JSON.stringify(selector)}).value=${JSON.stringify(value)}`);
  await send('Runtime.enable');await send('Page.enable');await send('Log.enable');await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:base});await until(()=>evaluate(`!!document.querySelector('#admin')`),'login');
+ assert.equal(await evaluate('document.title'),'ForgeFront · Recovery room');
  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});assert.equal(await evaluate(`document.activeElement.className`),'skip');checks.push('keyboard skip link');
  await value('#admin',token);await click('#login button');await until(()=>evaluate(`!document.querySelector('#room').hidden`),'authenticated room');checks.push('explicit authentication');
+ assert.equal(await evaluate(`document.querySelector('#plaintext-ack').checked`),false);assert.equal(await evaluate(`document.querySelector('#export').disabled&&document.querySelector('#report').disabled`),true);await evaluate(`document.querySelector('#plaintext-ack').focus()`);await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32});await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});assert.equal(await evaluate(`document.querySelector('#export').disabled`),false);checks.push('explicit plaintext download gate');
  if(guided){await click('#guide-start');await until(()=>evaluate(`document.querySelector('#guide-title').textContent.includes('Inspect the discrepancy')`),'guided start');await click('#guide-next');assert.ok(await evaluate(`document.querySelector('#guide-title').textContent.includes('Spark Open')`));}
  await evaluate(`document.querySelector('#evidence').parentElement.open=true`);assert.ok(await evaluate(`document.querySelector('#evidence').textContent.includes('120 each')`));checks.push('source inspection');
- const runInvestigation=async provider=>{await value('#provider',provider);await click('#investigate');await until(()=>evaluate(`!document.querySelector('#investigate').disabled`),'investigation '+provider);assert.ok(await evaluate(`document.querySelector('#run-summary').textContent.includes('${provider==='sample'?'SAMPLE_COMPLETE':'MODEL_STOP'}')`));};
+ const contrast=await evaluate(`(()=>{
+ const rgb=s=>[...s.matchAll(/[\\d.]+/g)].map(m=>Number(m[0]));
+ const lum=c=>{const a=c.slice(0,3).map(v=>{v/=255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;});return .2126*a[0]+.7152*a[1]+.0722*a[2];};
+ const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+ const failures=[];let checked=0,minimum=100;
+ for(const e of document.querySelectorAll('body *')){
+  if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())||!e.getClientRects().length||e.closest('button:disabled,option,script,style,svg'))continue;
+  const style=getComputedStyle(e);if(style.visibility==='hidden')continue;
+  let parent=e,background=null;
+  while(parent){const c=rgb(getComputedStyle(parent).backgroundColor);if(c.length===3||c[3]===1){background=c;break;}parent=parent.parentElement;}
+  if(!background)continue;
+  const measured=ratio(rgb(style.color),background);const required=parseFloat(style.fontSize)>=24||(parseFloat(style.fontSize)>=18.66&&Number(style.fontWeight)>=700)?3:4.5;
+  checked++;minimum=Math.min(minimum,measured);if(measured<required)failures.push({tag:e.tagName,id:e.id,ratio:measured,required});
+ }
+ return {checked,minimum,failures};})()`);assert.deepEqual(contrast.failures,[]);assert.ok(contrast.checked>30);checks.push('visible text contrast measured');
+
+ const runInvestigation=async provider=>{await value('#provider',provider);await click('#investigate');assert.equal(await evaluate(`document.querySelector('#investigate').getAttribute('aria-busy')`),'true');await until(()=>evaluate(`!document.querySelector('#investigate').disabled`),'investigation '+provider);assert.ok(await evaluate(`document.querySelector('#run-summary').textContent.includes('${provider==='sample'?'SAMPLE_COMPLETE':'MODEL_STOP'}')`));};
  await runInvestigation(liveBrowser?(guided?'baseten':'wonder'):'sample');if(guided){assert.ok(await evaluate(`document.querySelector('#guide-title').textContent.includes('Wonder')`));await runInvestigation('wonder');assert.ok(await evaluate(`document.querySelector('#guide-title').textContent.includes('human decision')`));checks.push('guided live Spark and Wonder on same snapshot');}checks.push('investigation');
  async function approve(){await click('[data-option="allocate_substitute"]');await until(()=>evaluate(`!document.querySelector('#consent').hidden`),'review');const phrase=await evaluate(`document.querySelector('#confirm-phrase').textContent`);await value('#typed',phrase);await click('#confirm');await until(()=>evaluate(`document.querySelector('#decision-state').textContent==='Advisory acceptance recorded'`),'acceptance');}
  await approve();checks.push('typed acceptance');
@@ -44,13 +62,14 @@ try{
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1050,deviceScaleFactor:1,mobile:false});save('desktop.png',Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})).data,'base64'));
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await delay(200);assert.equal(await evaluate('document.documentElement.scrollWidth<=window.innerWidth'),true);save('mobile.png',Buffer.from((await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true})).data,'base64'));checks.push('mobile overflow check');
  const login=await fetch(base+'/api/meta/session',{method:'POST',headers:{Authorization:'Bearer '+token}}).then(r=>r.json());
- const packet=await fetch(base+'/api/workflow/export',{method:'POST',headers:{'Content-Type':'application/json','X-Session-Token':login.session,'X-CSRF-Token':login.csrf},body:'{}'}).then(r=>r.json());assert.equal(packet.decision.status,'accepted');assert.equal(packet.operationalRelease,false);assert.equal(packet.runs.length,guided?3:2);assert.ok(packet.runs.every(r=>r.proposalValid));save('packet.json',JSON.stringify(packet,null,2));
- const post=action=>fetch(base+'/api/workflow/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Session-Token':login.session,'X-CSRF-Token':login.csrf},body:'{}'}).then(r=>r.json());
+ const packet=await fetch(base+'/api/workflow/export',{method:'POST',headers:{'Content-Type':'application/json','X-Session-Token':login.session,'X-CSRF-Token':login.csrf},body:JSON.stringify({acknowledgePlaintext:'EXPORT PLAINTEXT'})}).then(r=>r.json());assert.equal(packet.decision.status,'accepted');assert.equal(packet.operationalRelease,false);assert.equal(packet.runs.length,guided?3:2);assert.ok(packet.runs.every(r=>r.proposalValid));save('packet.json',JSON.stringify(packet,null,2));
+ const post=action=>fetch(base+'/api/workflow/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Session-Token':login.session,'X-CSRF-Token':login.csrf},body:JSON.stringify(action==='report'?{acknowledgePlaintext:'EXPORT PLAINTEXT'}:{})}).then(r=>r.json());
  const checkpoint=await post('checkpoint');assert.equal(verifyCheckpoint(packet,checkpoint).ok,true);save('checkpoint.json',JSON.stringify(checkpoint,null,2));const report=await post('report');assert.ok(report.text.includes(packet.snapshot.snapshotDigest));save('report.md',report.text);await click('#checkpoint');await until(()=>evaluate(`!document.querySelector('#checkpoint').disabled`),'checkpoint download');await click('#report');await until(()=>evaluate(`!document.querySelector('#report').disabled`),'readable download');if(guided)assert.ok(await evaluate(`document.querySelector('#guide-title').textContent.includes('Recovery story complete')`));checks.push('independent checkpoint and readable report');
+ const logoutCookie=(await send('Network.getCookies',{urls:[base]})).cookies.map(c=>c.name+'='+c.value).join('; ');
  await click('#logout');await until(()=>evaluate(`!document.querySelector('#login').hidden`),'logout');
  assert.equal(await evaluate(`document.cookie.includes('ffr_session')`),false);
- assert.equal(await evaluate(`(async()=>{const r=await fetch('/api/workflow/status',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':'stale'},body:'{}'});return r.status;})()`),401);
+ assert.equal((await fetch(base+'/api/workflow/status',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':'stale',Cookie:logoutCookie},body:'{}'})).status,401);
  checks.push('HttpOnly session and explicit lock');
- await value('#admin',auditorToken);await click('#login button');await until(()=>evaluate(`!document.querySelector('#room').hidden`),'auditor login');assert.ok(await evaluate(`document.querySelector('#operator-identity').textContent.includes('judge-auditor')`));assert.equal(await evaluate(`document.querySelector('#investigate').disabled&&document.querySelector('#shock').disabled&&document.querySelector('#reset').disabled`),true);assert.equal(await evaluate(`document.querySelector('#export').disabled`),false);await click('#logout');await until(()=>evaluate(`!document.querySelector('#login').hidden`),'auditor logout');checks.push('named auditor UI and read-only controls');
- assert.deepEqual(errors,[]);save('summary.json',JSON.stringify({ok:true,live:liveBrowser,checks,consoleErrors:errors},null,2));console.log(JSON.stringify({ok:true,checks,consoleErrors:errors}));
+ await value('#admin',auditorToken);await click('#login button');await until(()=>evaluate(`!document.querySelector('#room').hidden`),'auditor login');assert.ok(await evaluate(`document.querySelector('#operator-identity').textContent.includes('judge-auditor')`));assert.equal(await evaluate(`document.querySelector('#investigate').disabled&&document.querySelector('#shock').disabled&&document.querySelector('#reset').disabled`),true);assert.equal(await evaluate(`document.querySelector('#export').disabled`),true);await click('#plaintext-ack');assert.equal(await evaluate(`document.querySelector('#export').disabled`),false);await click('#logout');await until(()=>evaluate(`!document.querySelector('#login').hidden`),'auditor logout');checks.push('named auditor UI and read-only controls');
+ assert.deepEqual(errors,[]);save('summary.json',JSON.stringify({ok:true,live:liveBrowser,checks,consoleErrors:errors,contrast},null,2));console.log(JSON.stringify({ok:true,checks,consoleErrors:errors}));
 }finally{ws?.close();browser.kill();await app.close();}

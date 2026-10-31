@@ -5,10 +5,10 @@ let requestBusy=false;
 const titles={wait_replenishment:'Wait for replenishment',allocate_substitute:'Use verified substitute',split_capacity:'Split available capacity'};
 function text(tag,value,className){const e=document.createElement(tag);e.textContent=String(value??'');if(className)e.className=className;return e;}
 function notice(message,error=false){$('notice').textContent=message;$('notice').classList.toggle('error',error);}
-async function api(action,body={}){const response=await fetch('/api/workflow/'+action,{method:'POST',headers:{'Content-Type':'application/json',...auth},body:JSON.stringify(body)});const result=await response.json();if(response.status===401){auth={};$('room').hidden=true;$('login').hidden=false;$('admin').focus();}
+async function api(action,body={}){const response=await fetch('/api/workflow/'+action,{method:'POST',headers:{'Content-Type':'application/json',...auth},body:JSON.stringify(body)});const result=await response.json();if(response.status===401){auth={};envelope=null;$('plaintext-ack').checked=false;$('room').hidden=true;$('login').hidden=false;$('admin').focus();}
 if(!response.ok)throw new Error(result.error?.message??'Request failed');return result;}
 async function busy(button,task){if(requestBusy)return;requestBusy=true;const controls=[...document.querySelectorAll('button,select')];const prior=controls.map(e=>e.disabled);controls.forEach(e=>e.disabled=true);button.setAttribute('aria-busy','true');try{await task();}catch(error){notice(error.message,true);}finally{requestBusy=false;controls.forEach((e,i)=>{if(e.isConnected)e.disabled=prior[i];});button.removeAttribute('aria-busy');if(state&&Object.keys(auth).length)render();}}
-async function refresh(){state=await api('status');render();}
+async function refresh(){state=await api('status');if(!envelope&&state.pendingConsents?.length){envelope=state.pendingConsents.at(-1);$('consent').hidden=false;$('confirm-phrase').textContent=`APPROVE ${envelope.optionId}`;$('review-detail').textContent=`Restored encrypted review · plan ${envelope.planDigest.slice(0,12)} · expires in ${Math.max(0,Math.ceil((envelope.expires-Date.now())/1000))} seconds. Review the current option before confirming.`;$('typed').value='';}render();}
 function render(){
  renderGuide();
  $('operator-identity').textContent='Authenticated operator: '+(state.operator?.id??'local operator')+' · '+(state.operator?.role??'operator');
@@ -36,6 +36,8 @@ function render(){
  $('decision-actor').textContent=state.decision.operatorId?'Recorded operator: '+state.decision.operatorId:'';
  $('ledger').textContent=`Hash-chained, tamper-evident · ${state.ledger.count} events · integrity ${state.ledger.ok?'verified':'failed'}`;
  if(envelope?.snapshotDigest!==state.snapshot.snapshotDigest){envelope=null;$('consent').hidden=true;}
+ $('reset').disabled=state.operator?.role!=='admin';$('guide-start').disabled=state.operator?.role!=='admin';$('revoke').disabled=state.operator?.role!=='operator';
+ $('export').disabled=$('report').disabled=!$('plaintext-ack').checked;
  $('shock').disabled=!state.snapshot.cells.some(c=>c.online);
  if(state.operator?.role==='auditor')for(const id of ['investigate','confirm','shock','reset','revoke','guide-start'])$(id).disabled=true;
  $('model-output').hidden=!run;
@@ -52,7 +54,7 @@ $('shock').addEventListener('click',()=>busy($('shock'),async()=>{await api('sho
 $('reset').addEventListener('click',()=>busy($('reset'),async()=>{await api('reset');await refresh();notice('Fresh synthetic scenario loaded. A new investigation is required.');}));
 $('revoke').addEventListener('click',()=>busy($('revoke'),async()=>{await api('revoke');envelope=null;$('consent').hidden=true;await refresh();notice('Acceptance revoked.');}));
 $('verify').addEventListener('click',()=>busy($('verify'),async()=>{const v=await api('verify');if(guide)guide.verified=v.head;renderGuide();notice(`Ledger verified: ${v.count} events; head ${v.head.slice(0,16)}.`);}));
-$('export').addEventListener('click',()=>busy($('export'),async()=>{const packet=await api('export');download('forgefront-evidence-packet.json',JSON.stringify(packet,null,2),'application/json');if(guide)guide.exported=packet.ledger.head;renderGuide();notice('Verified synthetic advisory evidence packet exported. Retain an independent checkpoint separately.');}));
+$('export').addEventListener('click',()=>busy($('export'),async()=>{const packet=await api('export',{acknowledgePlaintext:'EXPORT PLAINTEXT'});download('forgefront-evidence-packet.json',JSON.stringify(packet,null,2),'application/json');if(guide)guide.exported=packet.ledger.head;renderGuide();notice('Verified synthetic advisory evidence packet exported. Retain an independent checkpoint separately.');}));
 
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function renderGuide(){
@@ -69,5 +71,7 @@ $('guide-next').addEventListener('click',()=>{
  const target=$(step.target);target.scrollIntoView({behavior:'smooth',block:'center'});if(!target.matches('button,input,select'))target.tabIndex=-1;target.focus();
 });
 $('checkpoint').addEventListener('click',()=>busy($('checkpoint'),async()=>{const checkpoint=await api('checkpoint');download('forgefront-independent-checkpoint.json',JSON.stringify(checkpoint,null,2),'application/json');if(guide)guide.checkpoint=checkpoint.head;renderGuide();notice('Checkpoint exported. Move it to independent storage before relying on rollback detection.');}));
-$('report').addEventListener('click',()=>busy($('report'),async()=>{download('forgefront-recovery-report.md',(await api('report')).text,'text/markdown');notice('Readable synthetic evidence report downloaded.');}));
-$('logout').addEventListener('click',()=>busy($('logout'),async()=>{const r=await fetch('/api/meta/logout',{method:'POST',headers:{'Content-Type':'application/json',...auth},body:'{}'});if(!r.ok)throw Error('Lock request failed');auth={};$('operator-identity').textContent='';state=null;run=null;envelope=null;guide=null;$('room').hidden=true;$('login').hidden=false;$('admin').focus();notice('Session revoked. Authenticate to continue.');}));
+$('report').addEventListener('click',()=>busy($('report'),async()=>{download('forgefront-recovery-report.md',(await api('report',{acknowledgePlaintext:'EXPORT PLAINTEXT'})).text,'text/markdown');notice('Readable synthetic evidence report downloaded.');}));
+$('logout').addEventListener('click',()=>busy($('logout'),async()=>{const r=await fetch('/api/meta/logout',{method:'POST',headers:{'Content-Type':'application/json',...auth},body:'{}'});if(!r.ok)throw Error('Lock request failed');auth={};$('plaintext-ack').checked=false;$('operator-identity').textContent='';state=null;run=null;envelope=null;guide=null;$('room').hidden=true;$('login').hidden=false;$('admin').focus();notice('Session revoked. Authenticate to continue.');}));
+
+$('plaintext-ack').addEventListener('change',()=>{if(state)render();});

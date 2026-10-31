@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createClientLimiter } from './src/security/client-limit.mjs';
 /**
  * HTTP assembly skeleton for the fresh hackathon rebuild.
  * Loopback bind by default; Host/Origin allowlist; public health only.
@@ -74,7 +75,7 @@ export function createApp(options = {}) {
   const handleMeta = createMetaHandler({...options.models,workflow});
   let snapshot = options.snapshot || createSnapshot(buildDemoScenarioInput());
   let tools = createToolDispatcher(snapshot);
-  let requestWindow=Date.now(),requestCount=0;
+  const apiLimit=createClientLimiter();
   let ledgerFailure=false;
   const verificationTimer=workflow?setInterval(()=>{try{workflow.verify();}catch{ledgerFailure=true;}},30000):null;
   verificationTimer?.unref();
@@ -95,8 +96,7 @@ export function createApp(options = {}) {
       const path = url.pathname;
       if(path.startsWith('/api/')){
         if(ledgerFailure)throw Object.assign(new Error('LEDGER_TAMPERED'),{status:409});
-        if(Date.now()-requestWindow>=60000){requestWindow=Date.now();requestCount=0;}
-        if(++requestCount>240){res.setHeader('Retry-After','60');throw Object.assign(new Error('API rate limit exceeded'),{status:429});}
+        const allowance=apiLimit(req);if(!allowance.allowed){res.setHeader('Retry-After',String(allowance.retryAfter));throw Object.assign(new Error('Client API rate limit exceeded'),{status:429});}
         guards.assertOrigin(req);
       }
       const assets={'/':['index.html','text/html'],'/app.mjs':['app.mjs','text/javascript'],'/guide.mjs':['guide.mjs','text/javascript'],'/style.css':['style.css','text/css']};
