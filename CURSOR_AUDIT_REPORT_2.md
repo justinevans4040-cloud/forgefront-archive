@@ -57,7 +57,7 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `d792ae3` — Encrypt workflow state and harden Meta recovery-room authorization. (`2026-10-31 11:15:35 -0700`)
 - `66ebe43` — Deliver guided Meta recovery demo with one-command loopback start. (`2026-10-31 11:15:43 -0700`)
 - `8624050` — Document run-four judge materials, security controls and retained evidence. (`2026-10-31 11:15:54 -0700`)
-- Follow-up commit records this report SHA without rewriting history.
+- - `52f3054` � Record Cursor audit two findings, fixes and commit evidence. ($((git log -1 --format='%ci')))
 
 ## Remaining gaps (honest)
 
