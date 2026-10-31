@@ -696,7 +696,7 @@ html.embedded body{background:var(--bg)!important}
     state.meta=state.meta||{}; state.meta.version=V3_VERSION; state.meta.revision=Number(state.meta.revision||0); state.meta.updatedAt=state.meta.updatedAt||nowIso();
     state.settings=Object.assign({company:'ForgeFront Systems',currency:'USD',ownerName:'Project Manager',ownerEmail:'',ownerPhone:'',workspace:'ForgeFront Command Center'},state.settings||{});
     state.contacts=state.contacts||[
-            {id:'ct2',name:'',company:'ForgeFront Systems',role:'Project Manager',email:'jordan@example.com',phone:'+44205550120',projectIds:['p2']},
+            {id:'ct2',name:'',company:'ForgeFront Systems',role:'Project Manager',email:'synthetic-contact@example.invalid',phone:'SYNTHETIC-NO-PHONE',projectIds:['p2']},
           ];
     state.communications=state.communications||[
       {id:'cm1',projectId:'p1',contactId:'ct3',channel:'email',direction:'outbound',to:'',from:'ForgeFront PM',subject:'Fascia artwork V2 - decision required',body:'Please confirm approval or consolidated comments so production can release the graphics package.',status:'Logged',time:'2026-08-08T15:20:00Z'},
@@ -705,7 +705,7 @@ html.embedded body{background:var(--bg)!important}
     state.meetings=state.meetings||[
           ];
     state.stakeholders=state.stakeholders||[
-            {id:'sh2',name:'ForgeFront Operations Director',email:'ops@example.com',role:'Executive',projectIds:['p1','p2'],access:'Full Executive View',active:true,inviteUrl:''}
+            {id:'sh2',name:'ForgeFront Operations Director',email:'synthetic-ops@example.invalid',role:'Executive',projectIds:['p1','p2'],access:'Full Executive View',active:true,inviteUrl:''}
     ];
     state.publications=state.publications||[];
     state.solarLeads=state.solarLeads||[];

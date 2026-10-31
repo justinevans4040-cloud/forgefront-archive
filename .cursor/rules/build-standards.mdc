@@ -25,7 +25,7 @@ researchers (Impact 30%, Use of Meta AI tooling 25%, Demo 25%, Technical depth 2
 
 ## Standing rules
 
-- **Code stays private.** Never push source to a public repository. Private remotes only.
+- **Public judge repository.** Keep secrets/local state private. Push only with explicit authorization.
 - **Muse Spark is explain-only.** No model or API path may set `operationalRelease: true`; the model
   cannot alter jobs, substitute material or approve release. Output passes `src/output-screen.mjs`.
 - **Evidence-tagged claims.** Every model sentence carries `[evidence:<id>]` tags from the

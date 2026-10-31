@@ -1,6 +1,6 @@
 # ForgeFront Factory Resilience — Build Authority
 
-**Working title.** New project, separate private repository. Start: October 17, 2026.
+**Working title.** New project, repository (historically private; now public for judging). Start: October 17, 2026.
 
 ## Competition
 

@@ -42,3 +42,10 @@ BACKUP_*
 credentials*.json
 secrets*.json
 !.env.example
+
+# Local audit backups, browser scratch and private runtime state
+*.bak
+.playwright-cli/
+evidence-backups/
+.hackathon-state/
+*.encrypted.json

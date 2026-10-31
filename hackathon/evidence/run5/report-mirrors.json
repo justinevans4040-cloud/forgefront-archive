@@ -4,21 +4,21 @@
   "ok": true,
   "mirrors": [
     {
-      "destination": "C:\\Users\\justi\\Desktop\\Izzy_Factory_Resilience_Build\\CODEX_BUILD_RUN5_REPORT.md",
+      "destination": "Desktop/build-mirror/CODEX_BUILD_RUN5_REPORT.md",
       "sha256": "152a2ab1529bf1d38958509b2f87c06c1289437dd741078156ed3bccf58ba871",
       "matchesSource": true,
       "existingBackup": null,
       "backupHashVerified": null
     },
     {
-      "destination": "C:\\Users\\justi\\Desktop\\Izzy_Brain\\CODEX_BUILD_RUN5_REPORT.md",
+      "destination": "Desktop/brain-mirror/CODEX_BUILD_RUN5_REPORT.md",
       "sha256": "152a2ab1529bf1d38958509b2f87c06c1289437dd741078156ed3bccf58ba871",
       "matchesSource": true,
       "existingBackup": null,
       "backupHashVerified": null
     },
     {
-      "destination": "C:\\Users\\justi\\Desktop\\Izzy_Session_Memory\\CODEX_BUILD_RUN5_REPORT.md",
+      "destination": "Desktop/session-memory-mirror/CODEX_BUILD_RUN5_REPORT.md",
       "sha256": "152a2ab1529bf1d38958509b2f87c06c1289437dd741078156ed3bccf58ba871",
       "matchesSource": true,
       "existingBackup": null,

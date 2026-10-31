@@ -13,7 +13,7 @@ window.FFR_DEMO_PORTFOLIO = {
       name: "Meta AI Hackathon — Factory Resilience Build",
       client: "ForgeFront Systems",
       event: "Meta Global AI Developer Hackathon 2026",
-      venue: "Private repo justinevans4040-cloud/forgefront-factory-resilience + Lenovo worktree R18",
+      venue: "Source repository and local synthetic R18 reference",
       city: "Push the Frontier / Build for Your World",
       pm: "Justin Evans",
       account: "Competition",

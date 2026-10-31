@@ -22,7 +22,7 @@ Instructions for any AI agent working in this repository. The canonical rule fil
 
 ## Standing rules
 
-- Code stays private — never push to a public repo.
+- The repository is public for judging. Never push without explicit authorization; keep secrets and local state private.
 - Muse Spark is explain-only; `operationalRelease` is always `false`.
 - Evidence-tagged claims (`[evidence:<id>]`, `[evidence:pm:…]`), checked against the server-built registry.
 - Synthetic / illustrative / Sample-mode labeling everywhere it applies; ledger wording is
@@ -61,9 +61,9 @@ Instructions for any AI agent working in this repository. The canonical rule fil
 - Never alter commit dates (no --date, GIT_COMMITTER_DATE, or history rewrite). Commits carry true timestamps inside the build window.
 - No dates in file names or file contents of the rebuild (hackathon/).
 - Commit messages: specific, professional, imperative mood, naming the component and behavior. Never "update", "fix stuff", "tweak".
-- Run gitleaks (`C:\Users\justi\Desktop\FFR_Publish_20261028\scan-tools\gitleaks\gitleaks.exe detect --source . --redact`) before every commit; stop on any finding.
+- Run gitleaks (`%USERPROFILE%\Desktop\FFR_Publish_20261028\scan-tools\gitleaks\gitleaks.exe detect --source . --redact`) before every commit; stop on any finding.
 - Back up any existing file (.bak) before overwriting it.
 - Mirror results to Izzy_Brain, Izzy_Session_Memory and Izzy_Factory_Resilience_Build on the Desktop.
-- Never open C:\Users\justi\AppData\Local\ForgeFront_Protected_Source_Archives.
+- Never open %USERPROFILE%\AppData\Local\ForgeFront_Protected_Source_Archives.
 - Demo shows only work built during the hackathon; identify it in HACKATHON_CONTRIBUTIONS.md.
 - Spell the product family Athere (A-T-H-E-R-E).

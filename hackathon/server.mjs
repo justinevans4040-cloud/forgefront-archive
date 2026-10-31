@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createClientLimiter } from './src/security/client-limit.mjs';
 /**
- * HTTP assembly skeleton for the fresh hackathon rebuild.
+ * HTTP assembly skeleton for the Meta Hackathon build.
  * Loopback bind by default; Host/Origin allowlist; public health only.
  * Scenario analysis is deterministic; authenticated Meta responses are advisory only.
  */

@@ -20,7 +20,7 @@
 | **WHAT** | A manufacturing disruption-investigation and constrained recovery-planning application, initially for a representative aerospace material-certification incident. |
 | **WHY** | One disputed material record can threaten many production orders. Investigation is fragmented across certificates, orders, inventory, scheduling and approvals. We make the consequences and defensible choices visible in one place. |
 | **WHEN** | Foundation: **Oct 17–25, 2026**. Competition implementation: **Oct 26–Nov 4, 2026**. Submission cutoff: **Nov 4, 9:00 PM ET / 6:00 PM PT**; internal target: **Nov 4, noon PT** to preserve contingency. Follow-on work starts after the event. |
-| **WHERE** | Authoritative source and proof: **this private GitHub repository**. Development and verification: approved isolated workspace and controlled local browser tests. Final judge access: a separate, approved reviewer-safe deployment. No production system is assumed connected. |
+| **WHERE** | Authoritative source and proof: **this public GitHub repository**. Development and verification: approved isolated workspace and controlled local browser tests. Final judge access: a separate, approved reviewer-safe deployment. No production system is assumed connected. |
 | **WHO** | **Owner / product director:** Justin, choosing scope, granting approvals, providing participation/credential access and authorizing publication. **Implementation:** the authorized build operator/assistant in this new repository. **Verification:** independent tests and a documented audit pass, not a fictitious assigned employee. **Meta:** third-party API/model and event organizer, not a member of our team. |
 | **HOW** | Deterministic document checks + evidence provenance + production relationship graph + constrained scheduling + Meta-powered explanation/reasoning + human confirmation + testable incident replay. Build vertical slices, attach proof to each phase and close gates in order. |
 
@@ -107,7 +107,7 @@ Do not mark something complete because code, a diagram, an API route, or a scree
 ## 5. EXECUTION SHEETS: WHAT, WHY, WHO, WHERE, WHEN, HOW, GATE
 
 ### P00 — Isolated foundation and reproducible proof
-- **When:** October 17. **Who:** Build operator and independent verification. **Where:** Private repo, checked on Windows/Chrome.
+- **When:** October 17. **Who:** Build operator and independent verification. **Where:** Repository (historical verification), checked on Windows/Chrome.
 - **What:** Standalone 40-order/4-cell simulation, material certificate check, job impact, four recovery candidates, acknowledgement, export, responsive dashboard.
 - **Why:** Create a functioning control case before adding unreliable third-party model and document interpretation variables.
 - **How:** Immutable synthetic scenario in `src/scenario.mjs`; deterministic interpretation and schedules in `src/engine.mjs`; UI and tests in `src/app.mjs`, `tests/`; independent Chrome audit script.

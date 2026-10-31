@@ -50,7 +50,7 @@ TDD evidence: the global cap first failed at 100 versus 12 records; quota restar
 - Physical phone/S24 interaction remains unverified. Browser emulation is separate evidence.
 - Justin must arrange actual capture/microphone rehearsal, eligible film, exactly-180-second final edit, retimed final captions, thumbnail, full playback and media hashes. This run supplies text only.
 - Owner/account review must establish contributors, rights, foundation/new-work eligibility, actual form fields/declarations/bonus controls and applied credits. No current official-rule or account access assertion is manufactured.
-- Approved source/video publication, signed-out link checks, submission by the authorized Representative, saved receipt/reopened entry and link availability remain external. Source remains private. No actual footage/upload/form submission is claimed.
+- Approved source/video publication, signed-out link checks, submission by the authorized Representative, saved receipt/reopened entry and link availability remain external. Historical release restriction is superseded by the owner-authorized public judge repository. No actual footage/upload/form submission is claimed.
 
 ## Changed active files
 

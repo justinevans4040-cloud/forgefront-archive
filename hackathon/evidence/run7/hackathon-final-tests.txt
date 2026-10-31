@@ -137,6 +137,6 @@
 test at tests\integration\run7-cold-start.test.mjs:4:1
 ✖ one-command demo cold starts without persisted configuration and stops cleanly (197.1525ms)
   Error: demo exited early
-      at ChildProcess.<anonymous> (file:///C:/Users/justi/Desktop/FFR_Publish_20261028/forgefront-factory-resilience/hackathon/tests/integration/run7-cold-start.test.mjs:7:213)
+      at ChildProcess.<anonymous> (file:///%USERPROFILE%/Desktop/FFR_Publish_20261028/forgefront-factory-resilience/hackathon/tests/integration/run7-cold-start.test.mjs:7:213)
       at ChildProcess.emit (node:events:508:28)
       at ChildProcess._handle.onexit (node:internal/child_process:294:12)
