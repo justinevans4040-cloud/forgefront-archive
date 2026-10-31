@@ -77,6 +77,7 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `96ebe2d` - Retain run-eight verification evidence for public readiness review. (`2026-10-31 14:32:04 -0700`)
 - `1dc2729` - Stabilize approval-expiry under load and record run-eight audit six. (`2026-10-31 14:32:05 -0700`)
 - `8f498d6` - Synchronize audit six inventory SHA list. (`2026-10-31 14:32:29 -0700`)
+- `4bd453e` - Include the audit six inventory synchronization commit. (`2026-10-31 14:32:29 -0700`)
 
 ## Remaining gaps (honest) â€” priority for next build run
 
