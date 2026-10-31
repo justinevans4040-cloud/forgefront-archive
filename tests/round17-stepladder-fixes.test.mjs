@@ -160,6 +160,14 @@ test("npm test passes from nested unzip inside parent git repo", {
   for (const key of Object.keys(nestedEnv)) {
     if (/^NODE_TEST/i.test(key)) delete nestedEnv[key];
   }
+  // Nested suite must not inherit live provider keys or parent MODEL_API_* pollution;
+  // fixture COMPLETE must not masquerade as a mock live bypass result.
+  for (const key of [
+    "MUSE_API_KEY", "MODEL_API_KEY", "BASETEN_API_KEY", "FIREWORKS_API_KEY",
+    "MODEL_API_BASE", "MODEL_NAME", "MODEL_PROVIDER", "META_BRIEF_MODE", "OLLAMA_ENDPOINT"
+  ]) {
+    delete nestedEnv[key];
+  }
   const testFiles = readdirSync(join(nested, "tests"))
     .filter(name => name.endsWith(".test.mjs"))
     .map(name => join("tests", name));

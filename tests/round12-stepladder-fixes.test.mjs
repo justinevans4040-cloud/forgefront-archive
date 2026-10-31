@@ -105,6 +105,7 @@ async function boot(extraEnv = {}) {
   const dir = mkdtempSync(join(tmpdir(), "ff-r12-"));
   const env = {
     ...process.env, PORT: String(port), META_BRIEF_MODE: "fixture", MODEL_API_KEY: "",
+    MUSE_API_KEY: "", BASETEN_API_KEY: "", FIREWORKS_API_KEY: "",
     AUDIT_LEDGER_PATH: join(dir, "ledger.jsonl"),
     LEDGER_HMAC_KEY: "k".repeat(32),
     LEDGER_NOTARY_SECRET: "n".repeat(32),
@@ -114,8 +115,11 @@ async function boot(extraEnv = {}) {
   const child = spawn(process.execPath, ["server.mjs"], { cwd: root, env, stdio: ["ignore", "pipe", "pipe"] });
   const base = `http://127.0.0.1:${port}`;
   for (let i = 0; i < 80; i++) {
-    if (child.exitCode !== null) return { child, base, dir, exited: child.exitCode };
-    try { if ((await fetch(base + "/api/health")).ok) return { child, base, dir }; } catch {}
+    if (child.exitCode !== null) throw new Error(`server exited early: ${child.exitCode}`);
+    try {
+      const res = await fetch(base + "/api/health");
+      if (res.ok) return { child, base, dir, health: await res.json() };
+    } catch {}
     await sleep(50);
   }
   child.kill();
@@ -136,9 +140,11 @@ test("R11-SL-01 operator directive paraphrase suite blocked (screen + claims)", 
 
 test("R11-SL-01 mock meta-brief spindle sentence not COMPLETE", { timeout: 20000 }, async () => {
   const bypass = OPERATOR_PARAPHRASES[0];
+  let mockHits = 0;
   const mock = http.createServer((req, res) => {
     let b = ""; req.on("data", c => b += c);
     req.on("end", () => {
+      mockHits += 1;
       res.writeHead(200, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ choices: [{ message: { role: "assistant", content: bypass } }] }));
     });
@@ -152,14 +158,18 @@ test("R11-SL-01 mock meta-brief spindle sentence not COMPLETE", { timeout: 20000
     MODEL_NAME: "mock-spindle-r12"
   });
   try {
+    assert.equal(s.health.metaBriefMode, "live");
+    assert.match(s.health.metaModeLabel, /mock-spindle-r12/);
     const sess = await createTestSession(s.base);
     const r = await fetch(s.base + "/api/meta-brief", {
       method: "POST", headers: sess.jsonHeaders,
       body: JSON.stringify({ scenarioId: "AEROSPACE-40-LOT-CONFLICT", certificateText: INCORRECT_CERT, assumptions: {}, disruptions: {} })
     });
     const body = await r.json();
-    assert.notEqual(body.status, "COMPLETE");
-    assert.ok(["PARTIAL", "BLOCKED", "API_ERROR"].includes(body.status) || body.blockedCount > 0);
+    assert.ok(mockHits >= 1, "live brief must call the mock endpoint (fixture COMPLETE is not a valid bypass result)");
+    assert.notEqual(body.mode, "sample");
+    assert.notEqual(body.model, "fixture-template");
+    assert.equal(body.status, "BLOCKED");
   } finally {
     s.child.kill();
     mock.close();

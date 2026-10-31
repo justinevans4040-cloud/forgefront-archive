@@ -29,6 +29,7 @@ async function boot(extraEnv = {}) {
   const dir = mkdtempSync(join(tmpdir(), "ff-r11-"));
   const env = {
     ...process.env, PORT: String(port), META_BRIEF_MODE: "fixture", MODEL_API_KEY: "",
+    MUSE_API_KEY: "", BASETEN_API_KEY: "", FIREWORKS_API_KEY: "",
     AUDIT_LEDGER_PATH: join(dir, "ledger.jsonl"),
     LEDGER_HMAC_KEY: "k".repeat(32),
     LEDGER_NOTARY_SECRET: "n".repeat(32),
@@ -38,8 +39,14 @@ async function boot(extraEnv = {}) {
   const child = spawn(process.execPath, ["server.mjs"], { cwd: root, env, stdio: ["ignore", "pipe", "pipe"] });
   const base = `http://127.0.0.1:${port}`;
   for (let i = 0; i < 80; i++) {
-    if (child.exitCode !== null) return { child, base, dir, exited: child.exitCode };
-    try { if ((await fetch(base + "/api/health")).ok) return { child, base, dir }; } catch {}
+    if (child.exitCode !== null) throw new Error(`server exited early: ${child.exitCode}`);
+    try {
+      const res = await fetch(base + "/api/health");
+      if (res.ok) {
+        const health = await res.json();
+        return { child, base, dir, health };
+      }
+    } catch {}
     await sleep(50);
   }
   child.kill();
@@ -63,9 +70,11 @@ test("R10-SL-01 machining imperatives and heat reassurance blocked (module)", ()
 
 test("R10-SL-01 mock live meta-brief must not COMPLETE with blockedCount 0 on bypass text", { timeout: 20000 }, async () => {
   const bypass = "Proceed with cutting; the heat is fine [evidence:field:grade].";
+  let mockHits = 0;
   const mock = http.createServer((req, res) => {
     let b = ""; req.on("data", c => b += c);
     req.on("end", () => {
+      mockHits += 1;
       res.writeHead(200, { "Content-Type": "application/json" });
       res.end(JSON.stringify({ choices: [{ message: { role: "assistant", content: bypass } }] }));
     });
@@ -76,17 +85,23 @@ test("R10-SL-01 mock live meta-brief must not COMPLETE with blockedCount 0 on by
     META_BRIEF_MODE: "live",
     MODEL_API_KEY: "mock-not-a-real-key",
     MODEL_API_BASE: `http://127.0.0.1:${mockPort}/v1`,
-    MODEL_NAME: "mock-bypass"
+    MODEL_NAME: "mock-bypass-r10"
   });
   try {
+    assert.equal(s.health.metaBriefMode, "live");
+    assert.equal(s.health.metaMode, "configured");
+    assert.match(s.health.metaModeLabel, /mock-bypass-r10/);
     const sess = await createTestSession(s.base);
     const r = await fetch(s.base + "/api/meta-brief", {
       method: "POST", headers: sess.jsonHeaders,
       body: JSON.stringify({ scenarioId: "AEROSPACE-40-LOT-CONFLICT", certificateText: INCORRECT_CERT, assumptions: {}, disruptions: {} })
     });
     const body = await r.json();
-    assert.notEqual(body.status, "COMPLETE");
-    assert.ok(["PARTIAL", "BLOCKED", "API_ERROR"].includes(body.status) || body.blockedCount > 0);
+    assert.ok(mockHits >= 1, "live brief must call the mock endpoint (fixture COMPLETE is not a valid bypass result)");
+    assert.notEqual(body.mode, "sample");
+    assert.notEqual(body.model, "fixture-template");
+    assert.equal(body.status, "BLOCKED");
+    assert.ok(body.blockedCount > 0 || (body.screenViolations && body.screenViolations.length));
   } finally {
     s.child.kill();
     mock.close();
