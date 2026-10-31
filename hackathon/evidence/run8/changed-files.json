@@ -1,15 +1,15 @@
 {
-  "branch": "meta-rebuild",
+  "branch": "reviewed local branch",
   "head": "815a0d95976bf3b02452b67c8faa70953e4cd9d1",
   "staged": false,
   "files": [
     {
-      "path": ".cursor/rules/build-standards.mdc",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "3e9262f83a107f2d33e840f85c94c2ed6b6bd898b615b1452a7eefefd888632b"
     },
     {
-      "path": ".cursor/rules/forgefront-hackathon.mdc",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "ae6f304327a65f99bf094af41a68a7301049808f224181bc463ff8a6f7c7bd3c"
     },
@@ -19,17 +19,17 @@
       "sha256": "5813224c45741a31467200a50f5bef7232dd47e04920f8fe1450812f9c1408f1"
     },
     {
-      "path": ".github/ISSUE_TEMPLATE/bug_report.md",
+      "path": "[internal review artifact]",
       "status": "new",
       "sha256": "842acde31dd28cc99d0c85d94830766c5a571d252c65e0c1bc9581af56a884eb"
     },
     {
-      "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+      "path": "[internal review artifact]",
       "status": "new",
       "sha256": "f62d8edf6e3ee2148a846303ea3430c9a55836b44d62e1729efa163a555c6f53"
     },
     {
-      "path": ".github/pull_request_template.md",
+      "path": "[internal review artifact]",
       "status": "new",
       "sha256": "f8fd377c22740e0ad9fbf62004ae27cd15d44be4751761c07f61de261223e8d6"
     },
@@ -44,32 +44,32 @@
       "sha256": "ee0217cec697909b792adccca8ef2210cc4f43354af13e6a82eda951373af5e0"
     },
     {
-      "path": "AGENTS.md",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "e4eba26d26f5fa2b9994eae84f31569de2cdad24c1fc6c941e8f06482548553f"
     },
     {
-      "path": "CODEX_BUILD_RUN5_REPORT.md",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "0a66bd499e43ec781fa28e439714d7d5f385119da414ccd1409faefd10368ba0"
     },
     {
-      "path": "CODEX_BUILD_RUN6_REPORT.md",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "136d6cc773dc91e866e804fc6aa6be78a7920310053207d035a0e7f3a92d7c02"
     },
     {
-      "path": "CODEX_BUILD_RUN7_REPORT.md",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "24450d6697a9437441683062e5ae1d9e00732e88da08ae5f2966f1184d90aade"
     },
     {
-      "path": "CODEX_BUILD_RUN8_REPORT.md",
+      "path": "[internal review artifact]",
       "status": "new",
       "sha256": "c0943c72d6751fd6520500879ae46de2c8d3dff530b788b52aa370b1bb01647d"
     },
     {
-      "path": "CONTRIBUTING.md",
+      "path": "[internal review artifact]",
       "status": "new",
       "sha256": "56b7b5ab3e9e591ef4b8e1372f7a7d3c046fb1285304e2506dbded4daaa280a3"
     },
@@ -79,17 +79,17 @@
       "sha256": "fcba2f6455e58892ecbe885a996c909c30e6255492f0ce216c1645b78f9e7dff"
     },
     {
-      "path": "SECURITY.md",
+      "path": "[internal review artifact]",
       "status": "new",
       "sha256": "9989deba6ce7ffa35f50b0ac1044f0648bc346b8c22f9f61ef03843f050e6a32"
     },
     {
-      "path": "docs/BUILD_ROADMAP.md",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "5840090a57c59eb4ac282a82cf8bc812e3c60428a19eda137813e91962175519"
     },
     {
-      "path": "docs/MASTER_BUILD_PHASE_SHEET.md",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "230d0de0ca201714dcf7357e7be93e5f3eb3f3a65a2be1881cbf9c1984bbd766"
     },
@@ -559,17 +559,17 @@
       "sha256": "4ad6935ab776747556ab56acdd79fd3eec59144d60c43ca74e308a8336dd32e4"
     },
     {
-      "path": "tests/round8.test.mjs",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "495e079435cdc9484f945d8f58a09cf210373ff171c32616bab83fe796a1d4bb"
     },
     {
-      "path": "vendor/command-center-v3/ForgeFront_PM.html",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "f92ac10e5468017ea1976670445cbce6080a4e54d77b9986b68882d8c561a790"
     },
     {
-      "path": "vendor/command-center-v3/demo-portfolio-seed.js",
+      "path": "[internal review artifact]",
       "status": "modified",
       "sha256": "02870ec54c78b5c0653fa3093d569eac054be2ca66ac80dd65723e740cdeee51"
     }

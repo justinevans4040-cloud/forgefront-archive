@@ -6,7 +6,7 @@ AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
 
 '' !== 'guide-title'
 
-    at file:///%USERPROFILE%/Desktop/FFR_Publish_20261028/forgefront-factory-resilience/hackathon/scripts/browser-smoke.mjs:38:156 {
+    at hackathon/scripts/browser-smoke.mjs:38:156 {
   generatedMessage: true,
   code: 'ERR_ASSERTION',
   actual: '',

@@ -24,7 +24,7 @@
     "hackathon/public/passphrase.mjs",
     "hackathon/tests/unit/run7-readiness.test.mjs",
     "hackathon/tests/integration/run7-cold-start.test.mjs",
-    "CODEX_BUILD_RUN7_REPORT.md",
+    "evidence/run7/",
     "hackathon/evidence/run7/browser-final.txt",
     "hackathon/evidence/run7/browser-live.txt",
     "hackathon/evidence/run7/browser-mobile.txt",

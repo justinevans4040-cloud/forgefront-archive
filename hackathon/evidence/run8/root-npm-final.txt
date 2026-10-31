@@ -270,10 +270,10 @@
 test at tests\round8.test.mjs:99:1
 ✖ H1 consent: approvals expire (APPROVAL_TTL_SEC) and Kanban is re-gated (1820.7017ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   403 !== 200
-  
-      at TestContext.<anonymous> (file:///%USERPROFILE%/Desktop/FFR_Publish_20261028/forgefront-factory-resilience/tests/round8.test.mjs:105:10)
+
+      at TestContext.<anonymous> (tests/round8.test.mjs:105:10)
       at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
       at async Test.run (node:internal/test_runner/test:1125:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {

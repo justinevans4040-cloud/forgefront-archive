@@ -21,7 +21,7 @@ test at hackathon\tests\unit\run8-public-readiness.test.mjs:16:1
 ✖ evidence writers redact text and preserve binary screenshots and existing backups (4.8669ms)
   Error: ENOENT: no such file or directory, open '%USERPROFILE%\AppData\Local\Temp\ffr-public-evidence-am0esq\report.json.1.bak'
       at readFileSync (node:fs:440:20)
-      at TestContext.<anonymous> (file:///%USERPROFILE%/Desktop/FFR_Publish_20261028/forgefront-factory-resilience/hackathon/tests/unit/run8-public-readiness.test.mjs:20:45)
+      at TestContext.<anonymous> (hackathon/tests/unit/run8-public-readiness.test.mjs:20:45)
       at async Test.run (node:internal/test_runner/test:1125:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
     errno: -4058,

@@ -1,26 +1,16 @@
 import {readFileSync,existsSync} from 'node:fs';
-import {execFileSync} from 'node:child_process';
+import {publicFiles,decodeText,auditText,datePattern} from './public-set.mjs';
 import {resolve,relative,dirname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>readFileSync(resolve(root,p),'utf8');
-const trackedFiles=()=>execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8',windowsHide:true}).split('\0').filter(Boolean);
-export function auditPublicFiles(){
-  const findings=[];const files=trackedFiles();
+const trackedFiles=()=>publicFiles(root);
+export function auditPublicFiles({root:base=root}={}){
+  const files=publicFiles(base),findings=[];
   for(const file of files){
-    const buffer=readFileSync(resolve(root,file));if(buffer.includes(0))continue;
-    const text=buffer.toString('utf8');
-    const checks={profile:/[A-Z]:[\\/]+Users[\\/]+[^\\/\s"'<>]+/i,
-      fileUrl:/file:\/\/\/[A-Z]:\//i,
-      izzyMirror:/Izzy_(Factory_Resilience_Build|Brain|Session_Memory)/,
-      email:/[\w.+-]+@(?!example\.(?:invalid|com|org|net)\b)[\w.-]+\.[a-z]{2,}/i,
-      phone:/(?<!\d)(?:\+\d{1,3}[ -]?)?\(?\d{3}\)?[ -]\d{3}[ -]\d{4}(?!\d)/,
-      stale:/source\s+stays\s+private|source\s+remains\s+private|code\s+stays\s+private|no\s+code\s+in\s+public\s+repo|docs\x2donly/i};
-    // Internal agent instructions, fix logs and audit/handoff reports may name Desktop mirror folders and build tools.
-    if (/^(AGENTS\.md|FIX_LOG|\.cursor\/|CODEX_|CURSOR_AUDIT_)/.test(file)) {
-      delete checks.izzyMirror;
-    }
-    for(const [kind,pattern] of Object.entries(checks))if(pattern.test(text))findings.push({file,kind});
+    if(datePattern.test(file))findings.push({file,kind:'date'});
+    const text=decodeText(readFileSync(resolve(base,file)));if(text===null){if(!/\.(?:png|jpe?g|webp|gif|ico|pdf|woff2?)$/i.test(file))findings.push({file,kind:'encoding'});continue;}
+    findings.push(...auditText(text,file).map(kind=>({file,kind})));
   }
   return {files:files.length,findings};
 }

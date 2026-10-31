@@ -137,10 +137,10 @@
 test at tests\unit\adversarial-acceptance.test.mjs:10:1
 ✖ persistent endpoint outage is retained and bounded to a single retry without sample substitution (2.8364ms)
   AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
+
   1 !== 2
-  
-      at TestContext.<anonymous> (file:///%USERPROFILE%/Desktop/FFR_Publish_20261028/forgefront-factory-resilience/hackathon/tests/unit/adversarial-acceptance.test.mjs:12:9)
+
+      at TestContext.<anonymous> (hackathon/tests/unit/adversarial-acceptance.test.mjs:12:9)
       at async Test.run (node:internal/test_runner/test:1125:7)
       at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
     generatedMessage: true,

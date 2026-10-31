@@ -26,7 +26,7 @@
     "hackathon/tests/unit/run6-export.test.mjs",
     "hackathon/tests/integration/run6-export.test.mjs",
     "hackathon/tests/integration/run6-quota.test.mjs",
-    "CODEX_BUILD_RUN6_REPORT.md"
+    "evidence/run6/"
   ],
   "evidence": [
     "hackathon/evidence/run6/browser-live-node20.txt",
@@ -74,7 +74,7 @@
     "hackathon/evidence/run6/working-tree-rescan.txt"
   ],
   "runBackups": [
-    "CODEX_BUILD_RUN6_REPORT.md.bak",
+    "evidence/run6/.bak",
     "hackathon/HACKATHON_CONTRIBUTIONS.md.run6.bak",
     "hackathon/README.md.run6.bak",
     "hackathon/RUN_GUIDE.md.run6.bak",

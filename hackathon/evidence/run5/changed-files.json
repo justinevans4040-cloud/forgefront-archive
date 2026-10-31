@@ -24,7 +24,7 @@
     "hackathon/tests/integration/workflow.test.mjs"
   ],
   "newActive": [
-    "CODEX_BUILD_RUN5_REPORT.md",
+    "evidence/run5/",
     "hackathon/docs/FIXTURE_RUNTIME_ALIGNMENT.md",
     "hackathon/src/security/client-limit.mjs",
     "hackathon/tests/integration/run5-controls.test.mjs",
@@ -63,7 +63,7 @@
     "hackathon/evidence/run5/working-tree-gitleaks.txt"
   ],
   "runBackups": [
-    "CODEX_BUILD_RUN5_REPORT.md.bak",
+    "evidence/run5/.bak",
     "hackathon/HACKATHON_CONTRIBUTIONS.md.run5.bak",
     "hackathon/README.md.run5.bak",
     "hackathon/RUN_GUIDE.md.run5.bak",
