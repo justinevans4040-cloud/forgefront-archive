@@ -36,3 +36,11 @@ Say hash-chained, tamper-evident. Rollback detection needs independently retaine
 Model comparison: predefine the claim denominator; report supported valid claims / all factual claims, feasible selections / selection attempts, unsupported claims rejected, useful tool calls, total duration, total attempts and failures. Server rejection is not a successful grounded model claim. Report individual observations rather than small-sample rankings. Missing provider usage/cost is not reported, never zero. Mock/offline runs do not prove live capability. No live model calls were made by this task.
 
 Completion requires candidate-matched static/unit/integration/independent acceptance/browser evidence plus both identity-backed live paths. Run only scripts actually defined by Cursor; plan script names are proposals. Tests, media, rights, provenance and publication are separate gates. No runtime readiness, bonus eligibility or submission claim follows from this specification.
+
+## Pass-two fixture and model contract
+
+See ARCHITECTURE.md for the verified runtime/independent-oracle semantic mismatch, SECURITY_MODEL.md for required guard controls, META_MODEL_USAGE.md for the supplied exact Meta route identifiers and DEMO_RUNBOOK.md for shots S1-S8. No implementation readiness follows from this fixture/documentation pass.
+
+Explicit adversarial gates include uncited factual claim, fabricated citation, replayed/concurrent consent, stale consent after second shock, tampered audit payload, bad Host and authenticated bad Origin. Assert side effects as well as denial: one acceptance event maximum, no stale current acceptance, no mutation on request rejection, no ledger reset and no export after integrity failure. Never guess HTTP status/error names before authoritative contract mapping.
+
+Independent enumeration is stored in expected-outputs.json. Minimum nonempty B workload is J3 at two hours, so earliest outage split finish is 24 + 2 = 26, exceeding horizon 16. V2 fastest feasible remains substitute at 7.5, 2.5 hours slower than v1 fastest. Full math must be recomputed from inputs, never imported from the application engine.

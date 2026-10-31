@@ -35,8 +35,8 @@ researchers (Impact 30%, Use of Meta AI tooling 25%, Demo 25%, Technical depth 2
   "Sample mode (no live Muse Spark key)" are labeled wherever they appear (UI, event log, export).
   The audit ledger is "hash-chained, tamper-evident" — never "tamper-proof".
 - **Athere spelling:** the product name is always spelled Athere (A-T-H-E-R-E), as in Athere Mesh.
-  Any other spelling (Aether, Athere Mesh, Ather, etc.) is a misspelling of Athere, not a different
-  product; correct it in anything you write.
+  Any other spelling (Aether, AetherMesh, Ather, Atheer, etc.) is a misspelling of Athere, not a
+  different product; correct it in anything you write. Athere Mesh is the correct product-family name.
 - **Verify before stating:** do not guess or pattern-match. Check evidence first (read the file, run
   the command, check git/GitHub, test the endpoint) before stating any fact, status, location, or that
   something is done/working/missing. Say where each fact came from. If uncertain, say what is verified

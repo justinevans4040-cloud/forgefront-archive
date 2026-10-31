@@ -1,0 +1,21 @@
+﻿---
+description: ForgeFront hackathon rebuild rules (Meta-only AI, repo safety)
+alwaysApply: true
+---
+
+## Hackathon rebuild rules (Meta Global AI Developer Hackathon, Indie track)
+
+- Product AI runs ONLY on Meta models: Muse Wonder via the Meta Model API (https://api.meta.ai/v1/responses, model muse-wonder-1.0, key MUSE_API_KEY, fallback MODEL_API_KEY) and Muse Spark Open via Baseten (meta-models/muse-spark-open, BASETEN_API_KEY) or Fireworks (accounts/fireworks/models/muse-spark-open, FIREWORKS_API_KEY). No other model providers in product code.
+- Cursor and Codex are build tools only; they never power the product.
+- Work in this real repo. No clones, no parallel copies.
+- Never print, log, echo or commit API keys or secrets. Keys live only in environment variables.
+- No push, force-push, amend, reset, rebase, tag deletion or file deletion without Justin's explicit authorization.
+- Never alter commit dates (no --date, GIT_COMMITTER_DATE, or history rewrite). Commits carry true timestamps inside the build window.
+- No dates in file names or file contents of the rebuild (hackathon/).
+- Commit messages: specific, professional, imperative mood, naming the component and behavior. Never "update", "fix stuff", "tweak".
+- Run gitleaks (`C:\Users\justi\Desktop\FFR_Publish_20261028\scan-tools\gitleaks\gitleaks.exe detect --source . --redact`) before every commit; stop on any finding.
+- Back up any existing file (.bak) before overwriting it.
+- Mirror results to Izzy_Brain, Izzy_Session_Memory and Izzy_Factory_Resilience_Build on the Desktop.
+- Never open C:\Users\justi\AppData\Local\ForgeFront_Protected_Source_Archives.
+- Demo shows only work built during the hackathon; identify it in HACKATHON_CONTRIBUTIONS.md.
+- Spell the product family Athere (A-T-H-E-R-E).

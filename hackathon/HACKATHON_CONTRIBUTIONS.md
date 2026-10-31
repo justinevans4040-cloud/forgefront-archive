@@ -21,7 +21,11 @@ The full new-component inventory requiring final candidate evidence is:
 
 Independent fixture semantics differ materially from the inspected runtime engine; see docs/ARCHITECTURE.md. Do not report those expected values as observed application results. Expected data must never power production answers.
 
-All product AI is Meta Muse Wonder or Muse Spark Open only. Sample mode is a labeled offline fallback with SAMPLE - OFFLINE; NO LIVE AI on UI/export and no live-evidence credit. Every scenario is synthetic; costs illustrative; operationalRelease always false. No fabricated commits, contribution times, live traces, filmed shots, public links or rights grants appear here. Publication remains separately authorized work.
+All product AI is Meta Muse Wonder or Muse Spark Open only. Sample mode is an explicitly selected offline client with SAMPLE - OFFLINE; NO LIVE AI on UI/export and no live-evidence credit. Wonder and Spark Open clients fail closed when keys are missing; they never auto-substitute Sample. Every scenario is synthetic; costs illustrative; operationalRelease always false. No fabricated commits, contribution times, live traces, filmed shots, public links or rights grants appear here. Publication remains separately authorized work.
+
+## Cursor audit one
+
+Cursor audit of uncommitted planning artifacts plus commits 7f16262..4301036 removed silent Sample substitution from Wonder/Spark factories, sanitized unexpected HTTP error bodies, timing-safe-compared consent/ledger HMAC signatures, corrected Athere spelling notes that incorrectly listed Athere Mesh as a misspelling, and added SECURITY_CONTROLS.md. The early inventory bullets above remain the fixture-pass wording; later sections and CODEX_BUILD_RUN3_REPORT.md record the verified runtime milestones. Independent fixtures still do not drive product answers.
 
 ## Provider validation contribution
 

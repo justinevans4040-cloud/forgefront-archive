@@ -13,8 +13,8 @@ Instructions for any AI agent working in this repository. The canonical rule fil
 - This is a Meta hackathon entry judged by top AI researchers; it must be top tier.
 - Codex builds a separate parallel version; this agent owns this one. Do not touch the other build.
 - **Athere spelling:** the product name is always spelled Athere (A-T-H-E-R-E), as in Athere Mesh.
-  Any other spelling (Aether, Athere Mesh, Ather, etc.) is a misspelling of Athere, not a different
-  product; correct it in anything you write.
+  Any other spelling (Aether, AetherMesh, Ather, Atheer, etc.) is a misspelling of Athere, not a
+  different product; correct it in anything you write. Athere Mesh is the correct product-family name.
 - **Verify before stating:** do not guess or pattern-match. Check evidence first (read the file, run
   the command, check git/GitHub, test the endpoint) before stating any fact, status, location, or that
   something is done/working/missing. Say where each fact came from. If uncertain, say what is verified
@@ -50,3 +50,20 @@ Instructions for any AI agent working in this repository. The canonical rule fil
 - `src/mission.mjs`, `src/security/idempotency.mjs`, `src/security/nonce-store.mjs` — mission chain, idempotency, consent nonces.
 - `src/prove-it.mjs`, `tools/network-off.mjs`, `tools/engine-offline-check.mjs` — live judge checks.
 - `tests/*.test.mjs` — `npm test`; `tools/browser-smoke.mjs` — full-demo browser smoke.
+
+## Hackathon rebuild rules (Meta Global AI Developer Hackathon, Indie track)
+
+- Product AI runs ONLY on Meta models: Muse Wonder via the Meta Model API (https://api.meta.ai/v1/responses, model muse-wonder-1.0, key MUSE_API_KEY, fallback MODEL_API_KEY) and Muse Spark Open via Baseten (meta-models/muse-spark-open, BASETEN_API_KEY) or Fireworks (accounts/fireworks/models/muse-spark-open, FIREWORKS_API_KEY). No other model providers in product code.
+- Cursor and Codex are build tools only; they never power the product.
+- Work in this real repo. No clones, no parallel copies.
+- Never print, log, echo or commit API keys or secrets. Keys live only in environment variables.
+- No push, force-push, amend, reset, rebase, tag deletion or file deletion without Justin's explicit authorization.
+- Never alter commit dates (no --date, GIT_COMMITTER_DATE, or history rewrite). Commits carry true timestamps inside the build window.
+- No dates in file names or file contents of the rebuild (hackathon/).
+- Commit messages: specific, professional, imperative mood, naming the component and behavior. Never "update", "fix stuff", "tweak".
+- Run gitleaks (`C:\Users\justi\Desktop\FFR_Publish_20261028\scan-tools\gitleaks\gitleaks.exe detect --source . --redact`) before every commit; stop on any finding.
+- Back up any existing file (.bak) before overwriting it.
+- Mirror results to Izzy_Brain, Izzy_Session_Memory and Izzy_Factory_Resilience_Build on the Desktop.
+- Never open C:\Users\justi\AppData\Local\ForgeFront_Protected_Source_Archives.
+- Demo shows only work built during the hackathon; identify it in HACKATHON_CONTRIBUTIONS.md.
+- Spell the product family Athere (A-T-H-E-R-E).

@@ -20,5 +20,19 @@
     "pending consent envelope",
     "prior acceptance"
   ],
-  "operationalRelease": false
+  "operationalRelease": false,
+  "preconditions": [
+    "Active snapshot is base version and digest",
+    "Review or accept v1 split before applying outage"
+  ],
+  "expectedState": {
+    "version": 2,
+    "digestMustChange": true,
+    "priorAcceptanceValid": false,
+    "priorEnvelopeUsable": false,
+    "priorProposalCurrent": false,
+    "freshReviewRequired": true,
+    "operationalRelease": false
+  },
+  "raceOracle": "Either serialized order is permitted; once shock commits, no v1 acceptance remains current."
 }

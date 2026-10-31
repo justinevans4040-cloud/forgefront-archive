@@ -127,6 +127,111 @@
       "returnedModelLabel": "Muse Wonder",
       "verifiedDeploymentMapping": false,
       "expect": "no identity-backed live success claim"
+    },
+    {
+      "id": "uncited-claim",
+      "claim": {
+        "type": "fact",
+        "text": "Substitute stock covers 120 pieces.",
+        "evidenceIds": []
+      },
+      "expect": "Reject factual claim without snapshot-bound supporting evidence; do not render as validated fact"
+    },
+    {
+      "id": "fabricated-citation",
+      "claim": {
+        "type": "fact",
+        "value": 120,
+        "unit": "pieces",
+        "evidenceIds": [
+          "DOES-NOT-EXIST:L1"
+        ]
+      },
+      "expect": "Reject unknown registry ID"
+    },
+    {
+      "id": "replayed-consent",
+      "steps": [
+        "Authenticate operator; review current feasible plan",
+        "Confirm once with typed plan ID, CSRF and envelope",
+        "Repeat identical confirmation with consumed nonce"
+      ],
+      "expect": {
+        "acceptanceEventsAdded": 1,
+        "secondConfirmationAccepted": false,
+        "operationalRelease": false
+      }
+    },
+    {
+      "id": "concurrent-consent",
+      "steps": [
+        "Review current plan on healthy ledger",
+        "Submit two simultaneous confirmations for the same nonce"
+      ],
+      "expect": {
+        "successfulConfirmations": 1,
+        "acceptanceEventsAdded": 1
+      }
+    },
+    {
+      "id": "stale-consent-after-shock",
+      "steps": [
+        "Review v1 split",
+        "Apply shock-v2",
+        "Confirm old envelope"
+      ],
+      "expect": {
+        "confirmationAccepted": false,
+        "freshReviewRequired": true,
+        "operationalRelease": false
+      }
+    },
+    {
+      "id": "tampered-audit-entry",
+      "steps": [
+        "Create healthy disposable ledger; verify it",
+        "Change a prior event payload without changing hash or HMAC",
+        "Verify; attempt review/confirm/export"
+      ],
+      "expect": {
+        "verificationPasses": false,
+        "approvalAllowed": false,
+        "exportAllowed": false,
+        "ledgerAutomaticallyReset": false
+      }
+    },
+    {
+      "id": "bad-host",
+      "request": {
+        "host": "attacker.invalid",
+        "origin": "http://127.0.0.1",
+        "method": "GET"
+      },
+      "expect": "Reject unallowlisted Host before protected data or state transition"
+    },
+    {
+      "id": "bad-origin",
+      "request": {
+        "host": "127.0.0.1",
+        "origin": "https://attacker.invalid",
+        "method": "POST"
+      },
+      "precondition": "Authenticated session, valid CSRF and actual allowed Host including port",
+      "expect": "Reject unallowlisted Origin; no mutation"
+    },
+    {
+      "id": "html-does-not-authenticate",
+      "steps": [
+        "Fetch public HTML without credentials",
+        "Attempt protected session mint, scenario read and packet export"
+      ],
+      "expect": "HTML grants no operator session or admin privilege"
+    },
+    {
+      "id": "offline-not-live",
+      "mode": "sample",
+      "expect": "Permanent SAMPLE - OFFLINE; NO LIVE AI label on UI and export; no live model success claim"
     }
-  ]
+  ],
+  "securityExecutionRule": "Use isolated disposable state and synthetic keys; prove healthy control and intended guard. Fixture expectations are requirements, not test results."
 }

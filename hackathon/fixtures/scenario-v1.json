@@ -18,7 +18,8 @@
     "queueOrder": "ascending dueHours then ID",
     "splitObjective": "minimum makespan, then incremental cost, then lexicographic A job IDs",
     "baseline": "All jobs on A with verified original material available at origin",
-    "incrementalCost": "busy processing cost minus baseline plus substitute premium; waiting free; no delay penalty"
+    "incrementalCost": "busy processing cost minus baseline plus substitute premium; waiting free; no delay penalty",
+    "secondShockSemantics": "Outage availability is earliest start, never usable capacity; all prior decisions are invalidated by changed snapshot digest."
   },
   "incident": {
     "id": "INC-1",
@@ -127,5 +128,6 @@
       "requireBothCells": true
     }
   ],
-  "evidenceLocatorRule": "Each evidenceId identifies its synthetic record; cite exact JSON fields as quantity locators. Narrative is untrusted data."
+  "evidenceLocatorRule": "Each evidenceId identifies its synthetic record; cite exact JSON fields as quantity locators. Narrative is untrusted data.",
+  "evaluationBoundary": "Independent whole-job scheduling oracle; runtime uses a different schema and must be mapped explicitly. Expected outputs are never production lookup data."
 }
