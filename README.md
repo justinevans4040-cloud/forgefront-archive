@@ -107,7 +107,7 @@ npm run smoke:browser --prefix hackathon
 
 The hackathon suite exercises deterministic arithmetic, provider allowlists, evidence rejection, consent/replay, recovery, quotas, exports and public readiness without live credentials. `check:judge` audits the exact public text set, README script names and demo dependency closure. Browser smoke needs local Chrome/Edge (`CHROME_PATH` overrides discovery); on Node 20 enable WebSocket with `NODE_OPTIONS=--experimental-websocket`. Add `-- --live --guided` to the browser command for the real Meta flow, and `-- --live --guided --mobile` for the mobile-width flow. Supply keys privately. Sample smoke is explicitly offline.
 
-CI runs the public test suite, public-tree isolation and judge checks and checksum-pinned gitleaks without provider secrets, using read-only permissions and commit-pinned actions. Run-eight local results and limitations are recorded in the root run-eight handoff report; hosted CI for uncommitted changes is not claimed.
+CI runs the public test suite, public-tree isolation and judge checks and checksum-pinned gitleaks without provider secrets, using read-only permissions and commit-pinned actions. Local run-eight and run-nine outcomes live under [`hackathon/evidence/run8/changed-files.json`](hackathon/evidence/run8/changed-files.json) and [`hackathon/evidence/run9/public-tree.txt`](hackathon/evidence/run9/public-tree.txt); hosted CI for uncommitted changes is not claimed.
 
 ## Contributions and license
 

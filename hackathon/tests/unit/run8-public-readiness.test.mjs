@@ -26,7 +26,7 @@ test('tracked public text contains no profile paths or real contact coordinates'
 test('public path scrub rejects Windows profile paths, file URL drives and mirror folder names',async()=>{
  const {auditPublicFiles}=await import('../../scripts/judge-check.mjs');
  const clean=auditPublicFiles();
- assert.equal(clean.findings.filter(f=>f.kind==='profile'||f.kind==='fileUrl'||f.kind==='izzyMirror').length,0);
+ assert.equal(clean.findings.filter(f=>f.kind==='profile'||f.kind==='fileUrl'||f.kind==='mirror').length,0);
  const src=readFileSync(new URL('../../scripts/judge-check.mjs',import.meta.url),'utf8');
  assert.match(src,/publicFiles/);
  assert.match(src,/auditText/);
@@ -37,6 +37,17 @@ test('public path scrub rejects Windows profile paths, file URL drives and mirro
 });
 test('README npm quickstarts resolve scripts and fail for a nonexistent script',async()=>{
  const {checkReadmeCommands}=await import('../../scripts/judge-check.mjs');assert.deepEqual(checkReadmeCommands(),[]);assert.ok(checkReadmeCommands('npm run imaginary --prefix hackathon').length);
+});
+test('public docs point verification outcomes at in-tree evidence folders',()=>{
+ const rootReadme=readFileSync(new URL('../../../README.md',import.meta.url),'utf8');
+ const hackReadme=readFileSync(new URL('../../README.md',import.meta.url),'utf8');
+ const gates=readFileSync(new URL('../../docs/RELEASE_GATES.md',import.meta.url),'utf8');
+ assert.doesNotMatch(rootReadme,/handoff report|root build report/i);
+ assert.doesNotMatch(hackReadme,/\bin the build report\b/i);
+ assert.doesNotMatch(gates,/root build report/i);
+ assert.match(rootReadme,/hackathon\/evidence\/run9\/public-tree\.txt/);
+ assert.match(hackReadme,/evidence\/run9\//);
+ assert.match(gates,/evidence\/run9\//);
 });
 test('tracked demo dependency closure needs no ignored or untracked files and detects omissions',async()=>{
  const {checkTrackedDemo}=await import('../../scripts/judge-check.mjs');const result=checkTrackedDemo();assert.deepEqual(result.missing,[]);assert.ok(result.required.includes('hackathon/public/passphrase.mjs'));assert.ok(result.required.includes('hackathon/fixtures/scenario-v1.json'));

@@ -6,7 +6,7 @@ Product AI uses Meta Muse Wonder and Muse Spark Open only. No model releases mat
 
 ## Run the judge demo
 
-Requires Node with built-in fetch and test runner; browser verification also requires built-in WebSocket. Verified on Node 20.20.2 and Node 24.14.1; exact outcomes are recorded in the build report. Zero runtime npm dependencies and no build step.
+Requires Node with built-in fetch and test runner; browser verification also requires built-in WebSocket. Verified on Node 20.20.2 and Node 24.14.1; exact outcomes are recorded under `evidence/run9/`. Zero runtime npm dependencies and no build step.
 
 From the repository root:
 

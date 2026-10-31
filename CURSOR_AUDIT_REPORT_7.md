@@ -98,6 +98,14 @@ True timestamps (no `--date` override; no amend/rebase/push):
 
 Local Meta Hackathon build is a **freeze candidate for independent owner review** after audit-seven commits: suites green, public scrub clean, public-tree isolation pass, gitleaks clean, showcase bytes intact. It is **not** filmed, published, certified, or submitted. Justin must still complete owner-only gates before calling it submission-ready.
 
+## Follow-up (public-set scrub residuals)
+
+Independent public-set scrub confirmed 425 files clean for hard restricted tokens, then flagged three low residuals. Closed in the same audit lane:
+
+- Public README / hackathon README / `RELEASE_GATES.md` no longer point at private “handoff” or “root build report” files; they cite `hackathon/evidence/run8/` and `hackathon/evidence/run9/`.
+- Path-scrub unit filter kind corrected from `izzyMirror` to `mirror`.
+- Regression: `public docs point verification outcomes at in-tree evidence folders`.
+
 ## Mirrors
 
 This report is copied to Desktop `Izzy_Factory_Resilience_Build`, `Izzy_Brain`, and `Izzy_Session_Memory` after backup of any existing file. In-repo mirror JSON uses relative `Desktop/<role-mirror>/` destinations only. `CODEX_BUILD_RUN9_REPORT.md` remains the Codex handoff artifact and is committed with this audit pass.

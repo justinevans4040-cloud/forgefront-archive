@@ -68,8 +68,8 @@
     },
     {
       "path": "docs/RELEASE_GATES.md",
-      "bytes": 1128,
-      "sha256": "4161df2755299ba3e4bc67df82d5ec4638d8a06e5a4b7f64e942cd8dfec28cef"
+      "bytes": 1173,
+      "sha256": "117f0e84697bccf385e392664af1ad30b75face7f33d719aeee485701f8ff771"
     },
     {
       "path": "docs/RULES_AND_AWARDS.md",
@@ -173,8 +173,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8722,
-      "sha256": "7563c07fec2a37099fe52714eacc1f21cc1d673b5871b4f356c171e36afa4b88"
+      "bytes": 8725,
+      "sha256": "a812f81586c9db9570461ee2d6dfae6da0fcecfadc33964944aa808660ce0e72"
     },
     {
       "path": "RUN_GUIDE.md",
@@ -563,8 +563,8 @@
     },
     {
       "path": "tests/unit/run8-public-readiness.test.mjs",
-      "bytes": 5529,
-      "sha256": "91d58f5d3b5fe4888845bcb8005c6a171ba4e1bef55bbc13385b89202c2bbc76"
+      "bytes": 6210,
+      "sha256": "6fc0cb87a3a1b3d82965b85edfc84bc7c4f63ecec3c49bc188c010313e8f0938"
     },
     {
       "path": "tests/unit/run9-demo.test.mjs",
