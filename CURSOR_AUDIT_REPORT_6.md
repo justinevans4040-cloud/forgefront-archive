@@ -1,4 +1,4 @@
-﻿# CURSOR_AUDIT_REPORT_6
+# CURSOR_AUDIT_REPORT_6
 
 Auditor: Cursor (Izzy lane). Branch: `meta-rebuild`. Repository: real `forgefront-factory-resilience` (no clone). Base: `815a0d9` (audit-five inventory sync / post run-seven HEAD named in the run-eight prompt).
 
@@ -78,6 +78,7 @@ True timestamps (no `--date` override; no amend/rebase/push):
 - `1dc2729` - Stabilize approval-expiry under load and record run-eight audit six. (`2026-10-31 14:32:05 -0700`)
 - `8f498d6` - Synchronize audit six inventory SHA list. (`2026-10-31 14:32:29 -0700`)
 - `4bd453e` - Include the audit six inventory synchronization commit. (`2026-10-31 14:32:29 -0700`)
+- `7b88040` - Finalize Cursor audit six commit inventory. (`2026-10-31 14:32:57 -0700`)
 
 ## Remaining gaps (honest) â€” priority for next build run
 
@@ -102,4 +103,3 @@ True timestamps (no `--date` override; no amend/rebase/push):
 ## Mirrors
 
 This report is copied to Desktop `Izzy_Factory_Resilience_Build`, `Izzy_Brain`, and `Izzy_Session_Memory` after backup of any existing file. In-repo mirror JSON uses relative `Desktop/<role-mirror>/` destinations only. `CODEX_BUILD_RUN8_REPORT.md` remains the Codex handoff artifact and is committed with this audit pass.
-
