@@ -122,6 +122,14 @@ PASS for root README / hackathon README / RUN_GUIDE pitch shape: Forgefront Syst
 2. Keep committed evidence lean on future runs (avoid screenshot `.bak` accumulation in tracked trees).
 3. Optional: further enlarge station/job nodes for cinematic presence while preserving zero intersections.
 
+## Commits (this audit)
+
+- `b775345` Reserve factory scene bands and side-load Shock capacity callouts.
+- `99f0883` Record Muse Wonder design iterations through seventy-two.
+- `4e4cac2` Publish lean run-twenty owner-layout and geometry evidence.
+- `aaad1a2` Document audit eighteen and the incomplete run-twenty stop.
+- (follow-up) Complete audit eighteen commit inventory in the verification report.
+
 ## FREEZE_CANDIDATE
 
 Not claimed. Geometry and owner layout gates are green; Wonder per-step freeze target remains open.
