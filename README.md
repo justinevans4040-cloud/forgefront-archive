@@ -55,7 +55,7 @@ npm run demo --prefix hackathon
 
 For live investigations, provision `MUSE_API_KEY` (or `MODEL_API_KEY`) and `BASETEN_API_KEY` in the parent server environment. The demo opens without credentials; provider keys are used only when a live investigation is requested.
 
-Open **http://127.0.0.1:8791** — the demo opens straight into the recovery room. Click **Start guided recovery**. No keys handy? Pick **Sample · offline walkthrough; no live AI** in the route selector to walk the full workflow offline. Before filming, run `npm run check:providers --prefix hackathon` for a GREEN/RED live route check, then use **Check selected route** in the room. More options in the [run guide](hackathon/RUN_GUIDE.md).
+The launch command prints the recovery-room link. Open it to enter the recovery room. Click **Start guided recovery**. No keys handy? Pick **Sample · offline walkthrough; no live AI** in the route selector to walk the full workflow offline. Before filming, run `npm run check:providers --prefix hackathon` for a GREEN/RED live route check, then use **Check selected route** in the room. More options in the [run guide](hackathon/RUN_GUIDE.md).
 
 ## 3-minute demo path
 
