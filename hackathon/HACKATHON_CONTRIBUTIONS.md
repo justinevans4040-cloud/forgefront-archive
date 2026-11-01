@@ -2,6 +2,21 @@
 
 The Meta Hackathon build brings evidence investigation, calculated recovery, human consent and encrypted proof into one recovery room. The active source inventory is [SOURCE_MANIFEST.json](docs/SOURCE_MANIFEST.json); [current evidence](evidence/README.md) records executable verification.
 
+## Build run nineteen
+
+- Designed with Muse Wonder: genuine full-screen reviews continue through the current run; original scores and frozen compact-desktop inputs remain in current evidence. Rejected structural experiments are retained for review, with no blended score or all-step freeze claim.
+- Source-first opening focuses the quantity discrepancy and affected orders. The outage stage previews actual lost capacity with a separate silver hatch; applied outages retain red stopped markers.
+- The task stage projects the accepted board and pending proposal into an interactive task scene. Stage tiles and the 40px inspector selector inspect the same complete task; approval remains a separate human action. Proof projects the current-head Verify, Seal and Retain gates into three large sealing blocks.
+- Enforced the Wonder caller output-token budget and disabled remote response storage. A fresh real Wonder/Baseten guide verifies initial and second-shock investigations, strict handoffs, human acceptance and both approved task drafts.
+- Added failing-first scene-state, title wrapping, output-budget, HTTP-serving and browser task-selection regressions. Current evidence records final suites and gate outcomes.
+
+## Independent audit seventeen
+
+- Owner-blocking opening layout: factory SVG fills the stage (measured ≥70% at 1920×1080 and 1366×768), body type ≥16px, plain-English evidence cards with expandable raw IDs, compact horizontal step rail with no empty column, primary action on the visual, no redundant guide banner, separated scene bands with no cross-band overlaps, and no unexplained page scroll.
+- Automated owner-layout smoke asserts fill ratio, rail/guide height, font floors, evidence copy, band overlaps and scroll at both desktop sizes; unit coverage for plain-English evidence helpers and structural CSS/SVG contracts.
+- Continued genuine Muse Wonder screenshot reviews through iterations 64–67 after the owner layout; retained iteration 65 as the audit-seventeen design candidate. Owner horizontal-rail contract outranks Wonder’s vertical-rail preference.
+- Verified product suite 255, root suite 253, judge/public-tree, Sample primary guide through every step, and gitleaks. Cleaned verified TEMP harness scratch left from prior runs.
+
 ## Build run seventeen
 
 - Designed with Muse Wonder: six genuine screenshot reviews, iterations 38–43, retain unedited scores and frozen input manifests. Reviewed the recurring opening critiques, replaced the tall story band with a compact official-logo composition, and computed the large affected-parts, order and first-due-window metrics from current state.
