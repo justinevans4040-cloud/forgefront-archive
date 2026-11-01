@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import http from "node:http";
 import { execFileSync, execSync, spawn } from "node:child_process";
-import { accessSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync } from "node:fs";
+import { accessSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -112,11 +112,24 @@ test("SEC-19 git archive uses project root when nested in parent repo", { skip: 
   execSync("git commit --allow-empty -q -m init", { cwd: parent });
   const nested = join(parent, "nested", "forgefront");
   mkdirSync(nested, { recursive: true });
-  execSync(`git archive HEAD | tar -x -C "${nested}"`, { cwd: projectRoot, shell: true });
-  assert.equal(findProjectGitRoot(nested), null);
-  const ci = join(nested, ".github/workflows/ci.yml");
-  accessSync(ci);
-  assert.match(readFileSync(ci, "utf8"), /permissions:\s*\n\s*contents:\s*read/);
+  try {
+    execSync(`git archive HEAD | tar -x -C "${nested}"`, { cwd: projectRoot, shell: true });
+    assert.equal(findProjectGitRoot(nested), null);
+    const ci = join(nested, ".github/workflows/ci.yml");
+    accessSync(ci);
+    assert.match(readFileSync(ci, "utf8"), /permissions:\s*\n\s*contents:\s*read/);
+  } finally {
+    rmSync(parent, { recursive: true, force: true });
+  }
+});
+
+test("nested parent-npm working-tree copies are deleted after the nested suite", () => {
+  const parent = mkdtempSync(join(tmpdir(), "parent-npm-"));
+  mkdirSync(join(parent, "pkg", "forgefront"), { recursive: true });
+  writeFileSync(join(parent, "pkg", "forgefront", "marker.txt"), "nested-copy");
+  assert.equal(existsSync(parent), true);
+  rmSync(parent, { recursive: true, force: true });
+  assert.equal(existsSync(parent), false);
 });
 
 test("npm test passes from nested unzip inside parent git repo", {
@@ -174,26 +187,31 @@ test("npm test passes from nested unzip inside parent git repo", {
   let out = "";
   let status = 0;
   try {
-    out = execFileSync(
-      process.execPath,
-      ["--import", "./tests/preload-admin-token.mjs", "--test", ...testFiles],
-      {
-        cwd: nested,
-        encoding: "utf8",
-        maxBuffer: 10 * 1024 * 1024,
-        env: nestedEnv
-      }
-    );
-  } catch (error) {
-    status = error.status ?? 1;
-    out = String(error.stdout || "") + String(error.stderr || "");
+    try {
+      out = execFileSync(
+        process.execPath,
+        ["--import", "./tests/preload-admin-token.mjs", "--test", ...testFiles],
+        {
+          cwd: nested,
+          encoding: "utf8",
+          maxBuffer: 10 * 1024 * 1024,
+          env: nestedEnv
+        }
+      );
+    } catch (error) {
+      status = error.status ?? 1;
+      out = String(error.stdout || "") + String(error.stderr || "");
+    }
+    // Node's default test reporter prints "ℹ fail 0" / "ℹ pass N"; older TAP used "# fail 0".
+    const failZero = /(?:^|\n)\s*(?:ℹ\s*)?fail 0\b/m.test(out);
+    if (!failZero) {
+      throw new Error(`nested npm test failed (exit ${status}):\n${out.slice(-4000)}`);
+    }
+    assert.match(out, /(?:ℹ\s*)?pass \d+/);
+  } finally {
+    // Owner disk floor: always delete the nested working-tree copy under %TEMP%\parent-npm-*.
+    rmSync(parent, { recursive: true, force: true });
   }
-  // Node's default test reporter prints "ℹ fail 0" / "ℹ pass N"; older TAP used "# fail 0".
-  const failZero = /(?:^|\n)\s*(?:ℹ\s*)?fail 0\b/m.test(out);
-  if (!failZero) {
-    throw new Error(`nested npm test failed (exit ${status}):\n${out.slice(-4000)}`);
-  }
-  assert.match(out, /(?:ℹ\s*)?pass \d+/);
 });
 
 test("health buildLabel round18", { timeout: 12000 }, async t => {
