@@ -129,4 +129,8 @@ PASS for root README / hackathon README / RUN_GUIDE pitch shape: Forgefront Syst
 
 ## Commits
 
-Recorded after this report is committed with the audited product tree.
+- `9f9f2b1` Enlarge the recovery stage to fill the viewport with readable evidence cards.
+- `05a462c` Add run-nineteen stage scenes, Wonder output budgets and recovery regressions.
+- `690b46c` Record Muse Wonder design iterations and audit seventeen verification evidence.
+
+HEAD after audit commits: `690b46c`.
