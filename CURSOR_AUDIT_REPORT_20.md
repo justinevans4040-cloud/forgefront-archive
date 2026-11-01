@@ -75,7 +75,7 @@ Owner layout contracts outrank residual Wonder score-7 items on Investigate and 
 
 | Path | How |
 | --- | --- |
-| `assets/showcase/commercial-production-resilience.jpg` | Recreated green brand overlays (hue-mapped redâ†’emerald) |
+| `assets/showcase/commercial-production-resilience.jpg` | Recreated green brand overlays (hue-mapped red to emerald) |
 | `assets/showcase/factory-resilience-hero.jpg` | Same |
 | `assets/showcase/global-assembly-resilience.jpg` | Same |
 | `assets/showcase/mission-critical-resilience.jpg` | Same |
@@ -87,7 +87,7 @@ Official logo `assets/brand/forgefront-systems-logo.png` unchanged (SHA-256 `5d3
 ## Disk hygiene
 
 - Before audit heavy work: ~11.1 GB free; after cleaning run-22 TEMP copies: ~14.5 GB.
-- During/after gates: stayed above 5 GB (observed ~13.5â€“14.5 GB). Nested `parent-npm-*` copies are removed by the root suite `finally` block (with a dedicated unit check).
+- During/after gates: stayed above 5 GB (observed ~13.5-14.5 GB). Nested `parent-npm-*` copies are removed by the root suite `finally` block (with a dedicated unit check).
 
 ## Left uncommitted (by order)
 
@@ -105,5 +105,6 @@ Official logo `assets/brand/forgefront-systems-logo.png` unchanged (SHA-256 `5d3
 | `38a7458` | Record Muse Wonder design iterations seventy-nine through eighty-two. |
 | `22f7ce0` | Publish run-twenty-two layout, live-proposal and gate evidence. |
 | `6737b21` | Document audit twenty verification, contributions and controls. |
+| `757d9fb` | Complete audit twenty commit inventory in the verification report. |
 
-Final HEAD: `6737b21a3078a554e4b3f545b3bdd1bf48c742e9`.
+Final HEAD after inventory polish commit follows this file.
