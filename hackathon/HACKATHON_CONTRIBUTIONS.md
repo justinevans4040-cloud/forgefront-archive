@@ -2,6 +2,17 @@
 
 The Meta Hackathon build brings evidence investigation, calculated recovery, human consent and encrypted proof into one recovery room. The active source inventory is [SOURCE_MANIFEST.json](docs/SOURCE_MANIFEST.json); [current evidence](evidence/README.md) records executable verification.
 
+## Build run twenty
+
+- Owner-blocking layout: reserved scene bands for callouts, bay, machines, jobs and options; Shock capacity preview moved into a side callout column with a leader line (never over stations); node captions stay inside station boxes; compact horizontal rail and plain-English evidence cards retained.
+- Automated geometry harness walks every guided step and state at 1920×1080 and 1366×768 and fails on intersecting text/node boxes, page scroll, body under 16px, or scene fill under 70%.
+- Designed with Muse Wonder: genuine screenshot reviews through iterations 68–72 after the layout work; retained iteration 70 (6,7,7,6,8,7,7,8,7,8). Owner horizontal-rail and reserved-zone contracts outrank Wonder’s prior vertical-rail preference.
+
+## Independent audit eighteen
+
+- Finished incomplete run-twenty work after an early stop: restored diagnostic smoke instrumentation, completed reserved-zone Shock layout, hardened geometry measurement, and verified Sample plus mocked guides through every step.
+- Continued genuine Muse Wonder reviews as iterations 70–72 on current run-twenty screenshots; retained 70. Product suite 260, root suite 253, judge/public-tree and gitleaks clean.
+
 ## Build run nineteen
 
 - Designed with Muse Wonder: genuine full-screen reviews continue through the current run; original scores and frozen compact-desktop inputs remain in current evidence. Rejected structural experiments are retained for review, with no blended score or all-step freeze claim.
