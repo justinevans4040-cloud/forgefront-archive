@@ -107,7 +107,7 @@ Official logo `assets/brand/forgefront-systems-logo.png` unchanged (SHA-256 `5d3
 | `6737b21` | Document audit twenty verification, contributions and controls. |
 | `757d9fb` | Complete audit twenty commit inventory in the verification report. |
 | `4edf2e7` | Correct audit twenty report encoding and finalize the commit inventory. |
+| `eec743b` | Record the final audit twenty HEAD in the verification report. |
+| `1e76192` | Lock audit twenty report HEAD to the published verification tip. |
 
-| `eec743b` | Record the final audit twenty HEAD in the verification report. 
-
-Final HEAD: `eec743b7865422c32a92446ba62278ca182e57b0`.
+Phase 1 tip after this inventory polish is recorded at commit time in git log on `meta-rebuild`.
