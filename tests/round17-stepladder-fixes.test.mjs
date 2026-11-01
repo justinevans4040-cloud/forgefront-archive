@@ -155,6 +155,12 @@ test("npm test passes from nested unzip inside parent git repo", {
       if (rel === ".git" || rel.startsWith(".git/")) return false;
       if (rel === "node_modules" || rel.startsWith("node_modules/")) return false;
       if (rel === "data" || rel.startsWith("data/")) return false;
+      // Owner disk floor: omit bulky evidence, backups and browser scratch from the nested copy.
+      if (rel === "evidence" || rel.startsWith("evidence/")) return false;
+      if (rel === "hackathon/evidence" || rel.startsWith("hackathon/evidence/")) return false;
+      if (rel === "hackathon/evidence-backups" || rel.startsWith("hackathon/evidence-backups/")) return false;
+      if (rel === ".playwright-cli" || rel.startsWith(".playwright-cli/")) return false;
+      if (rel.endsWith(".bak") || rel.includes(".bak.")) return false;
       return true;
     }
   });
