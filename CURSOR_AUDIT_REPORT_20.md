@@ -1,8 +1,8 @@
-# The Meta Hackathon build — independent audit twenty
+# The Meta Hackathon build â€” independent audit twenty
 
 Branch: `meta-rebuild`. Starting HEAD: `401c7b2` plus uncommitted Codex run-twenty-two work. This audit verified those claims, fixed remaining owner-blocking layout and gate gaps, recolored showcase images to the green brand, continued genuine Muse Wonder reviews, and commits the audited tree.
 
-## Owner feedback (blocking) — status with proof
+## Owner feedback (blocking) â€” status with proof
 
 | Owner item | Status | Proof |
 | --- | --- | --- |
@@ -12,12 +12,12 @@ Branch: `meta-rebuild`. Starting HEAD: `401c7b2` plus uncommitted Codex run-twen
 | Evidence plain-English cards; raw IDs expandable | Fixed | Opening captures show Certificate says 120 / Receiving counted 80 / Substitute available 100. |
 | Compact rail / no left dead column; redundant banner gone | Fixed | Horizontal guided strip; header workspace tabs. |
 | No middle overlaps incl. Shock capacity preview | Fixed | Capacity preview now `box(24,8,852,88)` in the **top** callout band with a vertical leader; `lineRight=876`. Proof: `041-preview-CELL-MILL-2-wide.png`, `042-preview-CELL-MILL-2-desktop.png`. Geometry **0 hits**. |
-| 8:35 item 1: BIG header tabs across width | Fixed | Equal-width header tabs; span >=70% (captured ~76–83%). |
+| 8:35 item 1: BIG header tabs across width | Fixed | Equal-width header tabs; span >=70% (captured ~76â€“83%). |
 | 8:35 item 2: no clipped right-panel text | Fixed | Investigation/shock inspectors tightened; geometry `textClipping=0` after skip-link exclusion. Investigate: `004-step-2-desktop.png`. |
 | 8:35 item 3: no empty machine chips | Fixed | Empty decorative panels removed in run 22; geometry `emptyElements=0`. |
 | 8:35 item 4: plain English + one next action | Fixed | Connection readiness wording retained; guide CTA remains the obvious next action. |
 | 8:35 item 5: more motion / command center | Fixed | Reduced-motion-aware stage transitions and flowing lots retained/strengthened. |
-| 9:13 item 6: green repo images | Fixed | Five `assets/showcase/*.jpg` recreated to emerald/black/silver (new digests); official logo SHA-256 unchanged `5d3333eb…f707`; winged emblem already green from run 22. |
+| 9:13 item 6: green repo images | Fixed | Five `assets/showcase/*.jpg` recreated to emerald/black/silver (new digests); official logo SHA-256 unchanged `5d3333ebâ€¦f707`; winged emblem already green from run 22. |
 
 ## Run-twenty-two claim verification
 
@@ -26,19 +26,19 @@ Branch: `meta-rebuild`. Starting HEAD: `401c7b2` plus uncommitted Codex run-twen
 | HEAD 401c7b2 + ~471 uncommitted paths | Confirmed |
 | 279 product / 253 root (run 22 report) | After audit: **284 / 254** |
 | Geometry 96 captures, 0 hits, min fill 72.8% before polish | Re-run after audit fixes: **96 captures, 0 hits, min fill 0.727934**; `--live-proposals` **108 captures, 0 hits** |
-| Iteration 79 genuine Wonder, below retained 78 | Confirmed; new genuine **80–82** run this audit |
+| Iteration 79 genuine Wonder, below retained 78 | Confirmed; new genuine **80â€“82** run this audit |
 | Live Wonder/Baseten; Fireworks uncalled | Retained run-22 live packet + this audit never calls Fireworks (`FIREWORKS_API_KEY` cleared for gates) |
 | Skipped public-tree / a11y / live-proposals / root smoke | **All run this audit** and pass |
 | Disk floor / parent-npm leak | Nested suite now `rmSync`s `parent-npm-*` / `parent-git-*`; TEMP harness scratch cleaned; free space stayed above 5 GB during audit work |
 
 ## Prompt / orchestration map
 
-1. **Spark Open (Baseten)** — read-only tools on the bound snapshot; JSON tool/final envelopes validated.
-2. **Muse Wonder** — receives validated Spark handoff; structured option + narrative + evidence-tagged claims; unknown keys reject.
-3. **Human consent** — typed `APPROVE <planId>`; session-bound single-use nonce; models never approve or set `operationalRelease`.
-4. **Britt 4.0** — Wonder-primary task draft with one Baseten fallback under the shared budget; untracked until human approval.
-5. **Second shock** — invalidates acceptance; Spark → Wonder → human → Britt repeats.
-6. **Design review** — Muse Wonder screenshot primary (`design-director.mjs`); unique iteration files; Baseten structured fallback only; Fireworks never requested.
+1. **Spark Open (Baseten)** â€” read-only tools on the bound snapshot; JSON tool/final envelopes validated.
+2. **Muse Wonder** â€” receives validated Spark handoff; structured option + narrative + evidence-tagged claims; unknown keys reject.
+3. **Human consent** â€” typed `APPROVE <planId>`; session-bound single-use nonce; models never approve or set `operationalRelease`.
+4. **Britt 4.0** â€” Wonder-primary task draft with one Baseten fallback under the shared budget; untracked until human approval.
+5. **Second shock** â€” invalidates acceptance; Spark â†’ Wonder â†’ human â†’ Britt repeats.
+6. **Design review** â€” Muse Wonder screenshot primary (`design-director.mjs`); unique iteration files; Baseten structured fallback only; Fireworks never requested.
 
 ## Live-run results (this audit)
 
@@ -61,13 +61,13 @@ Owner layout contracts outrank residual Wonder score-7 items on Investigate and 
 
 ## Current-state lines
 
-- **Model direction:** PASS — orchestration map unchanged; Wonder primary, Baseten fallback, Fireworks uncalled in audit gates.
-- **Step 2->3+ advancing:** PASS — guided geometry itinerary visits all ten steps + completion.
-- **Back button:** PASS — Back beside Next; completed rail read-only (prior browser coverage retained).
+- **Model direction:** PASS â€” orchestration map unchanged; Wonder primary, Baseten fallback, Fireworks uncalled in audit gates.
+- **Step 2->3+ advancing:** PASS â€” guided geometry itinerary visits all ten steps + completion.
+- **Back button:** PASS â€” Back beside Next; completed rail read-only (prior browser coverage retained).
 - **Full-screen visual treatment:** PASS against owner contract (fill, type, CTA, evidence cards, header tabs, Shock top callout, zero geometry hits). Residual Wonder P1 on investigate packing remains at score 7.
-- **Muse Wonder design loop:** PASS — iterations 80–82 genuine; latest **82** scores 8,7,7,8,8,9,8,8,9,9.
-- **Project board:** PASS — auto tasks from acceptance, re-plan after shock, ledgered; guided Britt gates hidden so they cannot clip.
-- **Britt 4.0:** PASS — Meta-only draft/approve path, activity feed, human gate.
+- **Muse Wonder design loop:** PASS â€” iterations 80â€“82 genuine; latest **82** scores 8,7,7,8,8,9,8,8,9,9.
+- **Project board:** PASS â€” auto tasks from acceptance, re-plan after shock, ledgered; guided Britt gates hidden so they cannot clip.
+- **Britt 4.0:** PASS â€” Meta-only draft/approve path, activity feed, human gate.
 - **Copy-standard verdict:** PASS for judge-facing public set after evidence path scrub; hedging kept out of public set.
 - **Prioritized remaining gaps:** (1) raise Investigate/Wonder steps from 7 toward 9 without violating owner layout; (2) visual freeze when every step is >=9; (3) keep evidence lean and TEMP harness folders cleaned after every heavy gate.
 
@@ -75,7 +75,7 @@ Owner layout contracts outrank residual Wonder score-7 items on Investigate and 
 
 | Path | How |
 | --- | --- |
-| `assets/showcase/commercial-production-resilience.jpg` | Recreated green brand overlays (hue-mapped red→emerald) |
+| `assets/showcase/commercial-production-resilience.jpg` | Recreated green brand overlays (hue-mapped redâ†’emerald) |
 | `assets/showcase/factory-resilience-hero.jpg` | Same |
 | `assets/showcase/global-assembly-resilience.jpg` | Same |
 | `assets/showcase/mission-critical-resilience.jpg` | Same |
@@ -87,7 +87,7 @@ Official logo `assets/brand/forgefront-systems-logo.png` unchanged (SHA-256 `5d3
 ## Disk hygiene
 
 - Before audit heavy work: ~11.1 GB free; after cleaning run-22 TEMP copies: ~14.5 GB.
-- During/after gates: stayed above 5 GB (observed ~13.5–14.5 GB). Nested `parent-npm-*` copies are removed by the root suite `finally` block (with a dedicated unit check).
+- During/after gates: stayed above 5 GB (observed ~13.5â€“14.5 GB). Nested `parent-npm-*` copies are removed by the root suite `finally` block (with a dedicated unit check).
 
 ## Left uncommitted (by order)
 
@@ -104,6 +104,6 @@ Official logo `assets/brand/forgefront-systems-logo.png` unchanged (SHA-256 `5d3
 | `bd63826` | Recolor public showcase and emblem assets to the green brand. |
 | `38a7458` | Record Muse Wonder design iterations seventy-nine through eighty-two. |
 | `22f7ce0` | Publish run-twenty-two layout, live-proposal and gate evidence. |
-| *(this report + docs)* | Document audit twenty verification, contributions and controls. |
+| `6737b21` | Document audit twenty verification, contributions and controls. |
 
-Final HEAD recorded after the docs/report commit.
+Final HEAD: `6737b21a3078a554e4b3f545b3bdd1bf48c742e9`.
