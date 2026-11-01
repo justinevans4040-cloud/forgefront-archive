@@ -10,7 +10,7 @@ Run seventeen retains the redesigned opening, current-state stakes, source and r
 | Three viewport sizes | [Sample captures](run17/primary-browser-offline/screens.json), [live captures](run17/primary-browser/screens.json) |
 | Design direction | [Current review](../design/design-direction.json), [review results](run17/design-results.json) |
 | Model direction | [Validated live orchestration](run17/live-run-results.json) |
-| Product verification | [238 tests](run17/product-check-audit15.txt) |
+| Product verification | [238 tests](run17/product-check.txt) |
 | Public checks | [Judge](run17/judge-check.txt), [exact public tree](run17/public-check.txt) |
 | Accessibility | [Desktop](run17/a11y-check.txt), [mobile](run17/mobile-check.txt) |
 | Secret scanning | [Gitleaks](run17/gitleaks-check.txt) |
