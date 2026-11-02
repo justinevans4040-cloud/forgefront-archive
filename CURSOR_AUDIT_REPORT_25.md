@@ -80,4 +80,6 @@ Retained direction remains iteration **82**. Reviews 99–103 from audit 24 stay
 
 ## Commits
 
-(Filled after commit inventory.)
+- 517a1c2 Make the public state-dir fallback prove non-writable paths on Linux.
+- fc6322f Replace typed demo consent with Approve and Authorize wall and enforce The Britt naming.
+- d22e31e Capture lean run twenty-eight authorize-wall geometry and audit twenty-five report.
