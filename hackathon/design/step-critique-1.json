@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 181,
+  "iteration": 184,
   "step": 1,
   "score": 7,
   "wowScore": 6,
   "fixes": [
     {
-      "priority": "high",
-      "change": "Enlarge scene to at least 70% of main and shrink side callouts so Certificate/Receiving tracks and DOES NOT MATCH read as one cinematic comparison at 1366x768."
+      "priority": "P1",
+      "change": "Enlarge the factory scene toward 70% of main by tightening the right callout zone and removing empty lower space inside station and job cards."
     },
     {
-      "priority": "medium",
-      "change": "Add living material flow dots and soft emerald state glow along DOCK to QA to receiving, frozen at HOLD, with reduced-motion static markers."
+      "priority": "P2",
+      "change": "Add a persistent Running/Held/Blocked/Offline/Feasible legend with pattern, marker and text so the held RECEIVING state reads without narration."
     },
     {
-      "priority": "medium",
-      "change": "Raise all side-zone body text to 16px and give Source detail rows 36px targets with focus ring and bidirectional scene highlight."
+      "priority": "P2",
+      "change": "Connect the Certificate 120 and Receiving 80 tracks to RECEIVING and jobs with a single animated material-flow trace; keep it static under reduced motion."
     }
   ]
 }

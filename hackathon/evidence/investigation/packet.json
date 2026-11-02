@@ -373,14 +373,14 @@
   ],
   "runs": [
     {
-      "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+      "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
       "handoff": null,
       "run": {
         "ok": true,
         "stopReason": "MODEL_STOP",
         "turns": 3,
         "toolCalls": 2,
-        "elapsedMs": 9062,
+        "elapsedMs": 6984,
         "limits": {
           "maxTurns": 6,
           "maxToolCalls": 10,
@@ -390,7 +390,7 @@
         "mode": "live",
         "sample": false,
         "label": "LIVE — Muse Wonder",
-        "text": "Allocate the verified substitute for the 70 impacted units across two jobs. This completes in 35 hours at $3,115, ahead of the earliest 36-hour due time, while the held alloy remains unavailable. Waiting for replenishment would cost nothing extra but finish in 83 hours, missing both due times. Splitting production across two cells would finish faster in 17.5 hours, but adds $87.50 for no needed schedule benefit. This rests on current certificate, receiving and stock quantities, snapshot cell rates, and using only verified available substitute stock; the 120-versus-80 quantity gap remains unresolved and no supplier messaging is assumed.",
+        "text": "Allocate substitute alloy to cover all 70 impacted units and finish in 35 hours at $3,115 incremental cost, within the 36- and 48-hour deadlines while the held lot remains unavailable. Splitting production across two cells would finish in 17.5 hours but add $87.50 for no deadline benefit; waiting for replenishment would cost nothing extra yet finish in 83 hours and miss both deadlines. This plan assumes quantities reflect the current certificate, receiving and stock records, cell costs use the snapshot hourly rates, and substitute allocation uses only verified available stock: 100 units on hand covers the 70 required, resolving the 120-certified versus 80-received gap without issuing held material.",
         "trace": [
           {
             "type": "model_turn",
@@ -400,7 +400,7 @@
             "label": "LIVE — Muse Wonder",
             "modelId": "muse-wonder-1.0",
             "toolCallCount": 1,
-            "textDigest": "9f08af8e20b76a6fd06d36a07039b3578e94b84f7a4531a5208b4fd922b76cd9"
+            "textDigest": "f563cf409db5f70d87456c53f1b79ae6f8e86f8ab9d206cd8798909e6bcf3a37"
           },
           {
             "type": "tool_result",
@@ -495,7 +495,7 @@
             "label": "LIVE — Muse Wonder",
             "modelId": "muse-wonder-1.0",
             "toolCallCount": 1,
-            "textDigest": "1f6fe282c20c0c76e8206d8531898f75bd90ee06d25323b9a3573ac13daabcdf"
+            "textDigest": "a64c1eb2f1bf0008f60284f1e95e2c1b97a709e3266f3f63846429399dc791c7"
           },
           {
             "type": "tool_result",
@@ -673,7 +673,7 @@
             "label": "LIVE — Muse Wonder",
             "modelId": "muse-wonder-1.0",
             "toolCallCount": 0,
-            "textDigest": "cd1938b13642bf73d8451162f2ca5b18dca682a28408120b52c53401439a3146"
+            "textDigest": "62e983641e0e817c2d8866573ab51f542269da44e920b0a1c7861b7c37dbdbcd"
           }
         ],
         "operationalRelease": false
@@ -916,24 +916,24 @@
         "rejected": []
       },
       "selectedOptionId": "allocate_substitute",
-      "narrative": "Allocate the verified substitute for the 70 impacted units across two jobs. This completes in 35 hours at $3,115, ahead of the earliest 36-hour due time, while the held alloy remains unavailable. Waiting for replenishment would cost nothing extra but finish in 83 hours, missing both due times. Splitting production across two cells would finish faster in 17.5 hours, but adds $87.50 for no needed schedule benefit. This rests on current certificate, receiving and stock quantities, snapshot cell rates, and using only verified available substitute stock; the 120-versus-80 quantity gap remains unresolved and no supplier messaging is assumed.",
+      "narrative": "Allocate substitute alloy to cover all 70 impacted units and finish in 35 hours at $3,115 incremental cost, within the 36- and 48-hour deadlines while the held lot remains unavailable. Splitting production across two cells would finish in 17.5 hours but add $87.50 for no deadline benefit; waiting for replenishment would cost nothing extra yet finish in 83 hours and miss both deadlines. This plan assumes quantities reflect the current certificate, receiving and stock records, cell costs use the snapshot hourly rates, and substitute allocation uses only verified available stock: 100 units on hand covers the 70 required, resolving the 120-certified versus 80-received gap without issuing held material.",
       "narrativeValidation": "UNVALIDATED_MODEL_OUTPUT",
       "calls": [
         {
           "type": "model_call",
-          "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+          "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
           "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
           "provider": "meta-model-api",
           "requestedModel": "muse-wonder-1.0",
           "fallbackUsed": false,
           "primaryProvider": "meta-model-api",
           "returnedModel": "muse-wonder-1.0",
-          "requestId": "resp_6ae892fd855356153a62406b",
+          "requestId": "resp_6ae8baa113cb65a4cd9a4c7d",
           "mode": "live",
           "sample": false,
           "status": "accepted",
           "failure": null,
-          "latencyMs": 2344,
+          "latencyMs": 1304,
           "usage": {
             "input_tokens": 823,
             "input_tokens_details": {
@@ -945,25 +945,25 @@
             },
             "total_tokens": 871
           },
-          "responseDigest": "9f08af8e20b76a6fd06d36a07039b3578e94b84f7a4531a5208b4fd922b76cd9",
+          "responseDigest": "f563cf409db5f70d87456c53f1b79ae6f8e86f8ab9d206cd8798909e6bcf3a37",
           "protocol": "JSON_ENVELOPE",
           "operationalRelease": false
         },
         {
           "type": "model_call",
-          "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+          "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
           "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
           "provider": "meta-model-api",
           "requestedModel": "muse-wonder-1.0",
           "fallbackUsed": false,
           "primaryProvider": "meta-model-api",
           "returnedModel": "muse-wonder-1.0",
-          "requestId": "resp_6ae892ffb45faf4c1007466d",
+          "requestId": "resp_6ae8baa3da2761f9f476449b",
           "mode": "live",
           "sample": false,
           "status": "accepted",
           "failure": null,
-          "latencyMs": 1931,
+          "latencyMs": 1681,
           "usage": {
             "input_tokens": 1412,
             "input_tokens_details": {
@@ -975,37 +975,37 @@
             },
             "total_tokens": 1469
           },
-          "responseDigest": "1f6fe282c20c0c76e8206d8531898f75bd90ee06d25323b9a3573ac13daabcdf",
+          "responseDigest": "a64c1eb2f1bf0008f60284f1e95e2c1b97a709e3266f3f63846429399dc791c7",
           "protocol": "JSON_ENVELOPE",
           "operationalRelease": false
         },
         {
           "type": "model_call",
-          "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+          "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
           "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
           "provider": "meta-model-api",
           "requestedModel": "muse-wonder-1.0",
           "fallbackUsed": false,
           "primaryProvider": "meta-model-api",
           "returnedModel": "muse-wonder-1.0",
-          "requestId": "resp_6ae893042f9c9609c9be4632",
+          "requestId": "resp_6ae8baa72a56a319f57f47c8",
           "mode": "live",
           "sample": false,
           "status": "accepted",
           "failure": null,
-          "latencyMs": 4687,
+          "latencyMs": 3905,
           "usage": {
             "input_tokens": 2347,
             "input_tokens_details": {
               "cached_tokens": 0
             },
-            "output_tokens": 490,
+            "output_tokens": 528,
             "output_tokens_details": {
-              "reasoning_tokens": 215
+              "reasoning_tokens": 241
             },
-            "total_tokens": 2837
+            "total_tokens": 2875
           },
-          "responseDigest": "cd1938b13642bf73d8451162f2ca5b18dca682a28408120b52c53401439a3146",
+          "responseDigest": "62e983641e0e817c2d8866573ab51f542269da44e920b0a1c7861b7c37dbdbcd",
           "protocol": "JSON_ENVELOPE",
           "operationalRelease": false
         }
@@ -1016,14 +1016,14 @@
       "operatorRole": "operator"
     },
     {
-      "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+      "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
       "handoff": null,
       "run": {
         "ok": true,
         "stopReason": "MODEL_STOP",
         "turns": 3,
         "toolCalls": 2,
-        "elapsedMs": 11655,
+        "elapsedMs": 7318,
         "limits": {
           "maxTurns": 6,
           "maxToolCalls": 10,
@@ -1033,7 +1033,7 @@
         "mode": "live",
         "sample": false,
         "label": "LIVE — Muse Spark Open (baseten)",
-        "text": "Allocate Substitute is the cost-effective timely recovery: using verified substitute stock to cover the 70 impacted units, it completes in 35 hours within both job due windows at an incremental cost of $3,115, while the held alloy lot remains on hold due to the certificate (120 each) versus receiving (80 each) mismatch. Counterfactual: Wait for Replenishment has no incremental cost but totals 83 hours including 48-hour replenishment lead time and misses due dates; Split Capacity Across Cells is fastest at 17.5 hours but increases cost to $3,202.50 by adding a second mill. All options assume quantities reflect current certificate, receiving and stock records and cell costs reflect snapshot hourly rates, with substitute limited to verified available stock and no supplier messaging.",
+        "text": "Recovery uses verified substitute stock to bypass the held primary lot. Certificate shows 120 each but receiving posted 80 each, creating a 40-unit shortfall that holds MAT-ALLOY-A and blocks 70 units across two jobs due within 36 and 48 hours. Allocate Substitute draws 70 units from verified on-hand substitute of 100 each, finishing in 35 hours within both due windows at incremental cost $3,115, under assumptions that quantities use current certificate, receiving and stock records, cell costs use current hourly rates, and allocation is limited to verified stock. Tradeoff is calculated: Wait Replenishment costs $0 but finishes in 83 hours including 48-hour replenishment lead time and misses due dates, while held lot remains unavailable; Split Capacity finishes faster in 17.5 hours but costs $3,202.50 with production split across compatible online cells. Constraint preserved: held primary lot remains on hold with no supplier messaging.",
         "trace": [
           {
             "type": "model_turn",
@@ -1316,7 +1316,7 @@
             "label": "LIVE — Muse Spark Open (baseten)",
             "modelId": "meta-models/muse-spark-open",
             "toolCallCount": 0,
-            "textDigest": "77577d6ca56495cf347be0fae8198879342cf12927703ed50367405f97682b30"
+            "textDigest": "152f0120932dd413ee33c78c03ead838e62376dc5893c93fc6ccb0ebb7fbbeb7"
           }
         ],
         "operationalRelease": false
@@ -1559,37 +1559,37 @@
         "rejected": []
       },
       "selectedOptionId": "allocate_substitute",
-      "narrative": "Allocate Substitute is the cost-effective timely recovery: using verified substitute stock to cover the 70 impacted units, it completes in 35 hours within both job due windows at an incremental cost of $3,115, while the held alloy lot remains on hold due to the certificate (120 each) versus receiving (80 each) mismatch. Counterfactual: Wait for Replenishment has no incremental cost but totals 83 hours including 48-hour replenishment lead time and misses due dates; Split Capacity Across Cells is fastest at 17.5 hours but increases cost to $3,202.50 by adding a second mill. All options assume quantities reflect current certificate, receiving and stock records and cell costs reflect snapshot hourly rates, with substitute limited to verified available stock and no supplier messaging.",
+      "narrative": "Recovery uses verified substitute stock to bypass the held primary lot. Certificate shows 120 each but receiving posted 80 each, creating a 40-unit shortfall that holds MAT-ALLOY-A and blocks 70 units across two jobs due within 36 and 48 hours. Allocate Substitute draws 70 units from verified on-hand substitute of 100 each, finishing in 35 hours within both due windows at incremental cost $3,115, under assumptions that quantities use current certificate, receiving and stock records, cell costs use current hourly rates, and allocation is limited to verified stock. Tradeoff is calculated: Wait Replenishment costs $0 but finishes in 83 hours including 48-hour replenishment lead time and misses due dates, while held lot remains unavailable; Split Capacity finishes faster in 17.5 hours but costs $3,202.50 with production split across compatible online cells. Constraint preserved: held primary lot remains on hold with no supplier messaging.",
       "narrativeValidation": "UNVALIDATED_MODEL_OUTPUT",
       "calls": [
         {
           "type": "model_call",
-          "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+          "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
           "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
           "provider": "baseten",
           "requestedModel": "meta-models/muse-spark-open",
           "fallbackUsed": false,
           "primaryProvider": "baseten",
           "returnedModel": "meta-models/muse-spark-open",
-          "requestId": "chatcmpl-71c013ddbec240d9abb0ca9618ba30c9",
+          "requestId": "chatcmpl-5d5c3c5862864d69bc7863689ca691e4",
           "mode": "live",
           "sample": false,
           "status": "accepted",
           "failure": null,
-          "latencyMs": 1446,
+          "latencyMs": 830,
           "usage": {
             "prompt_tokens": 960,
-            "completion_tokens": 150,
-            "total_tokens": 1110,
+            "completion_tokens": 36,
+            "total_tokens": 996,
             "prompt_tokens_details": {
               "audio_tokens": 0,
               "cached_tokens": 0
             },
             "completion_tokens_details": {
-              "accepted_prediction_tokens": 110,
+              "accepted_prediction_tokens": 20,
               "audio_tokens": 0,
-              "reasoning_tokens": 126,
-              "rejected_prediction_tokens": 177
+              "reasoning_tokens": 12,
+              "rejected_prediction_tokens": 92
             }
           },
           "responseDigest": "747948d8fb43b90c9c5ed7d1182e56f88f168262e92c231bd14054c383c01b41",
@@ -1598,32 +1598,32 @@
         },
         {
           "type": "model_call",
-          "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+          "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
           "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
           "provider": "baseten",
           "requestedModel": "meta-models/muse-spark-open",
           "fallbackUsed": false,
           "primaryProvider": "baseten",
           "returnedModel": "meta-models/muse-spark-open",
-          "requestId": "chatcmpl-c678ade74a5240c9bd4fed498f04975a",
+          "requestId": "chatcmpl-228067a9470b4b52a5df3331a36b469c",
           "mode": "live",
           "sample": false,
           "status": "accepted",
           "failure": null,
-          "latencyMs": 1603,
+          "latencyMs": 862,
           "usage": {
             "prompt_tokens": 1543,
-            "completion_tokens": 295,
-            "total_tokens": 1838,
+            "completion_tokens": 186,
+            "total_tokens": 1729,
             "prompt_tokens_details": {
               "audio_tokens": 0,
               "cached_tokens": 896
             },
             "completion_tokens_details": {
-              "accepted_prediction_tokens": 223,
+              "accepted_prediction_tokens": 129,
               "audio_tokens": 0,
-              "reasoning_tokens": 270,
-              "rejected_prediction_tokens": 281
+              "reasoning_tokens": 161,
+              "rejected_prediction_tokens": 270
             }
           },
           "responseDigest": "3c7596182950a37fb1adc8cb3dbeb582917acb5f50a878d222fe68a3b50d5c0d",
@@ -1632,35 +1632,35 @@
         },
         {
           "type": "model_call",
-          "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+          "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
           "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
           "provider": "baseten",
           "requestedModel": "meta-models/muse-spark-open",
           "fallbackUsed": false,
           "primaryProvider": "baseten",
           "returnedModel": "meta-models/muse-spark-open",
-          "requestId": "chatcmpl-4a342f6b1b3b49f1a585214e4550d2b4",
+          "requestId": "chatcmpl-091d13560fe34ea983e24c7cc7e7126e",
           "mode": "live",
           "sample": false,
           "status": "accepted",
           "failure": null,
-          "latencyMs": 8538,
+          "latencyMs": 5547,
           "usage": {
             "prompt_tokens": 2464,
-            "completion_tokens": 2267,
-            "total_tokens": 4731,
+            "completion_tokens": 1507,
+            "total_tokens": 3971,
             "prompt_tokens_details": {
               "audio_tokens": 0,
               "cached_tokens": 1408
             },
             "completion_tokens_details": {
-              "accepted_prediction_tokens": 1641,
+              "accepted_prediction_tokens": 1079,
               "audio_tokens": 0,
-              "reasoning_tokens": 1968,
-              "rejected_prediction_tokens": 2734
+              "reasoning_tokens": 1171,
+              "rejected_prediction_tokens": 1917
             }
           },
-          "responseDigest": "77577d6ca56495cf347be0fae8198879342cf12927703ed50367405f97682b30",
+          "responseDigest": "152f0120932dd413ee33c78c03ead838e62376dc5893c93fc6ccb0ebb7fbbeb7",
           "protocol": "JSON_ENVELOPE",
           "operationalRelease": false
         }
@@ -1679,8 +1679,8 @@
   "ledger": {
     "ok": true,
     "count": 9,
-    "head": "5f5b25a53c61ee2171980db0e26425cdf70482c402390044d1e47d99e107cdca",
-    "signature": "206ececffabd08b15d0704bacd197ffebb800b00004c890d35dbf8d65e3ef3dd"
+    "head": "196b63195ed3d9f70e34032805a906d4ac09da74ad71cc686eb3373bb7f18a31",
+    "signature": "a421db88b684869d49182bfdb1697914ee3ef3584ce79d9cfbdbdf9377c33bb8"
   },
   "storageProtection": {
     "protected": true,
@@ -1817,7 +1817,7 @@
     {
       "sequence": 1,
       "type": "snapshot_initialized",
-      "epochMs": 1793626877730,
+      "epochMs": 1793637025568,
       "previousHash": "GENESIS",
       "data": {
         "snapshot": {
@@ -1938,28 +1938,28 @@
           "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2"
         }
       },
-      "eventHash": "5259fec7548aa63c6b1a603afe4a16c4902131a4ce58a26d53f832936ac0fe9b"
+      "eventHash": "ffbe9872732d3488a6690f16ffce10e9c3f9dbc09fc0f2e1f974626ad8149966"
     },
     {
       "sequence": 2,
       "type": "model_call",
-      "epochMs": 1793626877757,
-      "previousHash": "5259fec7548aa63c6b1a603afe4a16c4902131a4ce58a26d53f832936ac0fe9b",
+      "epochMs": 1793637025586,
+      "previousHash": "ffbe9872732d3488a6690f16ffce10e9c3f9dbc09fc0f2e1f974626ad8149966",
       "data": {
         "type": "model_call",
-        "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+        "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
         "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
         "provider": "meta-model-api",
         "requestedModel": "muse-wonder-1.0",
         "fallbackUsed": false,
         "primaryProvider": "meta-model-api",
         "returnedModel": "muse-wonder-1.0",
-        "requestId": "resp_6ae892fd855356153a62406b",
+        "requestId": "resp_6ae8baa113cb65a4cd9a4c7d",
         "mode": "live",
         "sample": false,
         "status": "accepted",
         "failure": null,
-        "latencyMs": 2344,
+        "latencyMs": 1304,
         "usage": {
           "input_tokens": 823,
           "input_tokens_details": {
@@ -1971,34 +1971,34 @@
           },
           "total_tokens": 871
         },
-        "responseDigest": "9f08af8e20b76a6fd06d36a07039b3578e94b84f7a4531a5208b4fd922b76cd9",
+        "responseDigest": "f563cf409db5f70d87456c53f1b79ae6f8e86f8ab9d206cd8798909e6bcf3a37",
         "protocol": "JSON_ENVELOPE",
         "operationalRelease": false,
         "operatorId": "local-operator",
         "operatorRole": "operator"
       },
-      "eventHash": "4642db2c0b9bbd2c277a78b65c9b9b52fc31887516d3cd8b79aa5a6cf94a13d2"
+      "eventHash": "9adfbe622d9614fd50e6cab0b72b86e2c95b4148870bfcbdcef0028efc21a5db"
     },
     {
       "sequence": 3,
       "type": "model_call",
-      "epochMs": 1793626879713,
-      "previousHash": "4642db2c0b9bbd2c277a78b65c9b9b52fc31887516d3cd8b79aa5a6cf94a13d2",
+      "epochMs": 1793637027288,
+      "previousHash": "9adfbe622d9614fd50e6cab0b72b86e2c95b4148870bfcbdcef0028efc21a5db",
       "data": {
         "type": "model_call",
-        "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+        "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
         "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
         "provider": "meta-model-api",
         "requestedModel": "muse-wonder-1.0",
         "fallbackUsed": false,
         "primaryProvider": "meta-model-api",
         "returnedModel": "muse-wonder-1.0",
-        "requestId": "resp_6ae892ffb45faf4c1007466d",
+        "requestId": "resp_6ae8baa3da2761f9f476449b",
         "mode": "live",
         "sample": false,
         "status": "accepted",
         "failure": null,
-        "latencyMs": 1931,
+        "latencyMs": 1681,
         "usage": {
           "input_tokens": 1412,
           "input_tokens_details": {
@@ -2010,67 +2010,67 @@
           },
           "total_tokens": 1469
         },
-        "responseDigest": "1f6fe282c20c0c76e8206d8531898f75bd90ee06d25323b9a3573ac13daabcdf",
+        "responseDigest": "a64c1eb2f1bf0008f60284f1e95e2c1b97a709e3266f3f63846429399dc791c7",
         "protocol": "JSON_ENVELOPE",
         "operationalRelease": false,
         "operatorId": "local-operator",
         "operatorRole": "operator"
       },
-      "eventHash": "f2f9b4615535294387864078739ac6c3a6d2e484d8339be19722960154317e78"
+      "eventHash": "70b44353513380c8b65ca88a20504ef9622dc4059ba15e56f1a15d26fe4c809d"
     },
     {
       "sequence": 4,
       "type": "model_call",
-      "epochMs": 1793626884429,
-      "previousHash": "f2f9b4615535294387864078739ac6c3a6d2e484d8339be19722960154317e78",
+      "epochMs": 1793637031222,
+      "previousHash": "70b44353513380c8b65ca88a20504ef9622dc4059ba15e56f1a15d26fe4c809d",
       "data": {
         "type": "model_call",
-        "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+        "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
         "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
         "provider": "meta-model-api",
         "requestedModel": "muse-wonder-1.0",
         "fallbackUsed": false,
         "primaryProvider": "meta-model-api",
         "returnedModel": "muse-wonder-1.0",
-        "requestId": "resp_6ae893042f9c9609c9be4632",
+        "requestId": "resp_6ae8baa72a56a319f57f47c8",
         "mode": "live",
         "sample": false,
         "status": "accepted",
         "failure": null,
-        "latencyMs": 4687,
+        "latencyMs": 3905,
         "usage": {
           "input_tokens": 2347,
           "input_tokens_details": {
             "cached_tokens": 0
           },
-          "output_tokens": 490,
+          "output_tokens": 528,
           "output_tokens_details": {
-            "reasoning_tokens": 215
+            "reasoning_tokens": 241
           },
-          "total_tokens": 2837
+          "total_tokens": 2875
         },
-        "responseDigest": "cd1938b13642bf73d8451162f2ca5b18dca682a28408120b52c53401439a3146",
+        "responseDigest": "62e983641e0e817c2d8866573ab51f542269da44e920b0a1c7861b7c37dbdbcd",
         "protocol": "JSON_ENVELOPE",
         "operationalRelease": false,
         "operatorId": "local-operator",
         "operatorRole": "operator"
       },
-      "eventHash": "bf87224cb9bf0949ab286d8513ce3966769fe6cfb3d39eaf6afbb9cd66330881"
+      "eventHash": "5ca3b982efa87bf7e050a3dbe65dcce92cd8f00a256b8f288d77426147d3fdfd"
     },
     {
       "sequence": 5,
       "type": "investigation_completed",
-      "epochMs": 1793626884452,
-      "previousHash": "bf87224cb9bf0949ab286d8513ce3966769fe6cfb3d39eaf6afbb9cd66330881",
+      "epochMs": 1793637031252,
+      "previousHash": "5ca3b982efa87bf7e050a3dbe65dcce92cd8f00a256b8f288d77426147d3fdfd",
       "data": {
-        "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+        "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
         "handoff": null,
         "run": {
           "ok": true,
           "stopReason": "MODEL_STOP",
           "turns": 3,
           "toolCalls": 2,
-          "elapsedMs": 9062,
+          "elapsedMs": 6984,
           "limits": {
             "maxTurns": 6,
             "maxToolCalls": 10,
@@ -2080,7 +2080,7 @@
           "mode": "live",
           "sample": false,
           "label": "LIVE — Muse Wonder",
-          "text": "Allocate the verified substitute for the 70 impacted units across two jobs. This completes in 35 hours at $3,115, ahead of the earliest 36-hour due time, while the held alloy remains unavailable. Waiting for replenishment would cost nothing extra but finish in 83 hours, missing both due times. Splitting production across two cells would finish faster in 17.5 hours, but adds $87.50 for no needed schedule benefit. This rests on current certificate, receiving and stock quantities, snapshot cell rates, and using only verified available substitute stock; the 120-versus-80 quantity gap remains unresolved and no supplier messaging is assumed.",
+          "text": "Allocate substitute alloy to cover all 70 impacted units and finish in 35 hours at $3,115 incremental cost, within the 36- and 48-hour deadlines while the held lot remains unavailable. Splitting production across two cells would finish in 17.5 hours but add $87.50 for no deadline benefit; waiting for replenishment would cost nothing extra yet finish in 83 hours and miss both deadlines. This plan assumes quantities reflect the current certificate, receiving and stock records, cell costs use the snapshot hourly rates, and substitute allocation uses only verified available stock: 100 units on hand covers the 70 required, resolving the 120-certified versus 80-received gap without issuing held material.",
           "trace": [
             {
               "type": "model_turn",
@@ -2090,7 +2090,7 @@
               "label": "LIVE — Muse Wonder",
               "modelId": "muse-wonder-1.0",
               "toolCallCount": 1,
-              "textDigest": "9f08af8e20b76a6fd06d36a07039b3578e94b84f7a4531a5208b4fd922b76cd9"
+              "textDigest": "f563cf409db5f70d87456c53f1b79ae6f8e86f8ab9d206cd8798909e6bcf3a37"
             },
             {
               "type": "tool_result",
@@ -2185,7 +2185,7 @@
               "label": "LIVE — Muse Wonder",
               "modelId": "muse-wonder-1.0",
               "toolCallCount": 1,
-              "textDigest": "1f6fe282c20c0c76e8206d8531898f75bd90ee06d25323b9a3573ac13daabcdf"
+              "textDigest": "a64c1eb2f1bf0008f60284f1e95e2c1b97a709e3266f3f63846429399dc791c7"
             },
             {
               "type": "tool_result",
@@ -2363,7 +2363,7 @@
               "label": "LIVE — Muse Wonder",
               "modelId": "muse-wonder-1.0",
               "toolCallCount": 0,
-              "textDigest": "cd1938b13642bf73d8451162f2ca5b18dca682a28408120b52c53401439a3146"
+              "textDigest": "62e983641e0e817c2d8866573ab51f542269da44e920b0a1c7861b7c37dbdbcd"
             }
           ],
           "operationalRelease": false
@@ -2606,24 +2606,24 @@
           "rejected": []
         },
         "selectedOptionId": "allocate_substitute",
-        "narrative": "Allocate the verified substitute for the 70 impacted units across two jobs. This completes in 35 hours at $3,115, ahead of the earliest 36-hour due time, while the held alloy remains unavailable. Waiting for replenishment would cost nothing extra but finish in 83 hours, missing both due times. Splitting production across two cells would finish faster in 17.5 hours, but adds $87.50 for no needed schedule benefit. This rests on current certificate, receiving and stock quantities, snapshot cell rates, and using only verified available substitute stock; the 120-versus-80 quantity gap remains unresolved and no supplier messaging is assumed.",
+        "narrative": "Allocate substitute alloy to cover all 70 impacted units and finish in 35 hours at $3,115 incremental cost, within the 36- and 48-hour deadlines while the held lot remains unavailable. Splitting production across two cells would finish in 17.5 hours but add $87.50 for no deadline benefit; waiting for replenishment would cost nothing extra yet finish in 83 hours and miss both deadlines. This plan assumes quantities reflect the current certificate, receiving and stock records, cell costs use the snapshot hourly rates, and substitute allocation uses only verified available stock: 100 units on hand covers the 70 required, resolving the 120-certified versus 80-received gap without issuing held material.",
         "narrativeValidation": "UNVALIDATED_MODEL_OUTPUT",
         "calls": [
           {
             "type": "model_call",
-            "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+            "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
             "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
             "provider": "meta-model-api",
             "requestedModel": "muse-wonder-1.0",
             "fallbackUsed": false,
             "primaryProvider": "meta-model-api",
             "returnedModel": "muse-wonder-1.0",
-            "requestId": "resp_6ae892fd855356153a62406b",
+            "requestId": "resp_6ae8baa113cb65a4cd9a4c7d",
             "mode": "live",
             "sample": false,
             "status": "accepted",
             "failure": null,
-            "latencyMs": 2344,
+            "latencyMs": 1304,
             "usage": {
               "input_tokens": 823,
               "input_tokens_details": {
@@ -2635,25 +2635,25 @@
               },
               "total_tokens": 871
             },
-            "responseDigest": "9f08af8e20b76a6fd06d36a07039b3578e94b84f7a4531a5208b4fd922b76cd9",
+            "responseDigest": "f563cf409db5f70d87456c53f1b79ae6f8e86f8ab9d206cd8798909e6bcf3a37",
             "protocol": "JSON_ENVELOPE",
             "operationalRelease": false
           },
           {
             "type": "model_call",
-            "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+            "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
             "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
             "provider": "meta-model-api",
             "requestedModel": "muse-wonder-1.0",
             "fallbackUsed": false,
             "primaryProvider": "meta-model-api",
             "returnedModel": "muse-wonder-1.0",
-            "requestId": "resp_6ae892ffb45faf4c1007466d",
+            "requestId": "resp_6ae8baa3da2761f9f476449b",
             "mode": "live",
             "sample": false,
             "status": "accepted",
             "failure": null,
-            "latencyMs": 1931,
+            "latencyMs": 1681,
             "usage": {
               "input_tokens": 1412,
               "input_tokens_details": {
@@ -2665,37 +2665,37 @@
               },
               "total_tokens": 1469
             },
-            "responseDigest": "1f6fe282c20c0c76e8206d8531898f75bd90ee06d25323b9a3573ac13daabcdf",
+            "responseDigest": "a64c1eb2f1bf0008f60284f1e95e2c1b97a709e3266f3f63846429399dc791c7",
             "protocol": "JSON_ENVELOPE",
             "operationalRelease": false
           },
           {
             "type": "model_call",
-            "runId": "4c721c5d-684e-4b30-b397-42a782cbd855",
+            "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721",
             "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
             "provider": "meta-model-api",
             "requestedModel": "muse-wonder-1.0",
             "fallbackUsed": false,
             "primaryProvider": "meta-model-api",
             "returnedModel": "muse-wonder-1.0",
-            "requestId": "resp_6ae893042f9c9609c9be4632",
+            "requestId": "resp_6ae8baa72a56a319f57f47c8",
             "mode": "live",
             "sample": false,
             "status": "accepted",
             "failure": null,
-            "latencyMs": 4687,
+            "latencyMs": 3905,
             "usage": {
               "input_tokens": 2347,
               "input_tokens_details": {
                 "cached_tokens": 0
               },
-              "output_tokens": 490,
+              "output_tokens": 528,
               "output_tokens_details": {
-                "reasoning_tokens": 215
+                "reasoning_tokens": 241
               },
-              "total_tokens": 2837
+              "total_tokens": 2875
             },
-            "responseDigest": "cd1938b13642bf73d8451162f2ca5b18dca682a28408120b52c53401439a3146",
+            "responseDigest": "62e983641e0e817c2d8866573ab51f542269da44e920b0a1c7861b7c37dbdbcd",
             "protocol": "JSON_ENVELOPE",
             "operationalRelease": false
           }
@@ -2705,41 +2705,41 @@
         "operatorId": "local-operator",
         "operatorRole": "operator"
       },
-      "eventHash": "1f127b7ffced3d8115478891cbdec16a9b2918a11fb98d1ed858cc6fd1704ba9"
+      "eventHash": "ed0beb2072c31851edaef0b09ff09d82ddf9b78f3ddbce60f98e3c1511f6318f"
     },
     {
       "sequence": 6,
       "type": "model_call",
-      "epochMs": 1793626885921,
-      "previousHash": "1f127b7ffced3d8115478891cbdec16a9b2918a11fb98d1ed858cc6fd1704ba9",
+      "epochMs": 1793637032117,
+      "previousHash": "ed0beb2072c31851edaef0b09ff09d82ddf9b78f3ddbce60f98e3c1511f6318f",
       "data": {
         "type": "model_call",
-        "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+        "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
         "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
         "provider": "baseten",
         "requestedModel": "meta-models/muse-spark-open",
         "fallbackUsed": false,
         "primaryProvider": "baseten",
         "returnedModel": "meta-models/muse-spark-open",
-        "requestId": "chatcmpl-71c013ddbec240d9abb0ca9618ba30c9",
+        "requestId": "chatcmpl-5d5c3c5862864d69bc7863689ca691e4",
         "mode": "live",
         "sample": false,
         "status": "accepted",
         "failure": null,
-        "latencyMs": 1446,
+        "latencyMs": 830,
         "usage": {
           "prompt_tokens": 960,
-          "completion_tokens": 150,
-          "total_tokens": 1110,
+          "completion_tokens": 36,
+          "total_tokens": 996,
           "prompt_tokens_details": {
             "audio_tokens": 0,
             "cached_tokens": 0
           },
           "completion_tokens_details": {
-            "accepted_prediction_tokens": 110,
+            "accepted_prediction_tokens": 20,
             "audio_tokens": 0,
-            "reasoning_tokens": 126,
-            "rejected_prediction_tokens": 177
+            "reasoning_tokens": 12,
+            "rejected_prediction_tokens": 92
           }
         },
         "responseDigest": "747948d8fb43b90c9c5ed7d1182e56f88f168262e92c231bd14054c383c01b41",
@@ -2748,41 +2748,41 @@
         "operatorId": "local-operator",
         "operatorRole": "operator"
       },
-      "eventHash": "121386d2d1f0e0d15e1f5d09263e9951c37005a4454b7e9de25061c4d6e5f6f5"
+      "eventHash": "87eaec4be72d46f8016a394db6e45c01a08cc87429e79cf18d2697229dca400b"
     },
     {
       "sequence": 7,
       "type": "model_call",
-      "epochMs": 1793626887547,
-      "previousHash": "121386d2d1f0e0d15e1f5d09263e9951c37005a4454b7e9de25061c4d6e5f6f5",
+      "epochMs": 1793637033006,
+      "previousHash": "87eaec4be72d46f8016a394db6e45c01a08cc87429e79cf18d2697229dca400b",
       "data": {
         "type": "model_call",
-        "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+        "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
         "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
         "provider": "baseten",
         "requestedModel": "meta-models/muse-spark-open",
         "fallbackUsed": false,
         "primaryProvider": "baseten",
         "returnedModel": "meta-models/muse-spark-open",
-        "requestId": "chatcmpl-c678ade74a5240c9bd4fed498f04975a",
+        "requestId": "chatcmpl-228067a9470b4b52a5df3331a36b469c",
         "mode": "live",
         "sample": false,
         "status": "accepted",
         "failure": null,
-        "latencyMs": 1603,
+        "latencyMs": 862,
         "usage": {
           "prompt_tokens": 1543,
-          "completion_tokens": 295,
-          "total_tokens": 1838,
+          "completion_tokens": 186,
+          "total_tokens": 1729,
           "prompt_tokens_details": {
             "audio_tokens": 0,
             "cached_tokens": 896
           },
           "completion_tokens_details": {
-            "accepted_prediction_tokens": 223,
+            "accepted_prediction_tokens": 129,
             "audio_tokens": 0,
-            "reasoning_tokens": 270,
-            "rejected_prediction_tokens": 281
+            "reasoning_tokens": 161,
+            "rejected_prediction_tokens": 270
           }
         },
         "responseDigest": "3c7596182950a37fb1adc8cb3dbeb582917acb5f50a878d222fe68a3b50d5c0d",
@@ -2791,65 +2791,65 @@
         "operatorId": "local-operator",
         "operatorRole": "operator"
       },
-      "eventHash": "96ee15a62662877258d3b22293c78162ecf3559990683fd0443060f08f5269fe"
+      "eventHash": "83fb9a1997cb7b492c1efb56938410af4b2f4632349fd5e6da4c0e15c8fd575a"
     },
     {
       "sequence": 8,
       "type": "model_call",
-      "epochMs": 1793626896107,
-      "previousHash": "96ee15a62662877258d3b22293c78162ecf3559990683fd0443060f08f5269fe",
+      "epochMs": 1793637038577,
+      "previousHash": "83fb9a1997cb7b492c1efb56938410af4b2f4632349fd5e6da4c0e15c8fd575a",
       "data": {
         "type": "model_call",
-        "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+        "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
         "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
         "provider": "baseten",
         "requestedModel": "meta-models/muse-spark-open",
         "fallbackUsed": false,
         "primaryProvider": "baseten",
         "returnedModel": "meta-models/muse-spark-open",
-        "requestId": "chatcmpl-4a342f6b1b3b49f1a585214e4550d2b4",
+        "requestId": "chatcmpl-091d13560fe34ea983e24c7cc7e7126e",
         "mode": "live",
         "sample": false,
         "status": "accepted",
         "failure": null,
-        "latencyMs": 8538,
+        "latencyMs": 5547,
         "usage": {
           "prompt_tokens": 2464,
-          "completion_tokens": 2267,
-          "total_tokens": 4731,
+          "completion_tokens": 1507,
+          "total_tokens": 3971,
           "prompt_tokens_details": {
             "audio_tokens": 0,
             "cached_tokens": 1408
           },
           "completion_tokens_details": {
-            "accepted_prediction_tokens": 1641,
+            "accepted_prediction_tokens": 1079,
             "audio_tokens": 0,
-            "reasoning_tokens": 1968,
-            "rejected_prediction_tokens": 2734
+            "reasoning_tokens": 1171,
+            "rejected_prediction_tokens": 1917
           }
         },
-        "responseDigest": "77577d6ca56495cf347be0fae8198879342cf12927703ed50367405f97682b30",
+        "responseDigest": "152f0120932dd413ee33c78c03ead838e62376dc5893c93fc6ccb0ebb7fbbeb7",
         "protocol": "JSON_ENVELOPE",
         "operationalRelease": false,
         "operatorId": "local-operator",
         "operatorRole": "operator"
       },
-      "eventHash": "9adaa57b8c46a0133c5e20f0bcf281f554f508258617eec0902b0757d1680acf"
+      "eventHash": "65b2e2481f4b93fab9b8f8fa1d86d39e89225f9b2453bfe50245d9ee2ddb60e1"
     },
     {
       "sequence": 9,
       "type": "investigation_completed",
-      "epochMs": 1793626896133,
-      "previousHash": "9adaa57b8c46a0133c5e20f0bcf281f554f508258617eec0902b0757d1680acf",
+      "epochMs": 1793637038613,
+      "previousHash": "65b2e2481f4b93fab9b8f8fa1d86d39e89225f9b2453bfe50245d9ee2ddb60e1",
       "data": {
-        "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+        "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
         "handoff": null,
         "run": {
           "ok": true,
           "stopReason": "MODEL_STOP",
           "turns": 3,
           "toolCalls": 2,
-          "elapsedMs": 11655,
+          "elapsedMs": 7318,
           "limits": {
             "maxTurns": 6,
             "maxToolCalls": 10,
@@ -2859,7 +2859,7 @@
           "mode": "live",
           "sample": false,
           "label": "LIVE — Muse Spark Open (baseten)",
-          "text": "Allocate Substitute is the cost-effective timely recovery: using verified substitute stock to cover the 70 impacted units, it completes in 35 hours within both job due windows at an incremental cost of $3,115, while the held alloy lot remains on hold due to the certificate (120 each) versus receiving (80 each) mismatch. Counterfactual: Wait for Replenishment has no incremental cost but totals 83 hours including 48-hour replenishment lead time and misses due dates; Split Capacity Across Cells is fastest at 17.5 hours but increases cost to $3,202.50 by adding a second mill. All options assume quantities reflect current certificate, receiving and stock records and cell costs reflect snapshot hourly rates, with substitute limited to verified available stock and no supplier messaging.",
+          "text": "Recovery uses verified substitute stock to bypass the held primary lot. Certificate shows 120 each but receiving posted 80 each, creating a 40-unit shortfall that holds MAT-ALLOY-A and blocks 70 units across two jobs due within 36 and 48 hours. Allocate Substitute draws 70 units from verified on-hand substitute of 100 each, finishing in 35 hours within both due windows at incremental cost $3,115, under assumptions that quantities use current certificate, receiving and stock records, cell costs use current hourly rates, and allocation is limited to verified stock. Tradeoff is calculated: Wait Replenishment costs $0 but finishes in 83 hours including 48-hour replenishment lead time and misses due dates, while held lot remains unavailable; Split Capacity finishes faster in 17.5 hours but costs $3,202.50 with production split across compatible online cells. Constraint preserved: held primary lot remains on hold with no supplier messaging.",
           "trace": [
             {
               "type": "model_turn",
@@ -3142,7 +3142,7 @@
               "label": "LIVE — Muse Spark Open (baseten)",
               "modelId": "meta-models/muse-spark-open",
               "toolCallCount": 0,
-              "textDigest": "77577d6ca56495cf347be0fae8198879342cf12927703ed50367405f97682b30"
+              "textDigest": "152f0120932dd413ee33c78c03ead838e62376dc5893c93fc6ccb0ebb7fbbeb7"
             }
           ],
           "operationalRelease": false
@@ -3385,37 +3385,37 @@
           "rejected": []
         },
         "selectedOptionId": "allocate_substitute",
-        "narrative": "Allocate Substitute is the cost-effective timely recovery: using verified substitute stock to cover the 70 impacted units, it completes in 35 hours within both job due windows at an incremental cost of $3,115, while the held alloy lot remains on hold due to the certificate (120 each) versus receiving (80 each) mismatch. Counterfactual: Wait for Replenishment has no incremental cost but totals 83 hours including 48-hour replenishment lead time and misses due dates; Split Capacity Across Cells is fastest at 17.5 hours but increases cost to $3,202.50 by adding a second mill. All options assume quantities reflect current certificate, receiving and stock records and cell costs reflect snapshot hourly rates, with substitute limited to verified available stock and no supplier messaging.",
+        "narrative": "Recovery uses verified substitute stock to bypass the held primary lot. Certificate shows 120 each but receiving posted 80 each, creating a 40-unit shortfall that holds MAT-ALLOY-A and blocks 70 units across two jobs due within 36 and 48 hours. Allocate Substitute draws 70 units from verified on-hand substitute of 100 each, finishing in 35 hours within both due windows at incremental cost $3,115, under assumptions that quantities use current certificate, receiving and stock records, cell costs use current hourly rates, and allocation is limited to verified stock. Tradeoff is calculated: Wait Replenishment costs $0 but finishes in 83 hours including 48-hour replenishment lead time and misses due dates, while held lot remains unavailable; Split Capacity finishes faster in 17.5 hours but costs $3,202.50 with production split across compatible online cells. Constraint preserved: held primary lot remains on hold with no supplier messaging.",
         "narrativeValidation": "UNVALIDATED_MODEL_OUTPUT",
         "calls": [
           {
             "type": "model_call",
-            "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+            "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
             "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
             "provider": "baseten",
             "requestedModel": "meta-models/muse-spark-open",
             "fallbackUsed": false,
             "primaryProvider": "baseten",
             "returnedModel": "meta-models/muse-spark-open",
-            "requestId": "chatcmpl-71c013ddbec240d9abb0ca9618ba30c9",
+            "requestId": "chatcmpl-5d5c3c5862864d69bc7863689ca691e4",
             "mode": "live",
             "sample": false,
             "status": "accepted",
             "failure": null,
-            "latencyMs": 1446,
+            "latencyMs": 830,
             "usage": {
               "prompt_tokens": 960,
-              "completion_tokens": 150,
-              "total_tokens": 1110,
+              "completion_tokens": 36,
+              "total_tokens": 996,
               "prompt_tokens_details": {
                 "audio_tokens": 0,
                 "cached_tokens": 0
               },
               "completion_tokens_details": {
-                "accepted_prediction_tokens": 110,
+                "accepted_prediction_tokens": 20,
                 "audio_tokens": 0,
-                "reasoning_tokens": 126,
-                "rejected_prediction_tokens": 177
+                "reasoning_tokens": 12,
+                "rejected_prediction_tokens": 92
               }
             },
             "responseDigest": "747948d8fb43b90c9c5ed7d1182e56f88f168262e92c231bd14054c383c01b41",
@@ -3424,32 +3424,32 @@
           },
           {
             "type": "model_call",
-            "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+            "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
             "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
             "provider": "baseten",
             "requestedModel": "meta-models/muse-spark-open",
             "fallbackUsed": false,
             "primaryProvider": "baseten",
             "returnedModel": "meta-models/muse-spark-open",
-            "requestId": "chatcmpl-c678ade74a5240c9bd4fed498f04975a",
+            "requestId": "chatcmpl-228067a9470b4b52a5df3331a36b469c",
             "mode": "live",
             "sample": false,
             "status": "accepted",
             "failure": null,
-            "latencyMs": 1603,
+            "latencyMs": 862,
             "usage": {
               "prompt_tokens": 1543,
-              "completion_tokens": 295,
-              "total_tokens": 1838,
+              "completion_tokens": 186,
+              "total_tokens": 1729,
               "prompt_tokens_details": {
                 "audio_tokens": 0,
                 "cached_tokens": 896
               },
               "completion_tokens_details": {
-                "accepted_prediction_tokens": 223,
+                "accepted_prediction_tokens": 129,
                 "audio_tokens": 0,
-                "reasoning_tokens": 270,
-                "rejected_prediction_tokens": 281
+                "reasoning_tokens": 161,
+                "rejected_prediction_tokens": 270
               }
             },
             "responseDigest": "3c7596182950a37fb1adc8cb3dbeb582917acb5f50a878d222fe68a3b50d5c0d",
@@ -3458,35 +3458,35 @@
           },
           {
             "type": "model_call",
-            "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db",
+            "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f",
             "snapshotDigest": "36522abb373c9d54e26b10fcbc3bc9768d24009b4ca32b1e6955753f2e99e1b2",
             "provider": "baseten",
             "requestedModel": "meta-models/muse-spark-open",
             "fallbackUsed": false,
             "primaryProvider": "baseten",
             "returnedModel": "meta-models/muse-spark-open",
-            "requestId": "chatcmpl-4a342f6b1b3b49f1a585214e4550d2b4",
+            "requestId": "chatcmpl-091d13560fe34ea983e24c7cc7e7126e",
             "mode": "live",
             "sample": false,
             "status": "accepted",
             "failure": null,
-            "latencyMs": 8538,
+            "latencyMs": 5547,
             "usage": {
               "prompt_tokens": 2464,
-              "completion_tokens": 2267,
-              "total_tokens": 4731,
+              "completion_tokens": 1507,
+              "total_tokens": 3971,
               "prompt_tokens_details": {
                 "audio_tokens": 0,
                 "cached_tokens": 1408
               },
               "completion_tokens_details": {
-                "accepted_prediction_tokens": 1641,
+                "accepted_prediction_tokens": 1079,
                 "audio_tokens": 0,
-                "reasoning_tokens": 1968,
-                "rejected_prediction_tokens": 2734
+                "reasoning_tokens": 1171,
+                "rejected_prediction_tokens": 1917
               }
             },
-            "responseDigest": "77577d6ca56495cf347be0fae8198879342cf12927703ed50367405f97682b30",
+            "responseDigest": "152f0120932dd413ee33c78c03ead838e62376dc5893c93fc6ccb0ebb7fbbeb7",
             "protocol": "JSON_ENVELOPE",
             "operationalRelease": false
           }
@@ -3496,7 +3496,7 @@
         "operatorId": "local-operator",
         "operatorRole": "operator"
       },
-      "eventHash": "5f5b25a53c61ee2171980db0e26425cdf70482c402390044d1e47d99e107cdca"
+      "eventHash": "196b63195ed3d9f70e34032805a906d4ac09da74ad71cc686eb3373bb7f18a31"
     }
   ]
 }

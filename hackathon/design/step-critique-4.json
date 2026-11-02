@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 181,
+  "iteration": 184,
   "step": 4,
   "score": 8,
   "wowScore": 7,
   "fixes": [
     {
-      "priority": "high",
-      "change": "Label proposed tasks explicitly UNTRACKED UNTIL APPROVAL on each dashed card, not only in the side board-state panel."
+      "priority": "P1",
+      "change": "Keep the clear 0 BLOCKED, retained plan and 3 PROPOSED untracked-until-approval message, and add small Blocked/Proposed/Tracked legend chips above the task cards."
     },
     {
-      "priority": "medium",
-      "change": "Deepen board depth with emerald glow on PROPOSED 01 and silver inactive depth on 02/03, plus a single cinematic trace from CELL-MILL-1 to its task."
+      "priority": "P2",
+      "change": "Enlarge the three proposed task cards' depth and state glow so the first active proposal reads as cinematic focus while dashed silver marks untracked status."
     },
     {
-      "priority": "low",
-      "change": "Enlarge the 1/2/3 agent step chips to 36px with aria labels and focus ring."
+      "priority": "P2",
+      "change": "Shorten the truncated t1 row in the side zone to a fully legible 16px line naming the task and UNTRACKED state."
     }
   ]
 }

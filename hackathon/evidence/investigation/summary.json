@@ -7,8 +7,8 @@
     "toolCalls": 2,
     "validatedClaims": 3,
     "rejectedClaims": 0,
-    "elapsedMs": 9062,
-    "runId": "4c721c5d-684e-4b30-b397-42a782cbd855"
+    "elapsedMs": 6984,
+    "runId": "51cbdfcd-a79f-494b-a216-5267d8e3a721"
   },
   {
     "provider": "baseten",
@@ -18,7 +18,7 @@
     "toolCalls": 2,
     "validatedClaims": 3,
     "rejectedClaims": 0,
-    "elapsedMs": 11655,
-    "runId": "a9290ed2-90f4-4b13-a424-b4eb049609db"
+    "elapsedMs": 7318,
+    "runId": "d73893b7-8fc1-4742-bd64-3825e518af3f"
   }
 ]

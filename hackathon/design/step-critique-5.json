@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 181,
+  "iteration": 184,
   "step": 5,
   "score": 8,
   "wowScore": 7,
   "fixes": [
     {
-      "priority": "high",
-      "change": "Keep CELL-MILL-2 preview in silver cross-hatching with x marker and plain WILL GO OFFLINE text, and animate the 24h to 0h drop once on apply with reduced-motion fallback."
+      "priority": "P1",
+      "change": "Retain silver cross-hatching, x marker and plain WILL GO OFFLINE preview; add OFFLINE wording to the preview banner so the stopped meaning survives without colour."
     },
     {
-      "priority": "medium",
-      "change": "Strengthen invalidating-action warning in action bar with pattern plus text, not colour alone."
+      "priority": "P2",
+      "change": "Animate one emerald route trace from RECEIVING through CELL-MILL-1 to both jobs to show the accepted path before the shock is applied; static under reduced motion."
     },
     {
-      "priority": "low",
-      "change": "Add glow pulse once, then static, to the accepted substitute path that will be invalidated."
+      "priority": "P2",
+      "change": "Make the capacity preview 24h to 0h a 26px tabular metric aligned with the action-bar invalidating-action warning."
     }
   ]
 }

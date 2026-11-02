@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 181,
+  "iteration": 184,
   "step": 7,
   "score": 8,
   "wowScore": 6,
   "fixes": [
     {
-      "priority": "high",
-      "change": "Make constrained Split row show pattern, x marker and plain text reason at 16px, with finish and cost shown as em dashes explained in text."
+      "priority": "P1",
+      "change": "Mark Split available capacity as constrained with silver cross-hatching, x and OFFLINE-ADJACENT text in both scene and side zones, excluding it from selectable controls."
     },
     {
-      "priority": "medium",
-      "change": "Add one cinematic trace over the two remaining feasible routes when review opens, then hold static for comparison."
+      "priority": "P2",
+      "change": "After selecting a revised option, present one-click Approve then the Authorize this decision wall; keep Review revised option as the entry primary only."
     },
     {
-      "priority": "low",
-      "change": "Keep PRIOR ACCEPTANCE INVALIDATED status centred in action bar at 16px beside Review revised option."
+      "priority": "P2",
+      "change": "Add emerald state glow to the two remaining feasible paths and dim the invalidated acceptance banner to silver secondary text except its key status phrase."
     }
   ]
 }

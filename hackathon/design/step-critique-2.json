@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 181,
+  "iteration": 184,
   "step": 2,
   "score": 7,
   "wowScore": 6,
   "fixes": [
     {
-      "priority": "high",
-      "change": "Separate side zone into distinct Connection readiness for provider identity and Evidence investigation headings, each with own status and control; keep them visually unmerged."
+      "priority": "P1",
+      "change": "Visually separate 1 CONNECTION provider-identity readiness from 2 EVIDENCE findings with distinct headings, status chips and controls, keeping the current correct separation clearer at a glance."
     },
     {
-      "priority": "medium",
-      "change": "Enlarge verified-fact chips and counts to 16px, align 3/0/3 metrics in one row, and link each finding to its glowing scene node."
+      "priority": "P2",
+      "change": "Enlarge scene dominance and reduce the tall empty areas in JOB cards so stations, jobs and options fit tighter within their reserved zones."
     },
     {
-      "priority": "low",
-      "change": "Trim narration to one instruction and one status sentence above the primary action."
+      "priority": "P2",
+      "change": "Link each verified-fact chip bidirectionally to its SVG node with emerald glow on hover and keyboard focus."
     }
   ]
 }

@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 181,
+  "iteration": 184,
   "step": 10,
   "score": 9,
   "wowScore": 9,
   "fixes": [
     {
-      "priority": "high",
-      "change": "Strengthen living emerald flow arc mills to lathes with layered glow and moving material markers tied to feasible state, static route under reduced motion."
+      "priority": "P1",
+      "change": "Clarify OFFLINE counts inside Saw, Heat treat, Inspection, Finishing and Assembly so silver x pattern, count badge and department label align without ambiguity."
     },
     {
-      "priority": "medium",
-      "change": "Make every stopped department consistently silver cross-hatched with x marker and OFFLINE count, and raise small department labels to at least 12px with counts at 16px."
+      "priority": "P2",
+      "change": "Strengthen the emerald mills to lathes arc with layered glow and moving material dashes tied to the feasible route; provide a static dashed route under reduced motion."
     },
     {
-      "priority": "low",
-      "change": "Enlarge legend swatches and ensure RUNNING, HELD/BLOCKED, OFFLINE and FEASIBLE RECOVERY persist above the scene at all times."
+      "priority": "P2",
+      "change": "Raise machine-cube depth and silver shading contrast so running emerald cores stand out against offline cross-hatched departments at a glance."
     }
   ]
 }

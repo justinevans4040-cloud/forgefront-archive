@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 181,
+  "iteration": 184,
   "step": 3,
   "score": 8,
   "wowScore": 6,
   "fixes": [
     {
-      "priority": "high",
-      "change": "Make selected path glow in scene and side list synchronously, then show one-click Approve opening the Authorize this decision wall as the sole primary progression."
+      "priority": "P1",
+      "change": "After selecting a recovery option, surface the one-click Approve then Authorize this decision wall as the single emerald primary sequence in the action zone."
     },
     {
-      "priority": "medium",
-      "change": "Enlarge Select this path targets beyond 36px with clear focus ring, pointer style and keyboard radio behaviour."
+      "priority": "P2",
+      "change": "Mirror the selected option in both the bottom scene cards and side comparison with matching emerald outline, 35h and cost metrics."
     },
     {
-      "priority": "low",
-      "change": "Add depth shadows to the three option cards in the scene footer so tradeoffs match side-zone hierarchy."
+      "priority": "P2",
+      "change": "Compress the scene height slightly so the side comparison and HUMAN DECISION status remain fully visible without crowding at 1366x768."
     }
   ]
 }
