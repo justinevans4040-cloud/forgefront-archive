@@ -104,4 +104,4 @@ This audit did not beat iteration 82 on every step; `design-direction.json` was 
 
 ## Phase 2
 
-Recorded in `SUBMISSION_SYNC_REPORT_40.md` after archive + submission push and live view restart.
+Recorded in `SUBMISSION_SYNC_REPORT_40.md` after archive + submission push and live view restart. Archive `d042d28`, submission `ee9b4ac`, CI success `41457469391`, live view 200/200/200 with stamp `audit40-wonder-uniform`. Hosted Render `/healthz` 200 but HTML stamp still `audit39-cascade-restore` (stale vs `ee9b4ac`).
