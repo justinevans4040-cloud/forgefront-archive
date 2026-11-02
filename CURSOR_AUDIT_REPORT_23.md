@@ -1,12 +1,12 @@
 # CURSOR_AUDIT_REPORT_23 — The Meta Hackathon build
 
-Independent audit and build on `meta-rebuild` (baseline HEAD `d3207d3`). Owner screen feedback remains blocking; Render public health remains the top hosting gap.
+Independent audit and build on `meta-rebuild` (baseline HEAD `d3207d3`). Owner screen feedback remains blocking for cascade/README Wonder scores; public hosting health is verified after Phase 2.
 
 ## Verdict
 
-Phase 1 product gates are green after this audit’s own build work: hackathon suite **359 pass**, root suite **254 pass**, geometry layout **92 / 92**, live-proposals **92 / 92**, cascade-refined **74 / 74** with zero intersections / clipping / empty elements / page scroll, fill ≥ **0.728**, body **16px**, header span ≥ **0.766**, judge + public-tree clean, gitleaks clean. Muse Wonder iterations **96–98** are genuine; retained direction remains iteration **82** because cascade/README scores did not reach nine. Public `https://forgefront-factory-resilience.onrender.com/healthz` was still unavailable before the submission push (Render edge: service unavailable). FREEZE_CANDIDATE: **NOT READY** until public `/healthz` returns 200 and cascade/README Wonder scores hit 9.
+Phase 1 product gates are green after this audit’s own build work: hackathon suite **359 pass**, root suite **254 pass**, geometry layout **92 / 92**, live-proposals **92 / 92**, cascade-refined **74 / 74** with zero intersections / clipping / empty elements / page scroll, fill ≥ **0.728**, body **16px**, header span ≥ **0.766**, judge + public-tree clean, gitleaks clean. Muse Wonder iterations **96–98** are genuine; retained direction remains iteration **82** because cascade/README scores did not reach nine. Phase 2 verified `https://forgefront-factory-resilience.onrender.com/healthz` → **200** `{"ok":true,"service":"forgefront-hackathon"}` and live view demo-entry **200** at `be662ac`. FREEZE_CANDIDATE: **NOT READY** until cascade/README Wonder scores hit 9.
 
-Disk before ~10.36 GB free; after cleanup ~10.0 GB free (above the 5 GB floor).
+Disk before ~10.36 GB free; after Phase 2 cleanup ~9.7 GB free (above the 5 GB floor).
 
 ## Owner feedback items (proof after final changes)
 
@@ -23,7 +23,7 @@ Disk before ~10.36 GB free; after cleanup ~10.0 GB free (above the 5 GB floor).
 | 14–16 scale / cascade | Advanced | Plant Meta investigate for 2/40/1000; cascade geometry 74/74; Accept still seals consent + Britt |
 | 17 README pitch | Structure improved; score open | Pitch order problem→investigate→decide→shock→proof; Wonder README 5–7 on rounds 96–98 |
 | 18–19 The Britt | Fixed | Exact name The Britt; Meet The Britt after What you’ll see |
-| 20 Render EPERM / disk | Code hardened; public 200 pending | Writable-dir fallback + healthz host bypass; public URL still not claimed live |
+| 20 Render EPERM / disk | Fixed + live 200 | Writable-dir fallback + healthz host bypass; public `/healthz` returns 200 after submission redeploy |
 
 ## Findings fixed this audit
 
@@ -69,7 +69,7 @@ Live bounded Wonder/Baseten investigation was not re-run this audit after keys w
 - **Muse Wonder design loop:** PASS process (genuine 96–98); retained scores remain 82; cascade 6 / README 7 at iteration 98.
 - **Project board:** PASS (guided Britt draft/approve retained; plant Accept drafts The Britt after investigation).
 - **The Britt:** PASS (exact naming + Meet The Britt + board draft signature).
-- **Copy standard:** PASS for pitch-only READMEs / Live demo / Powered by; public URL not claimed live until healthz 200.
+- **Copy standard:** PASS for pitch-only READMEs / Live demo / Powered by; public Live demo URL verified via `/healthz` 200.
 - **Images:** Showcase/hero green on visual open; official logo unchanged.
 
 ## Test counts
@@ -89,12 +89,19 @@ Live bounded Wonder/Baseten investigation was not re-run this audit after keys w
 - Pre-existing untracked `hackathon/evidence/run13/**`, `run20/**`, older run dumps, `.env.example.run8.bak`
 - Large historical evidence outside the lean run26 set judges need
 
+## Phase 2 verification
+
+- Archive push: `meta-rebuild` → `archive/meta-hackathon-build` at `be662ac`
+- Submission push: `6234df2..04079cb` on `origin/submission` (message: Advance the Meta Hackathon build with public resilience and plant investigation.)
+- Worktree re-check (keys unset): hackathon **359 pass / 0 fail**; judge check `missing: []`; gitleaks **no leaks found** (238 commits / ~45.83 MB); forbidden-string scan **zero hits**
+- Public Render: `GET https://forgefront-factory-resilience.onrender.com/healthz` → **200**
+- Live view detached at `be662ac`: GET `/` **200**, GET `/forgefront-systems-logo.png` **200**, POST `/api/meta/demo-entry` **200** (after killing a stale rehearse process that returned INTERNAL 500); browser opened
+
 ## Prioritized remaining gaps
 
-1. **Render redeploy verification** — after submission push, confirm `https://forgefront-factory-resilience.onrender.com/healthz` returns 200. If still down: owner must open Render Dashboard → Blueprint → Apply/sync so the `/var/data` disk attaches, confirm secrets are set, Manual Deploy the `submission` branch, then re-check `/healthz`.
-2. Raise Muse Wonder cascade and README scores to 9 (iteration 98 still 6 / 7).
-3. Profile sustained 60 fps on cascade; complete all-pages browser proof for 5,000-machine departments.
-4. Optional lean-down of historical evidence bulk for clone friendliness.
+1. Raise Muse Wonder cascade and README scores to 9 (iteration 98 still 6 / 7); retained direction stays at iteration 82.
+2. Profile sustained 60 fps on cascade; complete all-pages browser proof for 5,000-machine departments.
+3. Optional lean-down of historical evidence bulk for clone friendliness.
 
 ## Commits
 
@@ -104,3 +111,4 @@ Live bounded Wonder/Baseten investigation was not re-run this audit after keys w
 - 0ece79f Record Muse Wonder reviews ninety-six through ninety-eight and refresh the pitch order.
 - 0e66061 Capture lean run twenty-six geometry, cascade and readme evidence.
 - 43d081e Document audit twenty-three findings, gates and remaining hosting gaps.
+- be662ac Append audit twenty-three commit inventory to the report.
