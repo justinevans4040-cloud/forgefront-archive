@@ -4,7 +4,7 @@ The Meta Hackathon build brings evidence investigation, calculated recovery, hum
 
 ## Independent audit twenty-six
 
-- Hard visual audit gate walks every guided step plus full-shop at 1366×768, 1536×864 and 1920×1080 and fails on clipped text, border-through-text, overlaps, empty boxes or bare Britt; run29 records 48 captures with zero failures.
+- Hard visual audit gate walks every guided step plus full-shop at 1366×768, 1536×864 and 1920×1080 and fails on clipped text, border-through-text, overlaps, empty boxes or a missing The article before the agent name; run29 records 48 captures with zero failures.
 - Verified-findings stays on screen until reviewed; long analysis uses a short rail summary plus **Read full analysis** modal so nothing is cut off.
 - Cascade department art offline-id naming fixed so the full-shop view parses; Authorize-wall and The Britt naming retained.
 - Bounded live Wonder and Baseten investigation both completed with validated claims; Fireworks never called. Designed with Muse Wonder reviews 107–109 recorded honestly; cascade/README nine-point targets remain open; retained direction remains iteration 82.
