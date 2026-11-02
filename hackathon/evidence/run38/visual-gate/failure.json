@@ -1,0 +1,820 @@
+{
+  "ok": false,
+  "reason": "visual audit gate failures: [\n  {\n    \"state\": \"Step 4 of 9 · The Britt turns the decision into work\",\n    \"viewport\": \"1366x768\",\n    \"reasons\": [\n      \"textClipping\"\n    ],\n    \"detail\": {\n      \"textClipping\": [\n        {\n          \"text\": \"PROPOSED · UNTRACKED UNTIL APPROVAL\",\n          \"container\": \"viewport\",\n          \"box\": {\n            \"left\": 975.65625,\n            \"top\": 760.859375,\n            \"right\": 1275.453125,\n            \"bottom\": 779.859375,\n            \"width\": 299.796875,\n            \"height\": 19\n          }\n        },\n        {\n          \"text\": \"t3 · Confirm recovery completion with the operator\",\n          \"container\": \"viewport\",\n          \"box\": {\n            \"left\": 970.65625,\n            \"top\": 791.75,\n            \"right\": 1247,\n            \"bottom\": 810.75,\n            \"width\": 276.34375,\n            \"height\": 19\n          }\n        },\n        {\n          \"text\": \"t3 · Confirm recovery completion with the operator\",\n          \"container\": \"viewport\",\n          \"box\": {\n            \"left\": 970.65625,\n            \"top\": 809.9375,\n            \"right\": 1028.109375,\n            \"bottom\": 828.9375,\n            \"width\": 57.453125,\n            \"height\": 19\n          }\n        }\n      ],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [],\n      \"fill\": 0.8580346462841875,\n      \"railClip\": {\n        \"scrollHeight\": 628,\n        \"clientHeight\": 628,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 628,\n        \"clientHeight\": 628,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"Step 4 of 9 · The Britt turns the decision into work\",\n    \"viewport\": \"1536x864\",\n    \"reasons\": [\n      \"textClipping\"\n    ],\n    \"detail\": {\n      \"textClipping\": [\n        {\n          \"text\": \"End of proposal · 3 tasks\",\n          \"container\": \"britt-proposal\",\n          \"box\": {\n            \"left\": 1077.828125,\n            \"top\": 805.140625,\n            \"right\": 1228.328125,\n            \"bottom\": 824.140625,\n            \"width\": 150.5,\n            \"height\": 19\n          }\n        }\n      ],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [],\n      \"fill\": 0.8767438413403369,\n      \"railClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"Step 8 of 9 · The Britt replans the recovery work\",\n    \"viewport\": \"1366x768\",\n    \"reasons\": [\n      \"textClipping\"\n    ],\n    \"detail\": {\n      \"textClipping\": [\n        {\n          \"text\": \"PROPOSED · UNTRACKED UNTIL APPROVAL\",\n          \"container\": \"viewport\",\n          \"box\": {\n            \"left\": 975.65625,\n            \"top\": 760.859375,\n            \"right\": 1275.453125,\n            \"bottom\": 779.859375,\n            \"width\": 299.796875,\n            \"height\": 19\n          }\n        },\n        {\n          \"text\": \"t3 · Confirm recovery completion with the operator\",\n          \"container\": \"viewport\",\n          \"box\": {\n            \"left\": 970.65625,\n            \"top\": 791.75,\n            \"right\": 1247,\n            \"bottom\": 810.75,\n            \"width\": 276.34375,\n            \"height\": 19\n          }\n        },\n        {\n          \"text\": \"t3 · Confirm recovery completion with the operator\",\n          \"container\": \"viewport\",\n          \"box\": {\n            \"left\": 970.65625,\n            \"top\": 809.9375,\n            \"right\": 1028.109375,\n            \"bottom\": 828.9375,\n            \"width\": 57.453125,\n            \"height\": 19\n          }\n        }\n      ],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [],\n      \"fill\": 0.8215785015195738,\n      \"railClip\": {\n        \"scrollHeight\": 628,\n        \"clientHeight\": 628,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 628,\n        \"clientHeight\": 628,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"Step 8 of 9 · The Britt replans the recovery work\",\n    \"viewport\": \"1536x864\",\n    \"reasons\": [\n      \"textClipping\"\n    ],\n    \"detail\": {\n      \"textClipping\": [\n        {\n          \"text\": \"End of proposal · 3 tasks\",\n          \"container\": \"britt-proposal\",\n          \"box\": {\n            \"left\": 1077.828125,\n            \"top\": 805.140625,\n            \"right\": 1228.328125,\n            \"bottom\": 824.140625,\n            \"width\": 150.5,\n            \"height\": 19\n          }\n        }\n      ],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [],\n      \"fill\": 0.8767438413403369,\n      \"railClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"clips\": false\n      }\n    }\n  }\n]\n\n4 !== 0\n",
+  "results": [
+    {
+      "state": "Step 1 of 9 · Inspect the discrepancy",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/001-step-1-of-9-inspect-the-discrepancy-desktop.png",
+      "fill": 0.7903318707242275,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 1 of 9 · Inspect the discrepancy",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/002-step-1-of-9-inspect-the-discrepancy-laptop.png",
+      "fill": 0.8285852384831085,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 1 of 9 · Inspect the discrepancy",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/003-step-1-of-9-inspect-the-discrepancy-wide.png",
+      "fill": 0.8641838504165771,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Investigate the offline scenario",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/004-step-2-of-9-investigate-the-offline-sc-desktop.png",
+      "fill": 0.8598612210142067,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Investigate the offline scenario",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/005-step-2-of-9-investigate-the-offline-sc-laptop.png",
+      "fill": 0.8774931992028518,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Investigate the offline scenario",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/006-step-2-of-9-investigate-the-offline-sc-wide.png",
+      "fill": 0.9056984349890018,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/007-verified-findings-open-desktop.png",
+      "fill": 0.8598612210142067,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/008-verified-findings-open-laptop.png",
+      "fill": 0.8774931992028518,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/009-verified-findings-open-wide.png",
+      "fill": 0.9056984349890018,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/010-verified-findings-analysis-modal-desktop.png",
+      "fill": 0.8598612210142067,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/011-verified-findings-analysis-modal-laptop.png",
+      "fill": 0.8774931992028518,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/012-verified-findings-analysis-modal-wide.png",
+      "fill": 0.9056984349890018,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Review verified findings",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/013-step-2-of-9-review-verified-findings-desktop.png",
+      "fill": 0.8598612210142067,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Review verified findings",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/014-step-2-of-9-review-verified-findings-laptop.png",
+      "fill": 0.8774931992028518,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Review verified findings",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/015-step-2-of-9-review-verified-findings-wide.png",
+      "fill": 0.9056984349890018,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 3 of 9 · Make the human decision",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/016-step-3-of-9-make-the-human-decision-desktop.png",
+      "fill": 0.8580346462841875,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 3 of 9 · Make the human decision",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/017-step-3-of-9-make-the-human-decision-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 3 of 9 · Make the human decision",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/018-step-3-of-9-make-the-human-decision-wide.png",
+      "fill": 0.9035535164639011,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 4 of 9 · The Britt turns the decision into work",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/019-step-4-of-9-the-britt-turns-the-decisi-desktop.png",
+      "fill": 0.8580346462841875,
+      "bodyPx": 16,
+      "textClipping": 4,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 4 of 9 · The Britt turns the decision into work",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/020-step-4-of-9-the-britt-turns-the-decisi-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 1,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 4 of 9 · The Britt turns the decision into work",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/021-step-4-of-9-the-britt-turns-the-decisi-wide.png",
+      "fill": 0.9035535164639011,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 5 of 9 · Disrupt the plan again",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/022-step-5-of-9-disrupt-the-plan-again-desktop.png",
+      "fill": 0.8580346462841875,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 5 of 9 · Disrupt the plan again",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/023-step-5-of-9-disrupt-the-plan-again-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 5 of 9 · Disrupt the plan again",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/024-step-5-of-9-disrupt-the-plan-again-wide.png",
+      "fill": 0.9035535164639011,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 6 of 9 · Reinvestigate changed capacity",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/025-step-6-of-9-reinvestigate-changed-capa-desktop.png",
+      "fill": 0.8228855862231659,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 6 of 9 · Reinvestigate changed capacity",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/026-step-6-of-9-reinvestigate-changed-capa-laptop.png",
+      "fill": 0.8774931992028518,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 6 of 9 · Reinvestigate changed capacity",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/027-step-6-of-9-reinvestigate-changed-capa-wide.png",
+      "fill": 0.8812125271926566,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/028-verified-findings-open-desktop.png",
+      "fill": 0.8228855862231659,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/029-verified-findings-open-laptop.png",
+      "fill": 0.8774931992028518,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/030-verified-findings-open-wide.png",
+      "fill": 0.8812125271926566,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/031-verified-findings-analysis-modal-desktop.png",
+      "fill": 0.8228855862231659,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/032-verified-findings-analysis-modal-laptop.png",
+      "fill": 0.8774931992028518,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/033-verified-findings-analysis-modal-wide.png",
+      "fill": 0.8812125271926566,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 7 of 9 · Review the revised recovery",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/034-step-7-of-9-review-the-revised-recover-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 7 of 9 · Review the revised recovery",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/035-step-7-of-9-review-the-revised-recover-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 7 of 9 · Review the revised recovery",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/036-step-7-of-9-review-the-revised-recover-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 8 of 9 · The Britt replans the recovery work",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/037-step-8-of-9-the-britt-replans-the-reco-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 4,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 8 of 9 · The Britt replans the recovery work",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/038-step-8-of-9-the-britt-replans-the-reco-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 1,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 8 of 9 · The Britt replans the recovery work",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/039-step-8-of-9-the-britt-replans-the-reco-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 9 of 9 · Verify and retain evidence",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/040-step-9-of-9-verify-and-retain-evidence-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 9 of 9 · Verify and retain evidence",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/041-step-9-of-9-verify-and-retain-evidence-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 9 of 9 · Verify and retain evidence",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/042-step-9-of-9-verify-and-retain-evidence-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Recovery story complete",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/043-recovery-story-complete-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Recovery story complete",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/044-recovery-story-complete-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Recovery story complete",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/045-recovery-story-complete-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/046-full-shop-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/047-full-shop-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/048-full-shop-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop-cascade-active",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/049-full-shop-cascade-active-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop-cascade-active",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/050-full-shop-cascade-active-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop-cascade-active",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/051-full-shop-cascade-active-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    }
+  ],
+  "failures": [
+    {
+      "state": "Step 4 of 9 · The Britt turns the decision into work",
+      "viewport": "1366x768",
+      "reasons": [
+        "textClipping"
+      ],
+      "detail": {
+        "textClipping": [
+          {
+            "text": "PROPOSED · UNTRACKED UNTIL APPROVAL",
+            "container": "viewport",
+            "box": {
+              "left": 975.65625,
+              "top": 760.859375,
+              "right": 1275.453125,
+              "bottom": 779.859375,
+              "width": 299.796875,
+              "height": 19
+            }
+          },
+          {
+            "text": "t3 · Confirm recovery completion with the operator",
+            "container": "viewport",
+            "box": {
+              "left": 970.65625,
+              "top": 791.75,
+              "right": 1247,
+              "bottom": 810.75,
+              "width": 276.34375,
+              "height": 19
+            }
+          },
+          {
+            "text": "t3 · Confirm recovery completion with the operator",
+            "container": "viewport",
+            "box": {
+              "left": 970.65625,
+              "top": 809.9375,
+              "right": 1028.109375,
+              "bottom": 828.9375,
+              "width": 57.453125,
+              "height": 19
+            }
+          }
+        ],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [],
+        "fill": 0.8580346462841875,
+        "railClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "Step 4 of 9 · The Britt turns the decision into work",
+      "viewport": "1536x864",
+      "reasons": [
+        "textClipping"
+      ],
+      "detail": {
+        "textClipping": [
+          {
+            "text": "End of proposal · 3 tasks",
+            "container": "britt-proposal",
+            "box": {
+              "left": 1077.828125,
+              "top": 805.140625,
+              "right": 1228.328125,
+              "bottom": 824.140625,
+              "width": 150.5,
+              "height": 19
+            }
+          }
+        ],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [],
+        "fill": 0.8767438413403369,
+        "railClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "Step 8 of 9 · The Britt replans the recovery work",
+      "viewport": "1366x768",
+      "reasons": [
+        "textClipping"
+      ],
+      "detail": {
+        "textClipping": [
+          {
+            "text": "PROPOSED · UNTRACKED UNTIL APPROVAL",
+            "container": "viewport",
+            "box": {
+              "left": 975.65625,
+              "top": 760.859375,
+              "right": 1275.453125,
+              "bottom": 779.859375,
+              "width": 299.796875,
+              "height": 19
+            }
+          },
+          {
+            "text": "t3 · Confirm recovery completion with the operator",
+            "container": "viewport",
+            "box": {
+              "left": 970.65625,
+              "top": 791.75,
+              "right": 1247,
+              "bottom": 810.75,
+              "width": 276.34375,
+              "height": 19
+            }
+          },
+          {
+            "text": "t3 · Confirm recovery completion with the operator",
+            "container": "viewport",
+            "box": {
+              "left": 970.65625,
+              "top": 809.9375,
+              "right": 1028.109375,
+              "bottom": 828.9375,
+              "width": 57.453125,
+              "height": 19
+            }
+          }
+        ],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [],
+        "fill": 0.8215785015195738,
+        "railClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "Step 8 of 9 · The Britt replans the recovery work",
+      "viewport": "1536x864",
+      "reasons": [
+        "textClipping"
+      ],
+      "detail": {
+        "textClipping": [
+          {
+            "text": "End of proposal · 3 tasks",
+            "container": "britt-proposal",
+            "box": {
+              "left": 1077.828125,
+              "top": 805.140625,
+              "right": 1228.328125,
+              "bottom": 824.140625,
+              "width": 150.5,
+              "height": 19
+            }
+          }
+        ],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [],
+        "fill": 0.8767438413403369,
+        "railClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "clips": false
+        }
+      }
+    }
+  ]
+}
