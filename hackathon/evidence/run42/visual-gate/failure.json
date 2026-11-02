@@ -1,0 +1,1364 @@
+{
+  "ok": false,
+  "reason": "visual audit gate failures: [\n  {\n    \"state\": \"Step 4 of 9 · The Britt turns the decision into work\",\n    \"viewport\": \"1536x864\",\n    \"reasons\": [\n      \"overlap\"\n    ],\n    \"detail\": {\n      \"textClipping\": [],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [\n        {\n          \"a\": \"Verify accepted source\",\n          \"b\": \"records\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"\",\n            \"\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 57.7249641418457,\n              \"top\": 432.2037048339844,\n              \"right\": 246.5158576965332,\n              \"bottom\": 459.7037048339844,\n              \"width\": 188.7908935546875,\n              \"height\": 27.5\n            },\n            {\n              \"left\": 58.7249641418457,\n              \"top\": 459.3457946777344,\n              \"right\": 122.11698150634766,\n              \"bottom\": 486.8457946777344,\n              \"width\": 63.39201736450195,\n              \"height\": 27.5\n            }\n          ]\n        },\n        {\n          \"a\": \"Coordinate the accepted\",\n          \"b\": \"capacity plan\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"\",\n            \"\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 365.581298828125,\n              \"top\": 432.2037048339844,\n              \"right\": 569.6593627929688,\n              \"bottom\": 459.7037048339844,\n              \"width\": 204.07806396484375,\n              \"height\": 27.5\n            },\n            {\n              \"left\": 365.581298828125,\n              \"top\": 459.3457946777344,\n              \"right\": 475.721923828125,\n              \"bottom\": 486.8457946777344,\n              \"width\": 110.140625,\n              \"height\": 27.5\n            }\n          ]\n        },\n        {\n          \"a\": \"Confirm recovery completion\",\n          \"b\": \"with the operator\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"\",\n            \"\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 672.4376220703125,\n              \"top\": 432.2037048339844,\n              \"right\": 915.0782470703125,\n              \"bottom\": 459.7037048339844,\n              \"width\": 242.640625,\n              \"height\": 27.5\n            },\n            {\n              \"left\": 671.4376831054688,\n              \"top\": 459.3457946777344,\n              \"right\": 818.7166137695312,\n              \"bottom\": 486.8457946777344,\n              \"width\": 147.2789306640625,\n              \"height\": 27.5\n            }\n          ]\n        }\n      ],\n      \"fill\": 0.8767438413403369,\n      \"railClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"Step 6 of 9 · Reinvestigate changed capacity\",\n    \"viewport\": \"1366x768\",\n    \"reasons\": [\n      \"overlap\"\n    ],\n    \"detail\": {\n      \"textClipping\": [],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [\n        {\n          \"a\": \"×\",\n          \"b\": \"× OFFLINE-ADJACENT · two online cells\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"options\",\n            \"options\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 968.6378784179688,\n              \"top\": 612.775146484375,\n              \"right\": 989.0597534179688,\n              \"bottom\": 648.275146484375,\n              \"width\": 20.421875,\n              \"height\": 35.5\n            },\n            {\n              \"left\": 701.9700317382812,\n              \"top\": 645.5672607421875,\n              \"right\": 981.5762329101562,\n              \"bottom\": 669.0672607421875,\n              \"width\": 279.606201171875,\n              \"height\": 23.5\n            }\n          ]\n        }\n      ],\n      \"fill\": 0.8232216733139335,\n      \"railClip\": {\n        \"scrollHeight\": 628,\n        \"clientHeight\": 628,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 628,\n        \"clientHeight\": 628,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"Step 6 of 9 · Reinvestigate changed capacity\",\n    \"viewport\": \"1536x864\",\n    \"reasons\": [\n      \"overlap\"\n    ],\n    \"detail\": {\n      \"textClipping\": [],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [\n        {\n          \"a\": \"×\",\n          \"b\": \"× OFFLINE-ADJACENT · two online cells\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"options\",\n            \"options\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 1125.9833984375,\n              \"top\": 697.2781372070312,\n              \"right\": 1149.3583984375,\n              \"bottom\": 737.7781372070312,\n              \"width\": 23.375,\n              \"height\": 40.5\n            },\n            {\n              \"left\": 815.45849609375,\n              \"top\": 734.8187866210938,\n              \"right\": 1140.433349609375,\n              \"bottom\": 762.31884765625,\n              \"width\": 324.974853515625,\n              \"height\": 27.50006103515625\n            }\n          ]\n        }\n      ],\n      \"fill\": 0.8774483414095896,\n      \"railClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"Step 6 of 9 · Reinvestigate changed capacity\",\n    \"viewport\": \"1920x1080\",\n    \"reasons\": [\n      \"overlap\"\n    ],\n    \"detail\": {\n      \"textClipping\": [],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [\n        {\n          \"a\": \"×\",\n          \"b\": \"× OFFLINE-ADJACENT · two online cells\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"options\",\n            \"options\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 1453.713623046875,\n              \"top\": 887.4205932617188,\n              \"right\": 1483.276123046875,\n              \"bottom\": 939.9205322265625,\n              \"width\": 29.5625,\n              \"height\": 52.49993896484375\n            },\n            {\n              \"left\": 1051.221435546875,\n              \"top\": 936.8216552734375,\n              \"right\": 1471.737060546875,\n              \"bottom\": 971.3217163085938,\n              \"width\": 420.515625,\n              \"height\": 34.50006103515625\n            }\n          ]\n        }\n      ],\n      \"fill\": 0.8813330529251089,\n      \"railClip\": {\n        \"scrollHeight\": 940,\n        \"clientHeight\": 940,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 940,\n        \"clientHeight\": 940,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"verified-findings-open\",\n    \"viewport\": \"1366x768\",\n    \"reasons\": [\n      \"overlap\"\n    ],\n    \"detail\": {\n      \"textClipping\": [],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [\n        {\n          \"a\": \"×\",\n          \"b\": \"× OFFLINE-ADJACENT · two online cells\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"options\",\n            \"options\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 968.6378784179688,\n              \"top\": 612.775146484375,\n              \"right\": 989.0597534179688,\n              \"bottom\": 648.275146484375,\n              \"width\": 20.421875,\n              \"height\": 35.5\n            },\n            {\n              \"left\": 701.9700317382812,\n              \"top\": 645.5672607421875,\n              \"right\": 981.5762329101562,\n              \"bottom\": 669.0672607421875,\n              \"width\": 279.606201171875,\n              \"height\": 23.5\n            }\n          ]\n        }\n      ],\n      \"fill\": 0.8232216733139335,\n      \"railClip\": {\n        \"scrollHeight\": 628,\n        \"clientHeight\": 628,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 628,\n        \"clientHeight\": 628,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"verified-findings-open\",\n    \"viewport\": \"1536x864\",\n    \"reasons\": [\n      \"overlap\"\n    ],\n    \"detail\": {\n      \"textClipping\": [],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [\n        {\n          \"a\": \"×\",\n          \"b\": \"× OFFLINE-ADJACENT · two online cells\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"options\",\n            \"options\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 1125.9833984375,\n              \"top\": 697.2781372070312,\n              \"right\": 1149.3583984375,\n              \"bottom\": 737.7781372070312,\n              \"width\": 23.375,\n              \"height\": 40.5\n            },\n            {\n              \"left\": 815.45849609375,\n              \"top\": 734.8187866210938,\n              \"right\": 1140.433349609375,\n              \"bottom\": 762.31884765625,\n              \"width\": 324.974853515625,\n              \"height\": 27.50006103515625\n            }\n          ]\n        }\n      ],\n      \"fill\": 0.8774483414095896,\n      \"railClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"verified-findings-open\",\n    \"viewport\": \"1920x1080\",\n    \"reasons\": [\n      \"overlap\"\n    ],\n    \"detail\": {\n      \"textClipping\": [],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [\n        {\n          \"a\": \"×\",\n          \"b\": \"× OFFLINE-ADJACENT · two online cells\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"options\",\n            \"options\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 1453.713623046875,\n              \"top\": 887.4205932617188,\n              \"right\": 1483.276123046875,\n              \"bottom\": 939.9205322265625,\n              \"width\": 29.5625,\n              \"height\": 52.49993896484375\n            },\n            {\n              \"left\": 1051.221435546875,\n              \"top\": 936.8216552734375,\n              \"right\": 1471.737060546875,\n              \"bottom\": 971.3217163085938,\n              \"width\": 420.515625,\n              \"height\": 34.50006103515625\n            }\n          ]\n        }\n      ],\n      \"fill\": 0.8813330529251089,\n      \"railClip\": {\n        \"scrollHeight\": 940,\n        \"clientHeight\": 940,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 940,\n        \"clientHeight\": 940,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"verified-findings-analysis-modal\",\n    \"viewport\": \"1366x768\",\n    \"reasons\": [\n      \"overlap\"\n    ],\n    \"detail\": {\n      \"textClipping\": [],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [\n        {\n          \"a\": \"×\",\n          \"b\": \"× OFFLINE-ADJACENT · two online cells\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"options\",\n            \"options\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 968.6378784179688,\n              \"top\": 612.775146484375,\n              \"right\": 989.0597534179688,\n              \"bottom\": 648.275146484375,\n              \"width\": 20.421875,\n              \"height\": 35.5\n            },\n            {\n              \"left\": 701.9700317382812,\n              \"top\": 645.5672607421875,\n              \"right\": 981.5762329101562,\n              \"bottom\": 669.0672607421875,\n              \"width\": 279.606201171875,\n              \"height\": 23.5\n            }\n          ]\n        }\n      ],\n      \"fill\": 0.8232216733139335,\n      \"railClip\": {\n        \"scrollHeight\": 628,\n        \"clientHeight\": 628,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 628,\n        \"clientHeight\": 628,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"verified-findings-analysis-modal\",\n    \"viewport\": \"1536x864\",\n    \"reasons\": [\n      \"overlap\"\n    ],\n    \"detail\": {\n      \"textClipping\": [],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [\n        {\n          \"a\": \"×\",\n          \"b\": \"× OFFLINE-ADJACENT · two online cells\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"options\",\n            \"options\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 1125.9833984375,\n              \"top\": 697.2781372070312,\n              \"right\": 1149.3583984375,\n              \"bottom\": 737.7781372070312,\n              \"width\": 23.375,\n              \"height\": 40.5\n            },\n            {\n              \"left\": 815.45849609375,\n              \"top\": 734.8187866210938,\n              \"right\": 1140.433349609375,\n              \"bottom\": 762.31884765625,\n              \"width\": 324.974853515625,\n              \"height\": 27.50006103515625\n            }\n          ]\n        }\n      ],\n      \"fill\": 0.8774483414095896,\n      \"railClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 724,\n        \"clientHeight\": 724,\n        \"clips\": false\n      }\n    }\n  },\n  {\n    \"state\": \"verified-findings-analysis-modal\",\n    \"viewport\": \"1920x1080\",\n    \"reasons\": [\n      \"overlap\"\n    ],\n    \"detail\": {\n      \"textClipping\": [],\n      \"borderThroughText\": [],\n      \"bareBritt\": [],\n      \"hits\": [\n        {\n          \"a\": \"×\",\n          \"b\": \"× OFFLINE-ADJACENT · two online cells\",\n          \"kind\": \"text/text\",\n          \"bands\": [\n            \"options\",\n            \"options\"\n          ],\n          \"boxes\": [\n            {\n              \"left\": 1453.713623046875,\n              \"top\": 887.4205932617188,\n              \"right\": 1483.276123046875,\n              \"bottom\": 939.9205322265625,\n              \"width\": 29.5625,\n              \"height\": 52.49993896484375\n            },\n            {\n              \"left\": 1051.221435546875,\n              \"top\": 936.8216552734375,\n              \"right\": 1471.737060546875,\n              \"bottom\": 971.3217163085938,\n              \"width\": 420.515625,\n              \"height\": 34.50006103515625\n            }\n          ]\n        }\n      ],\n      \"fill\": 0.8813330529251089,\n      \"railClip\": {\n        \"scrollHeight\": 940,\n        \"clientHeight\": 940,\n        \"overflowY\": \"hidden\",\n        \"clips\": false\n      },\n      \"stageClip\": {\n        \"scrollHeight\": 940,\n        \"clientHeight\": 940,\n        \"clips\": false\n      }\n    }\n  }\n]\n\n12 !== 0\n",
+  "results": [
+    {
+      "state": "Step 1 of 9 · Inspect the discrepancy",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/001-step-1-of-9-inspect-the-discrepancy-desktop.png",
+      "fill": 0.789764882410583,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 1 of 9 · Inspect the discrepancy",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/002-step-1-of-9-inspect-the-discrepancy-laptop.png",
+      "fill": 0.8281366918528714,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 1 of 9 · Inspect the discrepancy",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/003-step-1-of-9-inspect-the-discrepancy-wide.png",
+      "fill": 0.863209177823853,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Investigate the offline scenario",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/004-step-2-of-9-investigate-the-offline-sc-desktop.png",
+      "fill": 0.8591049061708388,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Investigate the offline scenario",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/005-step-2-of-9-investigate-the-offline-sc-laptop.png",
+      "fill": 0.8774483414095896,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Investigate the offline scenario",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/006-step-2-of-9-investigate-the-offline-sc-wide.png",
+      "fill": 0.9058428814369465,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/007-verified-findings-open-desktop.png",
+      "fill": 0.8591049061708388,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/008-verified-findings-open-laptop.png",
+      "fill": 0.8774483414095896,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/009-verified-findings-open-wide.png",
+      "fill": 0.9058428814369465,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/010-verified-findings-analysis-modal-desktop.png",
+      "fill": 0.8591049061708388,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/011-verified-findings-analysis-modal-laptop.png",
+      "fill": 0.8774483414095896,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/012-verified-findings-analysis-modal-wide.png",
+      "fill": 0.9058428814369465,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Review verified findings",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/013-step-2-of-9-review-verified-findings-desktop.png",
+      "fill": 0.8591049061708388,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Review verified findings",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/014-step-2-of-9-review-verified-findings-laptop.png",
+      "fill": 0.8774483414095896,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 2 of 9 · Review verified findings",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/015-step-2-of-9-review-verified-findings-wide.png",
+      "fill": 0.9058428814369465,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 3 of 9 · Make the human decision",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/016-step-3-of-9-make-the-human-decision-desktop.png",
+      "fill": 0.8580346462841875,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 3 of 9 · Make the human decision",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/017-step-3-of-9-make-the-human-decision-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 3 of 9 · Make the human decision",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/018-step-3-of-9-make-the-human-decision-wide.png",
+      "fill": 0.9035535164639011,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 4 of 9 · The Britt turns the decision into work",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/019-step-4-of-9-the-britt-turns-the-decisi-desktop.png",
+      "fill": 0.8580346462841875,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 4 of 9 · The Britt turns the decision into work",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/020-step-4-of-9-the-britt-turns-the-decisi-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 3,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 4 of 9 · The Britt turns the decision into work",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/021-step-4-of-9-the-britt-turns-the-decisi-wide.png",
+      "fill": 0.9035535164639011,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 5 of 9 · Disrupt the plan again",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/022-step-5-of-9-disrupt-the-plan-again-desktop.png",
+      "fill": 0.8580346462841875,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 5 of 9 · Disrupt the plan again",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/023-step-5-of-9-disrupt-the-plan-again-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 5 of 9 · Disrupt the plan again",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/024-step-5-of-9-disrupt-the-plan-again-wide.png",
+      "fill": 0.9035535164639011,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 6 of 9 · Reinvestigate changed capacity",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/025-step-6-of-9-reinvestigate-changed-capa-desktop.png",
+      "fill": 0.8232216733139335,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 1,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 6 of 9 · Reinvestigate changed capacity",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/026-step-6-of-9-reinvestigate-changed-capa-laptop.png",
+      "fill": 0.8774483414095896,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 1,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 6 of 9 · Reinvestigate changed capacity",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/027-step-6-of-9-reinvestigate-changed-capa-wide.png",
+      "fill": 0.8813330529251089,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 1,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/028-verified-findings-open-desktop.png",
+      "fill": 0.8232216733139335,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 1,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/029-verified-findings-open-laptop.png",
+      "fill": 0.8774483414095896,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 1,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/030-verified-findings-open-wide.png",
+      "fill": 0.8813330529251089,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 1,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/031-verified-findings-analysis-modal-desktop.png",
+      "fill": 0.8232216733139335,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 1,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/032-verified-findings-analysis-modal-laptop.png",
+      "fill": 0.8774483414095896,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 1,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/033-verified-findings-analysis-modal-wide.png",
+      "fill": 0.8813330529251089,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 1,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 7 of 9 · Review the revised recovery",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/034-step-7-of-9-review-the-revised-recover-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 1,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 7 of 9 · Review the revised recovery",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/035-step-7-of-9-review-the-revised-recover-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 7 of 9 · Review the revised recovery",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/036-step-7-of-9-review-the-revised-recover-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 8 of 9 · The Britt replans the recovery work",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/037-step-8-of-9-the-britt-replans-the-reco-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 8 of 9 · The Britt replans the recovery work",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/038-step-8-of-9-the-britt-replans-the-reco-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 3,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 8 of 9 · The Britt replans the recovery work",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/039-step-8-of-9-the-britt-replans-the-reco-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 9 of 9 · Verify and retain evidence",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/040-step-9-of-9-verify-and-retain-evidence-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 9 of 9 · Verify and retain evidence",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/041-step-9-of-9-verify-and-retain-evidence-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Step 9 of 9 · Verify and retain evidence",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/042-step-9-of-9-verify-and-retain-evidence-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Recovery story complete",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/043-recovery-story-complete-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Recovery story complete",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/044-recovery-story-complete-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "Recovery story complete",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/045-recovery-story-complete-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/046-full-shop-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/047-full-shop-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/048-full-shop-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop-cascade-active",
+      "viewport": "1366x768",
+      "screenshot": "visual-gate/049-full-shop-cascade-active-desktop.png",
+      "fill": 0.8215785015195738,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop-cascade-active",
+      "viewport": "1536x864",
+      "screenshot": "visual-gate/050-full-shop-cascade-active-laptop.png",
+      "fill": 0.8767438413403369,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    },
+    {
+      "state": "full-shop-cascade-active",
+      "viewport": "1920x1080",
+      "screenshot": "visual-gate/051-full-shop-cascade-active-wide.png",
+      "fill": 0.879770600275643,
+      "bodyPx": 16,
+      "textClipping": 0,
+      "borderThroughText": 0,
+      "hits": 0,
+      "railClips": false,
+      "bareBritt": []
+    }
+  ],
+  "failures": [
+    {
+      "state": "Step 4 of 9 · The Britt turns the decision into work",
+      "viewport": "1536x864",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "Verify accepted source",
+            "b": "records",
+            "kind": "text/text",
+            "bands": [
+              "",
+              ""
+            ],
+            "boxes": [
+              {
+                "left": 57.7249641418457,
+                "top": 432.2037048339844,
+                "right": 246.5158576965332,
+                "bottom": 459.7037048339844,
+                "width": 188.7908935546875,
+                "height": 27.5
+              },
+              {
+                "left": 58.7249641418457,
+                "top": 459.3457946777344,
+                "right": 122.11698150634766,
+                "bottom": 486.8457946777344,
+                "width": 63.39201736450195,
+                "height": 27.5
+              }
+            ]
+          },
+          {
+            "a": "Coordinate the accepted",
+            "b": "capacity plan",
+            "kind": "text/text",
+            "bands": [
+              "",
+              ""
+            ],
+            "boxes": [
+              {
+                "left": 365.581298828125,
+                "top": 432.2037048339844,
+                "right": 569.6593627929688,
+                "bottom": 459.7037048339844,
+                "width": 204.07806396484375,
+                "height": 27.5
+              },
+              {
+                "left": 365.581298828125,
+                "top": 459.3457946777344,
+                "right": 475.721923828125,
+                "bottom": 486.8457946777344,
+                "width": 110.140625,
+                "height": 27.5
+              }
+            ]
+          },
+          {
+            "a": "Confirm recovery completion",
+            "b": "with the operator",
+            "kind": "text/text",
+            "bands": [
+              "",
+              ""
+            ],
+            "boxes": [
+              {
+                "left": 672.4376220703125,
+                "top": 432.2037048339844,
+                "right": 915.0782470703125,
+                "bottom": 459.7037048339844,
+                "width": 242.640625,
+                "height": 27.5
+              },
+              {
+                "left": 671.4376831054688,
+                "top": 459.3457946777344,
+                "right": 818.7166137695312,
+                "bottom": 486.8457946777344,
+                "width": 147.2789306640625,
+                "height": 27.5
+              }
+            ]
+          }
+        ],
+        "fill": 0.8767438413403369,
+        "railClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "Step 6 of 9 · Reinvestigate changed capacity",
+      "viewport": "1366x768",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "×",
+            "b": "× OFFLINE-ADJACENT · two online cells",
+            "kind": "text/text",
+            "bands": [
+              "options",
+              "options"
+            ],
+            "boxes": [
+              {
+                "left": 968.6378784179688,
+                "top": 612.775146484375,
+                "right": 989.0597534179688,
+                "bottom": 648.275146484375,
+                "width": 20.421875,
+                "height": 35.5
+              },
+              {
+                "left": 701.9700317382812,
+                "top": 645.5672607421875,
+                "right": 981.5762329101562,
+                "bottom": 669.0672607421875,
+                "width": 279.606201171875,
+                "height": 23.5
+              }
+            ]
+          }
+        ],
+        "fill": 0.8232216733139335,
+        "railClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "Step 6 of 9 · Reinvestigate changed capacity",
+      "viewport": "1536x864",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "×",
+            "b": "× OFFLINE-ADJACENT · two online cells",
+            "kind": "text/text",
+            "bands": [
+              "options",
+              "options"
+            ],
+            "boxes": [
+              {
+                "left": 1125.9833984375,
+                "top": 697.2781372070312,
+                "right": 1149.3583984375,
+                "bottom": 737.7781372070312,
+                "width": 23.375,
+                "height": 40.5
+              },
+              {
+                "left": 815.45849609375,
+                "top": 734.8187866210938,
+                "right": 1140.433349609375,
+                "bottom": 762.31884765625,
+                "width": 324.974853515625,
+                "height": 27.50006103515625
+              }
+            ]
+          }
+        ],
+        "fill": 0.8774483414095896,
+        "railClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "Step 6 of 9 · Reinvestigate changed capacity",
+      "viewport": "1920x1080",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "×",
+            "b": "× OFFLINE-ADJACENT · two online cells",
+            "kind": "text/text",
+            "bands": [
+              "options",
+              "options"
+            ],
+            "boxes": [
+              {
+                "left": 1453.713623046875,
+                "top": 887.4205932617188,
+                "right": 1483.276123046875,
+                "bottom": 939.9205322265625,
+                "width": 29.5625,
+                "height": 52.49993896484375
+              },
+              {
+                "left": 1051.221435546875,
+                "top": 936.8216552734375,
+                "right": 1471.737060546875,
+                "bottom": 971.3217163085938,
+                "width": 420.515625,
+                "height": 34.50006103515625
+              }
+            ]
+          }
+        ],
+        "fill": 0.8813330529251089,
+        "railClip": {
+          "scrollHeight": 940,
+          "clientHeight": 940,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 940,
+          "clientHeight": 940,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1366x768",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "×",
+            "b": "× OFFLINE-ADJACENT · two online cells",
+            "kind": "text/text",
+            "bands": [
+              "options",
+              "options"
+            ],
+            "boxes": [
+              {
+                "left": 968.6378784179688,
+                "top": 612.775146484375,
+                "right": 989.0597534179688,
+                "bottom": 648.275146484375,
+                "width": 20.421875,
+                "height": 35.5
+              },
+              {
+                "left": 701.9700317382812,
+                "top": 645.5672607421875,
+                "right": 981.5762329101562,
+                "bottom": 669.0672607421875,
+                "width": 279.606201171875,
+                "height": 23.5
+              }
+            ]
+          }
+        ],
+        "fill": 0.8232216733139335,
+        "railClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1536x864",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "×",
+            "b": "× OFFLINE-ADJACENT · two online cells",
+            "kind": "text/text",
+            "bands": [
+              "options",
+              "options"
+            ],
+            "boxes": [
+              {
+                "left": 1125.9833984375,
+                "top": 697.2781372070312,
+                "right": 1149.3583984375,
+                "bottom": 737.7781372070312,
+                "width": 23.375,
+                "height": 40.5
+              },
+              {
+                "left": 815.45849609375,
+                "top": 734.8187866210938,
+                "right": 1140.433349609375,
+                "bottom": 762.31884765625,
+                "width": 324.974853515625,
+                "height": 27.50006103515625
+              }
+            ]
+          }
+        ],
+        "fill": 0.8774483414095896,
+        "railClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "verified-findings-open",
+      "viewport": "1920x1080",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "×",
+            "b": "× OFFLINE-ADJACENT · two online cells",
+            "kind": "text/text",
+            "bands": [
+              "options",
+              "options"
+            ],
+            "boxes": [
+              {
+                "left": 1453.713623046875,
+                "top": 887.4205932617188,
+                "right": 1483.276123046875,
+                "bottom": 939.9205322265625,
+                "width": 29.5625,
+                "height": 52.49993896484375
+              },
+              {
+                "left": 1051.221435546875,
+                "top": 936.8216552734375,
+                "right": 1471.737060546875,
+                "bottom": 971.3217163085938,
+                "width": 420.515625,
+                "height": 34.50006103515625
+              }
+            ]
+          }
+        ],
+        "fill": 0.8813330529251089,
+        "railClip": {
+          "scrollHeight": 940,
+          "clientHeight": 940,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 940,
+          "clientHeight": 940,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1366x768",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "×",
+            "b": "× OFFLINE-ADJACENT · two online cells",
+            "kind": "text/text",
+            "bands": [
+              "options",
+              "options"
+            ],
+            "boxes": [
+              {
+                "left": 968.6378784179688,
+                "top": 612.775146484375,
+                "right": 989.0597534179688,
+                "bottom": 648.275146484375,
+                "width": 20.421875,
+                "height": 35.5
+              },
+              {
+                "left": 701.9700317382812,
+                "top": 645.5672607421875,
+                "right": 981.5762329101562,
+                "bottom": 669.0672607421875,
+                "width": 279.606201171875,
+                "height": 23.5
+              }
+            ]
+          }
+        ],
+        "fill": 0.8232216733139335,
+        "railClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1536x864",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "×",
+            "b": "× OFFLINE-ADJACENT · two online cells",
+            "kind": "text/text",
+            "bands": [
+              "options",
+              "options"
+            ],
+            "boxes": [
+              {
+                "left": 1125.9833984375,
+                "top": 697.2781372070312,
+                "right": 1149.3583984375,
+                "bottom": 737.7781372070312,
+                "width": 23.375,
+                "height": 40.5
+              },
+              {
+                "left": 815.45849609375,
+                "top": 734.8187866210938,
+                "right": 1140.433349609375,
+                "bottom": 762.31884765625,
+                "width": 324.974853515625,
+                "height": 27.50006103515625
+              }
+            ]
+          }
+        ],
+        "fill": 0.8774483414095896,
+        "railClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "verified-findings-analysis-modal",
+      "viewport": "1920x1080",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "×",
+            "b": "× OFFLINE-ADJACENT · two online cells",
+            "kind": "text/text",
+            "bands": [
+              "options",
+              "options"
+            ],
+            "boxes": [
+              {
+                "left": 1453.713623046875,
+                "top": 887.4205932617188,
+                "right": 1483.276123046875,
+                "bottom": 939.9205322265625,
+                "width": 29.5625,
+                "height": 52.49993896484375
+              },
+              {
+                "left": 1051.221435546875,
+                "top": 936.8216552734375,
+                "right": 1471.737060546875,
+                "bottom": 971.3217163085938,
+                "width": 420.515625,
+                "height": 34.50006103515625
+              }
+            ]
+          }
+        ],
+        "fill": 0.8813330529251089,
+        "railClip": {
+          "scrollHeight": 940,
+          "clientHeight": 940,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 940,
+          "clientHeight": 940,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "Step 7 of 9 · Review the revised recovery",
+      "viewport": "1366x768",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "×",
+            "b": "× OFFLINE-ADJACENT · two online cells",
+            "kind": "text/text",
+            "bands": [
+              "options",
+              "options"
+            ],
+            "boxes": [
+              {
+                "left": 853.2885131835938,
+                "top": 619.1539306640625,
+                "right": 871.55419921875,
+                "bottom": 651.6539306640625,
+                "width": 18.26568603515625,
+                "height": 32.5
+              },
+              {
+                "left": 618.85791015625,
+                "top": 649.192626953125,
+                "right": 864.7803955078125,
+                "bottom": 670.6925659179688,
+                "width": 245.9224853515625,
+                "height": 21.49993896484375
+              }
+            ]
+          }
+        ],
+        "fill": 0.8215785015195738,
+        "railClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 628,
+          "clientHeight": 628,
+          "clips": false
+        }
+      }
+    },
+    {
+      "state": "Step 8 of 9 · The Britt replans the recovery work",
+      "viewport": "1536x864",
+      "reasons": [
+        "overlap"
+      ],
+      "detail": {
+        "textClipping": [],
+        "borderThroughText": [],
+        "bareBritt": [],
+        "hits": [
+          {
+            "a": "Verify accepted source",
+            "b": "records",
+            "kind": "text/text",
+            "bands": [
+              "",
+              ""
+            ],
+            "boxes": [
+              {
+                "left": 57.7249641418457,
+                "top": 432.2037048339844,
+                "right": 246.5158576965332,
+                "bottom": 459.7037048339844,
+                "width": 188.7908935546875,
+                "height": 27.5
+              },
+              {
+                "left": 58.7249641418457,
+                "top": 459.3457946777344,
+                "right": 122.11698150634766,
+                "bottom": 486.8457946777344,
+                "width": 63.39201736450195,
+                "height": 27.5
+              }
+            ]
+          },
+          {
+            "a": "Coordinate the accepted",
+            "b": "capacity plan",
+            "kind": "text/text",
+            "bands": [
+              "",
+              ""
+            ],
+            "boxes": [
+              {
+                "left": 365.581298828125,
+                "top": 432.2037048339844,
+                "right": 569.6593627929688,
+                "bottom": 459.7037048339844,
+                "width": 204.07806396484375,
+                "height": 27.5
+              },
+              {
+                "left": 365.581298828125,
+                "top": 459.3457946777344,
+                "right": 475.721923828125,
+                "bottom": 486.8457946777344,
+                "width": 110.140625,
+                "height": 27.5
+              }
+            ]
+          },
+          {
+            "a": "Confirm recovery completion",
+            "b": "with the operator",
+            "kind": "text/text",
+            "bands": [
+              "",
+              ""
+            ],
+            "boxes": [
+              {
+                "left": 672.4376220703125,
+                "top": 432.2037048339844,
+                "right": 915.0782470703125,
+                "bottom": 459.7037048339844,
+                "width": 242.640625,
+                "height": 27.5
+              },
+              {
+                "left": 671.4376831054688,
+                "top": 459.3457946777344,
+                "right": 818.7166137695312,
+                "bottom": 486.8457946777344,
+                "width": 147.2789306640625,
+                "height": 27.5
+              }
+            ]
+          }
+        ],
+        "fill": 0.8767438413403369,
+        "railClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "overflowY": "hidden",
+          "clips": false
+        },
+        "stageClip": {
+          "scrollHeight": 724,
+          "clientHeight": 724,
+          "clips": false
+        }
+      }
+    }
+  ]
+}
