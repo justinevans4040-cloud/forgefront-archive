@@ -1,10 +1,10 @@
-# CURSOR_AUDIT_REPORT_28 — The Meta Hackathon build
+﻿# CURSOR_AUDIT_REPORT_28 â€” The Meta Hackathon build
 
 Independent audit and build on `meta-rebuild` (baseline HEAD `8b2a7d7`). Owner order: finish the whole app in one pass, keep item 25 visual gate green, raise Muse Wonder cascade/README toward nine, retain iteration 82 unless beaten.
 
 ## Verdict
 
-Phase 1 product gates are green: hackathon suite **371 pass**, root suite **254 pass**, visual-audit-gate **PASS** (`steps:11`, `captures:51`, `failureCount:0` under run31), judge + public-tree clean. Bounded live Wonder and Baseten investigation both returned `MODEL_STOP` with validated claims; Fireworks was not called. FREEZE_CANDIDATE: **NOT READY** — Muse Wonder cascade best this audit **8** / README best **8** (target 9); retained direction remains iteration **82** (weaker rounds 113–118 correctly not promoted).
+Phase 1 product gates are green: hackathon suite **371 pass**, root suite **254 pass**, visual-audit-gate **PASS** (`steps:11`, `captures:51`, `failureCount:0` under run31), judge + public-tree clean. Bounded live Wonder and Baseten investigation both returned `MODEL_STOP` with validated claims; Fireworks was not called. FREEZE_CANDIDATE: **NOT READY** â€” Muse Wonder cascade best this audit **8** / README best **8** (target 9); retained direction remains iteration **82** (weaker rounds 113â€“118 correctly not promoted).
 
 Disk before commit packaging: ~8.2 GB free (above the 5 GB floor).
 
@@ -15,7 +15,7 @@ Disk before commit packaging: ~8.2 GB free (above the 5 GB floor).
 | 21 Linux CI public-launcher fallback | Retained Fixed | Injectable FS + W_OK path; GitHub CI on `submission` was success before this round |
 | 22 The Britt naming | Retained Fixed | Investigate heading `The Britt investigates.`; bare-Britt scan in visual gate |
 | 23 / 25 Right-rail clipping + hard visual gate | Retained Fixed + re-proved | Gate: `failureCount:0` across 51 captures at 1366 / 1536 / 1920; findings summary + Read full analysis |
-| 24 One-click Approve + Authorize wall | Retained Fixed | `#approve-option` → `#authorize-wall`; server still seals `APPROVE <id>` |
+| 24 One-click Approve + Authorize wall | Retained Fixed | `#approve-option` â†’ `#authorize-wall`; server still seals `APPROVE <id>` |
 | Cascade living plant | Improved | Curved department flow, alarm sweep, per-machine OFFLINE, single-page 7 departments; awaiting-failure metrics retained |
 | The Britt signature | Retained Fixed | Banner + board-build animation |
 | Design direction retention | Retained Fixed | `directionBeats` refuses weaker Wonder rounds |
@@ -23,9 +23,9 @@ Disk before commit packaging: ~8.2 GB free (above the 5 GB floor).
 | No-cap plant proof | Retained | run31 carries plant-5000 / cascade-fps proofs; plant-cap audit findings `[]` |
 | Green showcase images | Retained Fixed | Hero + cascade sample 0 reddish pixels; cascade showcase refreshed from gate wide capture |
 
-### Visual audit gate (item 25b) — explicit result
+### Visual audit gate (item 25b) â€” explicit result
 
-Walked every guided state plus full-shop idle and **triggered cascade**, at **1366×768**, **1536×864**, and **1920×1080**:
+Walked every guided state plus full-shop idle and **triggered cascade**, at **1366Ã—768**, **1536Ã—864**, and **1920Ã—1080**:
 
 - `visualAuditGate: PASS`, `captures:51`, `failureCount:0`, `failures:[]`
 - Evidence: `hackathon/evidence/run31/visual-gate/results.json`
@@ -36,7 +36,7 @@ Hosted Render re-walk remains Phase 2 after sync.
 ## Findings fixed this audit
 
 1. Cascade animation draws curved emerald flows with multi-particle streams, alarm sweep during failure, and recovery sweep after accept.
-2. Overview packing keeps all seven departments on one page; department-level × marker removed so titles no longer collide with glyphs; per-machine OFFLINE hatching uses affected IDs.
+2. Overview packing keeps all seven departments on one page; department-level Ã— marker removed so titles no longer collide with glyphs; per-machine OFFLINE hatching uses affected IDs.
 3. Guided factory adds living conveyor spine, denser material lots, hold pulse, stronger running glow; legend text updates without destroying the full-shop launcher.
 4. Design director documents the fixed README pitch order so Wonder does not penalize required partner placement; README preview regenerated; cascade showcase refreshed.
 5. Evidence index points at lean run31; HACKATHON_CONTRIBUTIONS records audit twenty-eight.
@@ -46,11 +46,11 @@ Hosted Render re-walk remains Phase 2 after sync.
 1. Guided Sample or live route selects Wonder / Baseten Spark Open / Sample. Fireworks never selected by default; stripped in public launch.
 2. Investigation: read-only tools; validated JSON; claims checked against server evidence registry.
 3. Findings stay until reviewed; Continue opens calculated paths.
-4. Human selects path → Approve → Authorize wall → server confirm with `APPROVE <optionId>`.
-5. The Britt drafts board tasks; Approve → Authorize → seal.
+4. Human selects path â†’ Approve â†’ Authorize wall â†’ server confirm with `APPROVE <optionId>`.
+5. The Britt drafts board tasks; Approve â†’ Authorize â†’ seal.
 6. Second shock invalidates; reinvestigate + The Britt replan.
-7. Full-shop cascade: trigger failure → living cascade → Approve recovery → Authorize → seal.
-8. Proof: verify ledger → encrypted export → checkpoint.
+7. Full-shop cascade: trigger failure â†’ living cascade â†’ Approve recovery â†’ Authorize â†’ seal.
+8. Proof: verify ledger â†’ encrypted export â†’ checkpoint.
 
 ## Live-run results (keys never printed)
 
@@ -63,25 +63,25 @@ Fireworks was not called. Offline visual gate: **11 steps / 51 captures / 0 fail
 
 ## Muse Wonder design loop
 
-Retained direction remains iteration **82**. Genuine screenshot reviews this audit: iterations **113** through **118** (muse-wonder-1.0, unedited scores). Inputs frozen as `inputs-114.json` … `inputs-118.json`. `promotedDirection: false` on all rounds.
+Retained direction remains iteration **82**. Genuine screenshot reviews this audit: iterations **113** through **118** (muse-wonder-1.0, unedited scores). Inputs frozen as `inputs-114.json` â€¦ `inputs-118.json`. `promotedDirection: false` on all rounds.
 
 ### Best honest scores this audit
 
 | Surface | Best score | Source |
 | --- | --- | --- |
 | Cascade (step 10) | **8** | iteration 114 |
-| README (step 11) | **8** | iterations 114–118 |
-| Guided steps | 5–8 | iterations 113–118 |
+| README (step 11) | **8** | iterations 114â€“118 |
+| Guided steps | 5â€“8 | iterations 113â€“118 |
 
 `design-direction.json` was not replaced.
 
 ## Current-state lines
 
-- **Model direction:** PASS — Wonder primary / Baseten fallback; live bounded investigation both MODEL_STOP; Fireworks never default.
-- **Step 2→3+ advancing:** PASS — findings gate then Continue; visual gate walks the full guided story.
+- **Model direction:** PASS â€” Wonder primary / Baseten fallback; live bounded investigation both MODEL_STOP; Fireworks never default.
+- **Step 2â†’3+ advancing:** PASS â€” findings gate then Continue; visual gate walks the full guided story.
 - **Back button / read-only rail:** PASS (retained).
 - **Full-screen visual treatment:** PASS vs item-25 geometry contracts at three sizes; cascade living flow improved; Wonder still asks for more cinematic shop-floor language.
-- **Muse Wonder design loop:** PASS process (≥3 genuine rounds 113–118); scores not yet at cascade/README nine.
+- **Muse Wonder design loop:** PASS process (â‰¥3 genuine rounds 113â€“118); scores not yet at cascade/README nine.
 - **Project board:** PASS (The Britt draft/approve via authorize wall + signature moment).
 - **The Britt:** PASS (exact naming + Investigate heading + signature board build).
 - **Copy standard:** PASS for pitch-order READMEs / Live demo / Powered by / production authorization sentence.
@@ -99,7 +99,7 @@ Retained direction remains iteration **82**. Genuine screenshot reviews this aud
 
 - `.playwright-cli/`, `evidence-backups/`, `*.bak`
 - Historical bulky evidence outside lean run31 keep-list
-- Mass older design CRLF churn outside 113–118
+- Mass older design CRLF churn outside 113â€“118
 - Scratch `_audit*` / `_tmp*` scripts (removed when present)
 - Partner SVG CRLF-only noise
 
@@ -116,4 +116,4 @@ Retained direction remains iteration **82**. Genuine screenshot reviews this aud
 
 ## Phase 2 sync
 
-(filled after archive/submission/live-view)
+\#\#\ Phase\ 2\ sync\n\n-\ Archive:\ `188f434`\ →\ `archive/meta-hackathon-build`\n-\ Submission:\ `1c4cc3c`\ Advance\ the\ Meta\ Hackathon\ build\ with\ living\ cascade\ flow\ and\ run\ thirty-one\ evidence\.\n-\ Worktree\ verification:\ 371\ pass,\ judge/public-tree/gitleaks\ clean,\ forbidden-string\ zero\ hits\n-\ Live\ view\ detached\ at\ `188f434`;\ GET\ `/`,\ logo,\ POST\ demo-entry\ →\ 200\n-\ GitHub\ CI\ submission:\ success\ \(`41388627367`\)\n-\ Render\ `/healthz`:\ 200\n-\ Details:\ `SUBMISSION_SYNC_REPORT_28\.md`\ \(Izzy\ mirrors\)
