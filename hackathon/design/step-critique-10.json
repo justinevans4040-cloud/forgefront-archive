@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 132,
+  "iteration": 136,
   "step": 10,
-  "score": 9,
-  "wowScore": 9,
+  "score": 7,
+  "wowScore": 7,
   "fixes": [
     {
-      "priority": "P1",
-      "change": "Strengthen living material flow across all seven departments: emerald animated routes into CNC mills and lathes, silver cross-hatching with x and OFFLINE on stopped machines."
+      "priority": "high",
+      "change": "Intensify living material flow: one clear emerald cascade route with glow and depth from CNC mills to CNC lathes and onward to feasible departments, so the recovery path reads instantly above the faint static lines."
     },
     {
-      "priority": "P2",
-      "change": "Fix bottom department labels so OFFLINE counts sit inside their cards and never overlap the pager controls at 1366x768."
+      "priority": "high",
+      "change": "Replace the small x glyphs on offline machines with silver cross-hatched machine bodies, x cross markers and plain OFFLINE labels at legible size inside every department zone."
     },
     {
-      "priority": "P2",
-      "change": "Add depth via layered machine shadows and state glow on RUNNING machines, fully stilled under reduced motion while legend pattern and text remain."
+      "priority": "medium",
+      "change": "Enlarge department and machine labels toward 16px where space allows and keep the Running/Held-Blocked/Offline/Feasible Recovery legend persistent at the top of the scene zone."
     }
   ]
 }

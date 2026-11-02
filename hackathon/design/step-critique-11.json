@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 132,
+  "iteration": 136,
   "step": 11,
-  "score": 9,
-  "wowScore": 8,
+  "score": 8,
+  "wowScore": 7,
   "fixes": [
     {
-      "priority": "P1",
-      "change": "Keep the required order intact; enlarge the hero and cascade visuals so the full-shop flow, silver OFFLINE wave and emerald recovery are legible at first scroll."
+      "priority": "high",
+      "change": "Enlarge the cascade visual within its required position so department names, OFFLINE labels and the emerald recovery route stay legible without zooming, and add a one-line caption naming the 35 affected operations."
     },
     {
-      "priority": "P2",
-      "change": "Make the cascade caption a concrete three-beat legend matching the image: emerald flow, silver OFFLINE, emerald restart."
+      "priority": "medium",
+      "change": "Raise body copy contrast and keep the Live demo link and Powered by partners table at 16px equivalent so judge scanning stays fast inside the fixed presentation order."
     },
     {
-      "priority": "P2",
-      "change": "Raise small table and caption text toward 16px for judge readability while preserving the one-line pitch and Live demo prominence near the top."
+      "priority": "low",
+      "change": "Add depth and glow stills language to the hero and cascade pairing: show the emerald flow frame beside the silver OFFLINE frame so the living cascade reads as a before-and-after pair."
     }
   ]
 }

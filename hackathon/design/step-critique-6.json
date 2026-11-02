@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 132,
+  "iteration": 136,
   "step": 6,
-  "score": 8,
-  "wowScore": 7,
+  "score": 7,
+  "wowScore": 6,
   "fixes": [
     {
-      "priority": "P1",
-      "change": "CELL-MILL-2 already reads OFFLINE with hatching; add a clear x marker and ensure no emerald route passes through it."
+      "priority": "high",
+      "change": "Remove the large diagonal silver lines crossing CELL-MILL-2 text; use silver cross-hatching contained inside the station body with the x marker in the corner and OFFLINE at 16px."
     },
     {
-      "priority": "P2",
-      "change": "Restore living emerald flow only on the remaining feasible CELL-MILL-1 route, with reduced-motion fallback to pattern and text."
+      "priority": "medium",
+      "change": "Fill the empty Verified findings reserved zone with its collapsed summary at 16px so the side zone reads complete, keeping it separate from provider identity readiness checks."
     },
     {
-      "priority": "P2",
-      "change": "Separate provider-identity readiness checks from the reinvestigation evidence task in the side zone with distinct status lines."
+      "priority": "low",
+      "change": "Show only two feasible routes in emerald with living flow through CELL-MILL-1 and no route through the offline cell."
     }
   ]
 }

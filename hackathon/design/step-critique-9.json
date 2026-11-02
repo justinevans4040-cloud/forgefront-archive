@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 132,
+  "iteration": 136,
   "step": 9,
   "score": 8,
   "wowScore": 7,
   "fixes": [
     {
-      "priority": "P1",
-      "change": "Give the 18-event chain more scene depth: enlarge the three proof stages to fill the scene zone and add emerald glow to the active READY stage only."
+      "priority": "medium",
+      "change": "Add a cinematic verified-chain trace across the 01 02 03 nodes when Verify ledger succeeds, with emerald glow travelling once then holding; reduced motion shows all three nodes lit statically."
     },
     {
-      "priority": "P2",
-      "change": "Keep Verify, Seal and Retain as sequential locked states with plain text reasons, one primary Verify ledger in the action bar."
+      "priority": "medium",
+      "change": "Enlarge the right-zone passphrase guidance to 16px body and give Verify ledger, the passphrase field and Export independent checkpoint 36px targets with visible focus rings."
     },
     {
-      "priority": "P2",
-      "change": "Fit the passphrase guidance in the reserved side zone at 16px without scrolling by tightening spacing, not type size."
+      "priority": "low",
+      "change": "Keep 18 events. One verified chain. as the single hero line and align the 70 / 35h / 48h metrics on one tabular baseline."
     }
   ]
 }

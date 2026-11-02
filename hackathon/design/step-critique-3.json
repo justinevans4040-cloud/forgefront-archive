@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 132,
+  "iteration": 136,
   "step": 3,
   "score": 8,
-  "wowScore": 7,
+  "wowScore": 6,
   "fixes": [
     {
-      "priority": "P1",
-      "change": "On selecting a path, surface the one-click Approve action followed by the Authorize this decision wall, with status centre in the action bar."
+      "priority": "high",
+      "change": "When a path is selected, surface one-click Approve in place, then present the Authorize this decision wall as the next gate; do not leave Review recovery option as an ambiguous endpoint."
     },
     {
-      "priority": "P2",
-      "change": "Glow only the feasible selected route in emerald through CELL-MILL-1 and CELL-MILL-2; leave unselected routes dim silver."
+      "priority": "medium",
+      "change": "Highlight the selected path bidirectionally between the side-zone card and its scene stations and jobs with emerald glow and a 2px focus ring on keyboard selection."
     },
     {
-      "priority": "P2",
-      "change": "Enlarge path finish and cost metrics to 26px tabular figures for faster comparison at 1366x768."
+      "priority": "low",
+      "change": "Keep DOES NOT MATCH inside stage bounds while aligning Certificate and Receiving tracks to the same scale as the enlarging scene."
     }
   ]
 }

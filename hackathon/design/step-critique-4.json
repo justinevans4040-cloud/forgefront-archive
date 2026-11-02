@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 132,
+  "iteration": 136,
   "step": 4,
-  "score": 9,
-  "wowScore": 8,
+  "score": 8,
+  "wowScore": 7,
   "fixes": [
     {
-      "priority": "P1",
-      "change": "Preserve the clear PROPOSED and UNTRACKED UNTIL APPROVAL state; add emerald glow only to task t1 as the current proposed item."
+      "priority": "medium",
+      "change": "Add cinematic depth to the board: raise t1 with emerald glow and shadow, keep t2 and t3 dashed and dimmed silver until approved, preserving PROPOSED - UNTRACKED UNTIL APPROVAL wording."
     },
     {
-      "priority": "P2",
-      "change": "Animate The Britt board build as a short cinematic sequence of the three task cards, disabled under reduced motion."
+      "priority": "medium",
+      "change": "Enlarge task titles to 16px minimum body and keep Due and Awaiting approval lines inside each card reserved zone without overlap at 1366x768."
     },
     {
-      "priority": "P2",
-      "change": "Ensure the side-zone proposal detail fits its reserved zone at 16px without scrolling by condensing secondary lines."
+      "priority": "low",
+      "change": "Make the 1 2 3 proposal stepper keyboard reachable with arrow keys and a visible emerald focus ring, announcing the active task via aria-live polite."
     }
   ]
 }

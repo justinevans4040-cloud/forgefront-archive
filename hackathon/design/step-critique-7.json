@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 132,
+  "iteration": 136,
   "step": 7,
   "score": 8,
-  "wowScore": 7,
+  "wowScore": 6,
   "fixes": [
     {
-      "priority": "P1",
-      "change": "Make the constrained Split path unselectable with silver hatching, x marker and the two-online-cells reason at 16px."
+      "priority": "high",
+      "change": "Apply the same contained cross-hatching refit to CELL-MILL-2 and to the constrained Split card so OFFLINE and CONSTRAINED text stay legible over the pattern."
     },
     {
-      "priority": "P2",
-      "change": "On selection, present one-click Approve then the Authorize this decision wall; keep PRIOR ACCEPTANCE INVALIDATED in the action-bar centre."
+      "priority": "medium",
+      "change": "When a revised path is selected, open one-click Approve then the Authorize this decision wall, mirroring the earlier decision gate exactly."
     },
     {
-      "priority": "P2",
-      "change": "Glow the two remaining feasible paths in emerald and dim the constrained path to silver."
+      "priority": "low",
+      "change": "Add emerald glow and bidirectional highlighting between the selected revised path card and CELL-MILL-1 plus both jobs in the scene."
     }
   ]
 }

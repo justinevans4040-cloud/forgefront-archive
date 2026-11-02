@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 132,
+  "iteration": 136,
   "step": 2,
-  "score": 8,
-  "wowScore": 7,
+  "score": 7,
+  "wowScore": 6,
   "fixes": [
     {
-      "priority": "P1",
-      "change": "Make verified findings highlight the matching SVG stations bidirectionally, with a 2px emerald focus ring on keyboard focus."
+      "priority": "high",
+      "change": "Separate provider identity readiness checks from the investigation evidence task in the side zone, each with its own heading, status and control, so the two are never conflated."
     },
     {
-      "priority": "P2",
-      "change": "Add depth and a single cinematic trace from Certificate 120 to Receiving 80 when findings open, then settle static."
+      "priority": "medium",
+      "change": "Animate one emerald route trace from the verified findings to the feasible cells when findings open, then hold static; honour reduced motion by showing the completed trace without movement."
     },
     {
-      "priority": "P2",
-      "change": "Keep provider-identity readiness separate from this investigation evidence panel under distinct headings and controls."
+      "priority": "low",
+      "change": "Enlarge the 3 / 0 / 3 metric labels to clear 12px micro-labels and keep the verified-facts cards aligned to the scene callout zone."
     }
   ]
 }

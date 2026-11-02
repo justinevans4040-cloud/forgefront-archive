@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 132,
+  "iteration": 136,
   "step": 8,
-  "score": 9,
-  "wowScore": 8,
+  "score": 8,
+  "wowScore": 7,
   "fixes": [
     {
-      "priority": "P1",
-      "change": "Keep 3 BLOCKED PRIOR and 3 PROPOSED visibly coexisting; label replacement tasks UNTRACKED UNTIL APPROVAL beside the approved revised plan status."
+      "priority": "high",
+      "change": "Make the coexistence explicit in the scene header zone: show 3 BLOCKED PRIOR as silver hatched prior cards alongside the approved revised plan while the 3 PROPOSED replacement tasks remain untracked until approval."
     },
     {
-      "priority": "P2",
-      "change": "Show CELL-MILL-2 as OFFLINE with silver hatching and x marker in the station zone, matching step 6 and 7."
+      "priority": "medium",
+      "change": "Add OFFLINE with cross-hatching inside the CELL-MILL-2 station card instead of text-only replan required, matching the legend pattern, marker and text."
     },
     {
-      "priority": "P2",
-      "change": "Add a brief cinematic replanning trace from CELL-MILL-1 to the three proposed tasks, removed under reduced motion."
+      "priority": "low",
+      "change": "Raise the replacement task cards with depth and a soft emerald glow on t1 only, keeping t2 and t3 dimmed until their turn."
     }
   ]
 }
