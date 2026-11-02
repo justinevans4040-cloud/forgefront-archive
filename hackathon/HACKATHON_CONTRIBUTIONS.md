@@ -5,7 +5,7 @@ The Meta Hackathon build brings evidence investigation, calculated recovery, hum
 ## Independent audit twenty-five
 
 - Public launcher writable-state fallback now simulates non-writable directories with injectable filesystem checks so Linux CI matches Windows behavior; chmod-on-parent alone no longer false-passes.
-- Every on-screen and public-doc mention is **The Britt**; Investigate heading is **The Britt investigates.** Naming scan fails on bare Britt.
+- Every on-screen and public-doc mention is **The Britt**; Investigate heading is **The Britt investigates.** Naming scan fails unless the required article is present.
 - Demo approvals are one-click **Approve** buttons followed by an **Authorize this decision** wall; server still requires the exact `APPROVE <id>` digest/nonce seal. Production authorization sentence sits beside the live demo link and on the demo entry notice.
 - Investigate right rail tightened; authorize dialogs excluded from scene geometry so overlays never fail the intersection gate. Offline guided smoke advances all nine steps under run28 layout evidence.
 
