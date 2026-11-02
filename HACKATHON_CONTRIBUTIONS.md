@@ -12,6 +12,14 @@ Eligible-period work for the Meta Global AI Developer Hackathon (event window op
   - P0 secret ACL hardener: `tools/harden-secret-acls.mjs`, `docs/SECRET_FILE_ACLS.md`, `npm run harden-secret-acls` (ledger key, notary secret, admin token paths; values never printed).
   - Tests: `tests/day1-hardening.test.mjs` plus updates to session helpers / Round 8–9 session callers.
 
+## Audit 42 / round 43
+
+- Wonder nines lift on calm premium DESIGN_SYSTEM: CONNECTION ready summary, `2 · EVIDENCE · Findings`, scene/board UNTRACKED labels, Authorize cue retained; stamp `audit42-wonder-nines`.
+- Visual audit gate run46: 51 captures / 0 failures at 1366 / 1536 / 1920.
+- Genuine Muse Wonder reviews 182–184 (cascade best 9 / README 8 / guided 7–9); direction retained at iteration 82.
+- Live Wonder + Baseten investigation `MODEL_STOP` with 3 validated claims each; Fireworks unused.
+- Suites: 422 hackathon + 254 root; judge + public-tree + gitleaks clean.
+
 ## Notes
 
 - Pre-2026-10-26 foundation (R18 Command Center, consent/ledger/PM engine) remains in tree; this log tracks dated work on/after 2026-10-26 for contribution clarity.
