@@ -99,7 +99,7 @@ Retained direction remains iteration **82**. Genuine screenshot reviews this aud
 
 - `.playwright-cli/`, `evidence-backups/`, `*.bak`
 - Historical bulky evidence outside lean run30 keep-list
-- Mass older design CRLF churn outside 110â€“112
+- Mass older design CRLF churn outside 110-112
 - Scratch `_audit*` / `_tmp*` scripts (removed when present)
 
 ## Prioritized remaining gaps
