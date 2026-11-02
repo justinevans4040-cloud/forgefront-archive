@@ -103,4 +103,7 @@ This audit did not beat iteration 82 on every step; `design-direction.json` was 
 
 ## Phase 2
 
-See `SUBMISSION_SYNC_REPORT_32.md`.
+- Archive push: **yes** → `483dd97` on `meta-hackathon-build`
+- Submission push: **yes** → `4407e58` (CI run 41408713146 **success**)
+- Live view: **200/200/200** on pid 13516 at `483dd97` (stamp `audit32-the-britt-authorize`)
+- Render `/healthz` **200**; HTML has The Britt + Authorize (stamp may lag redeploy). Details in `SUBMISSION_SYNC_REPORT_32.md`.
