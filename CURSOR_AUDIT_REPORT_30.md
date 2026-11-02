@@ -20,7 +20,7 @@ Disk stayed above the 5 GB floor (~6.2 GB during packaging).
 | Design direction retention | Retained Fixed | `directionBeats` refuses weaker Wonder rounds; iteration 82 kept |
 | Production security sentence | Retained Fixed | README + demo entry |
 | No-cap plant proof | Retained | run34 carries plant-5000 / cascade-fps proofs |
-| Public Render freshness | Blocking until Phase 2 redeploy | Pre-sync probe: hosted HTML still bare Britt + typed acceptance (13432 bytes vs submission 14556) |
+| Public Render freshness | **BLOCKED** after Phase 2 push | GitHub `submission` `c2be32c` + CI green; hosted HTML still bare Britt + typed acceptance (13432 bytes). Needs Render Manual Deploy — no API token in this environment |
 
 ### Visual audit gate (item 25b) — explicit result
 
@@ -100,3 +100,11 @@ Prior audit retained cascade **9** / README **9** (iteration 132). This audit di
 
 - `b362f6d` Raise factory findings linkage, OFFLINE markers and cascade flow for the Meta Hackathon build.
 - `cd9f7f8` Record run thirty-four visual gate evidence and Muse Wonder reviews one hundred thirty-three through one hundred thirty-six.
+- `3bde699` Clarify audit thirty report Phase 1 commit inventory.
+
+## Phase 2
+
+- Archive push: **yes** → `3bde699` on `meta-hackathon-build`
+- Submission push: **yes** → `c2be32c` (CI run 41400003304 **success**)
+- Live view: **200/200/200** on pid 13968 at `3bde699`
+- Render `/healthz` **200**; HTML **not yet** serving `c2be32c` (stale bare Britt / typed acceptance). Details in `SUBMISSION_SYNC_REPORT_30.md`.
