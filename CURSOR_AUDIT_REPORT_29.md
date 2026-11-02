@@ -113,7 +113,9 @@ Retained direction remains iteration **82**. Genuine screenshot reviews this aud
 
 - 44f8822 Raise factory scene fill and living cascade visibility for the Meta Hackathon build.
 - 9e984af Record run thirty-two visual gate evidence and Muse Wonder reviews one hundred nineteen through one hundred twenty-seven.
+- 521434c Remove intermediate visual-gate failure artifact from run thirty-two evidence.
+- 3433dd0 Record independent audit twenty-nine visual gate results and remaining gaps.
 
 ## Phase 2 sync
 
-(recorded in SUBMISSION_SYNC_REPORT_29.md)
+Details in `SUBMISSION_SYNC_REPORT_29.md` after archive and public submission sync.
