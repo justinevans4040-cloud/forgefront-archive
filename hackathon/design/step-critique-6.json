@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 184,
+  "iteration": 188,
   "step": 6,
-  "score": 7,
-  "wowScore": 6,
+  "score": 8,
+  "wowScore": 7,
   "fixes": [
     {
       "priority": "P1",
-      "change": "Keep CELL-MILL-2 fully silver cross-hatched with x and OFFLINE and ensure no emerald route crosses it; strengthen the feasible route through CELL-MILL-1 only."
-    },
-    {
-      "priority": "P1",
-      "change": "Separate the cleared-findings notice from the empty Findings panel with a single concise status sentence and a clear Reinvestigate recovery primary."
+      "change": "Fill empty Findings reserved zone with concise pending-investigation status at 16px rather than blank depth"
     },
     {
       "priority": "P2",
-      "change": "Fade the irrelevant Certificate/Receiving mismatch tracks slightly here so changed capacity and the 3 to 2 feasible-paths change become the visual hero."
+      "change": "Make constrained Split card read as unavailable via hatch, cross and text, not dimming alone"
+    },
+    {
+      "priority": "P2",
+      "change": "Emphasise CELL-MILL-2 OFFLINE banner and 3 to 2 feasible paths above scene"
     }
   ]
 }

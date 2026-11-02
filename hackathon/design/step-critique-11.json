@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 184,
+  "iteration": 188,
   "step": 11,
   "score": 8,
-  "wowScore": 7,
+  "wowScore": 8,
   "fixes": [
     {
       "priority": "P1",
-      "change": "Keep the required order of logo, one-line pitch, Live demo link, Powered by partners, hero and cascade visuals, then What you will see, Meet The Britt, why it matters and how Meta models are used; increase cascade image width so the emerald mills to lathes route is legible without zooming."
+      "change": "Keep required order logo, pitch, Live demo, Powered by partners, hero and cascade; enlarge cascade screenshot so three signals legible without zoom"
     },
     {
       "priority": "P2",
-      "change": "Reduce the duplicate Live demo phrasing to one prominent emerald link plus one labelled text link to sharpen judge impact."
+      "change": "Tighten opening pitch and demo link hierarchy so judge impact lands before partner table"
     },
     {
       "priority": "P2",
-      "change": "Enlarge the three cascade signals table type to 16px and pair each row with its pattern, x OFFLINE marker or emerald route swatch for instant scanning."
+      "change": "Raise small table and caption text toward 16px for cascade legibility"
     }
   ]
 }

@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 184,
+  "iteration": 188,
   "step": 3,
   "score": 8,
-  "wowScore": 6,
+  "wowScore": 8,
   "fixes": [
     {
       "priority": "P1",
-      "change": "After selecting a recovery option, surface the one-click Approve then Authorize this decision wall as the single emerald primary sequence in the action zone."
+      "change": "Strengthen selected-path glow and depth once a path is chosen before primary action"
     },
     {
       "priority": "P2",
-      "change": "Mirror the selected option in both the bottom scene cards and side comparison with matching emerald outline, 35h and cost metrics."
+      "change": "Reduce duplication between bottom option cards and right comparison rows by linking highlight both ways"
     },
     {
       "priority": "P2",
-      "change": "Compress the scene height slightly so the side comparison and HUMAN DECISION status remain fully visible without crowding at 1366x768."
+      "change": "Keep Review recovery option as sole primary and clarify it opens Approve then Authorize this decision wall"
     }
   ]
 }

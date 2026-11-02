@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 184,
+  "iteration": 188,
   "step": 7,
   "score": 8,
-  "wowScore": 6,
+  "wowScore": 8,
   "fixes": [
     {
       "priority": "P1",
-      "change": "Mark Split available capacity as constrained with silver cross-hatching, x and OFFLINE-ADJACENT text in both scene and side zones, excluding it from selectable controls."
+      "change": "Add one-click Approve affordance preview after selection while preserving Authorize this decision wall as next gate"
     },
     {
       "priority": "P2",
-      "change": "After selecting a revised option, present one-click Approve then the Authorize this decision wall; keep Review revised option as the entry primary only."
+      "change": "Replace dashes in constrained row with explicit unavailable finish and cost wording"
     },
     {
       "priority": "P2",
-      "change": "Add emerald state glow to the two remaining feasible paths and dim the invalidated acceptance banner to silver secondary text except its key status phrase."
+      "change": "Strengthen bidirectional highlight between right comparison rows and bottom option cards"
     }
   ]
 }

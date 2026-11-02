@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 184,
+  "iteration": 188,
   "step": 4,
   "score": 8,
   "wowScore": 7,
   "fixes": [
     {
       "priority": "P1",
-      "change": "Keep the clear 0 BLOCKED, retained plan and 3 PROPOSED untracked-until-approval message, and add small Blocked/Proposed/Tracked legend chips above the task cards."
+      "change": "Make 0 BLOCKED, plan retained and 3 PROPOSED untracked-until-approval state readable at a glance with stronger tabular hierarchy"
     },
     {
       "priority": "P2",
-      "change": "Enlarge the three proposed task cards' depth and state glow so the first active proposal reads as cinematic focus while dashed silver marks untracked status."
+      "change": "Enlarge proposed task body text to 16px and add depth to station cards"
     },
     {
       "priority": "P2",
-      "change": "Shorten the truncated t1 row in the side zone to a fully legible 16px line naming the task and UNTRACKED state."
+      "change": "Fix truncated t1 side entry so full task label fits its reserved zone"
     }
   ]
 }

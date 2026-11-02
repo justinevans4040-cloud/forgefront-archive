@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 184,
+  "iteration": 188,
   "step": 10,
-  "score": 9,
+  "score": 8,
   "wowScore": 9,
   "fixes": [
     {
       "priority": "P1",
-      "change": "Clarify OFFLINE counts inside Saw, Heat treat, Inspection, Finishing and Assembly so silver x pattern, count badge and department label align without ambiguity."
+      "change": "Increase machine-cube depth and living emerald flow along mills to lathes route while preserving reduced-motion static pattern"
     },
     {
       "priority": "P2",
-      "change": "Strengthen the emerald mills to lathes arc with layered glow and moving material dashes tied to the feasible route; provide a static dashed route under reduced motion."
+      "change": "Make OFFLINE labels larger and consistently paired with cross marker and hatch in every stopped department"
     },
     {
       "priority": "P2",
-      "change": "Raise machine-cube depth and silver shading contrast so running emerald cores stand out against offline cross-hatched departments at a glance."
+      "change": "Raise control and legend labels toward 16px without pushing metrics off 1366x768 viewport"
     }
   ]
 }

@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 184,
+  "iteration": 188,
   "step": 9,
   "score": 8,
-  "wowScore": 7,
+  "wowScore": 8,
   "fixes": [
     {
       "priority": "P1",
-      "change": "Enlarge the 01-02-03 evidence chain to fill more of the scene zone and reduce empty space above the action bar."
+      "change": "Add cinematic state glow to timeline nodes while keeping locked steps legible by text, not colour alone"
     },
     {
       "priority": "P2",
-      "change": "Make the side-zone sequence steps match the large cards in number, lock state and 16px labels so Verify, Seal and Retain read as one chain."
+      "change": "Raise right evidence helper text to 16px and condense passphrase guidance inside reserved zone"
     },
     {
       "priority": "P2",
-      "change": "Add a cinematic emerald trace along the dashed chain on successful verification, then leave it static; remove motion under reduced-motion preference."
+      "change": "Clarify bottom status counts so tracked, done and blocked match board state"
     }
   ]
 }

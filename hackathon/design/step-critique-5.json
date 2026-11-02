@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 184,
+  "iteration": 188,
   "step": 5,
-  "score": 8,
-  "wowScore": 7,
+  "score": 9,
+  "wowScore": 9,
   "fixes": [
     {
       "priority": "P1",
-      "change": "Retain silver cross-hatching, x marker and plain WILL GO OFFLINE preview; add OFFLINE wording to the preview banner so the stopped meaning survives without colour."
+      "change": "Retain strong OFFLINE cross-hatching, cross marker and plain text; ensure no route passes through CELL-MILL-2"
     },
     {
       "priority": "P2",
-      "change": "Animate one emerald route trace from RECEIVING through CELL-MILL-1 to both jobs to show the accepted path before the shock is applied; static under reduced motion."
+      "change": "Tone peak glow slightly so 24h to 0h and WILL GO OFFLINE remain crisp at 1366x768"
     },
     {
       "priority": "P2",
-      "change": "Make the capacity preview 24h to 0h a 26px tabular metric aligned with the action-bar invalidating-action warning."
+      "change": "Give machine selector a clear 16px label and visible focus ring"
     }
   ]
 }

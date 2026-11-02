@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 184,
+  "iteration": 188,
   "step": 1,
-  "score": 7,
-  "wowScore": 6,
+  "score": 8,
+  "wowScore": 7,
   "fixes": [
     {
       "priority": "P1",
-      "change": "Enlarge the factory scene toward 70% of main by tightening the right callout zone and removing empty lower space inside station and job cards."
+      "change": "Enlarge factory scene toward 70% of main and reduce darkness in empty job boxes with stronger silver machine depth and route flow"
     },
     {
       "priority": "P2",
-      "change": "Add a persistent Running/Held/Blocked/Offline/Feasible legend with pattern, marker and text so the held RECEIVING state reads without narration."
+      "change": "Lift side evidence body to full 16px and shorten repeated Source detail rows inside reserved zone"
     },
     {
       "priority": "P2",
-      "change": "Connect the Certificate 120 and Receiving 80 tracks to RECEIVING and jobs with a single animated material-flow trace; keep it static under reduced motion."
+      "change": "Make DOES NOT MATCH land tighter between aligned 120 and 80 track ends"
     }
   ]
 }
