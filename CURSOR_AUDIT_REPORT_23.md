@@ -98,4 +98,9 @@ Live bounded Wonder/Baseten investigation was not re-run this audit after keys w
 
 ## Commits
 
-Listed after Phase 1 commit inventory lands in this file.
+- b93d113 Harden public serve for missing disks, health probes and durable demo entry.
+- 8681fd0 Add plant Meta investigation and multi-substitute split recovery math.
+- b656570 Deepen cascade OFFLINE hatch, depth glow and reconciled department counts.
+- 0ece79f Record Muse Wonder reviews ninety-six through ninety-eight and refresh the pitch order.
+- 0e66061 Capture lean run twenty-six geometry, cascade and readme evidence.
+- 43d081e Document audit twenty-three findings, gates and remaining hosting gaps.
