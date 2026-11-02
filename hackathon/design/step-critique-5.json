@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 178,
+  "iteration": 181,
   "step": 5,
-  "score": 9,
-  "wowScore": 8,
+  "score": 8,
+  "wowScore": 7,
   "fixes": [
     {
       "priority": "high",
-      "change": "Preserve the strong silver cross-hatching, x marker and WILL GO OFFLINE preview, and add the plain word OFFLINE to the preview banner for pattern-independent reading"
+      "change": "Keep CELL-MILL-2 preview in silver cross-hatching with x marker and plain WILL GO OFFLINE text, and animate the 24h to 0h drop once on apply with reduced-motion fallback."
     },
     {
       "priority": "medium",
-      "change": "Animate one 240ms emerald route trace along CELL-MILL-1 and the accepted jobs on state change, static afterwards, removed under reduced motion"
+      "change": "Strengthen invalidating-action warning in action bar with pattern plus text, not colour alone."
     },
     {
       "priority": "low",
-      "change": "Raise the right-zone explanatory copy to a full 16px/24 and keep the invalidation warning tied by highlight to the selected substitute card"
+      "change": "Add glow pulse once, then static, to the accepted substitute path that will be invalidated."
     }
   ]
 }

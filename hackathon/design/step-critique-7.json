@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 178,
+  "iteration": 181,
   "step": 7,
   "score": 8,
-  "wowScore": 7,
+  "wowScore": 6,
   "fixes": [
     {
       "priority": "high",
-      "change": "Make the constrained Split path unselectable with pattern, x marker and plain text, while keeping the two feasible Select this path controls at least 36px"
+      "change": "Make constrained Split row show pattern, x marker and plain text reason at 16px, with finish and cost shown as em dashes explained in text."
     },
     {
       "priority": "medium",
-      "change": "Link the Scenario changed notice in the side zone to the invalidated acceptance status in the action bar with shared emerald highlight on focus"
+      "change": "Add one cinematic trace over the two remaining feasible routes when review opens, then hold static for comparison."
     },
     {
       "priority": "low",
-      "change": "Enlarge scene station labels slightly by reclaiming space from the Certificate tracks while keeping DOES NOT MATCH inside bounds"
+      "change": "Keep PRIOR ACCEPTANCE INVALIDATED status centred in action bar at 16px beside Review revised option."
     }
   ]
 }

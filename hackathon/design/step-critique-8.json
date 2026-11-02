@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 178,
+  "iteration": 181,
   "step": 8,
   "score": 8,
   "wowScore": 7,
   "fixes": [
     {
       "priority": "high",
-      "change": "Clarify the coexistence in one line: 3 BLOCKED prior tasks, approved plan retained, 3 PROPOSED replacements untracked until approval"
+      "change": "State clearly 3 BLOCKED prior tasks coexist with retained approved plan while 3 PROPOSED replacements remain untracked until approval, on the scene cards themselves."
     },
     {
       "priority": "medium",
-      "change": "Apply the OFFLINE cross-hatch, x marker and plain OFFLINE label consistently to CELL-MILL-2 and align its replan required note with the legend"
+      "change": "Give CELL-MILL-2 full silver cross-hatching, x marker and OFFLINE label legibility at scene scale, with replan required beneath."
     },
     {
       "priority": "low",
-      "change": "Add focusable proposed cards with arrow-key movement across t1 to t3 and a visible 2px emerald focus ring"
+      "change": "Mirror step 4 board styling exactly so revised approval feels like refit continuity, not a new layout."
     }
   ]
 }

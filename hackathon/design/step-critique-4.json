@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 178,
+  "iteration": 181,
   "step": 4,
   "score": 8,
   "wowScore": 7,
   "fixes": [
     {
       "priority": "high",
-      "change": "State plainly in the board zone that the 3 proposed replacements are untracked until approval while the approved plan is retained, using one 16px status sentence"
+      "change": "Label proposed tasks explicitly UNTRACKED UNTIL APPROVAL on each dashed card, not only in the side board-state panel."
     },
     {
       "priority": "medium",
-      "change": "Give proposed cards t1 to t3 stronger depth separation: first card emerald glow, remaining cards dashed silver, all with keyboard focus and focus ring"
+      "change": "Deepen board depth with emerald glow on PROPOSED 01 and silver inactive depth on 02/03, plus a single cinematic trace from CELL-MILL-1 to its task."
     },
     {
       "priority": "low",
-      "change": "Condense The Britt side panel so the 1-2-3 sequence and t1 summary fit with more breathing room at 1366x768"
+      "change": "Enlarge the 1/2/3 agent step chips to 36px with aria labels and focus ring."
     }
   ]
 }

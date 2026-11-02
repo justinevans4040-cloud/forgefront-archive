@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 178,
+  "iteration": 181,
   "step": 1,
-  "score": 8,
-  "wowScore": 7,
+  "score": 7,
+  "wowScore": 6,
   "fixes": [
     {
       "priority": "high",
-      "change": "Enlarge the factory scene toward 70% of main by trimming the bottom option cards into the SVG as compact route chips, keeping Certificate 120 versus Receiving 80 and DOES NOT MATCH fully inside stage bounds"
+      "change": "Enlarge scene to at least 70% of main and shrink side callouts so Certificate/Receiving tracks and DOES NOT MATCH read as one cinematic comparison at 1366x768."
     },
     {
       "priority": "medium",
-      "change": "Raise side-zone body copy to 16px/24 and strengthen the second logo placement contrast in the opening story so it reads at a glance"
+      "change": "Add living material flow dots and soft emerald state glow along DOCK to QA to receiving, frozen at HOLD, with reduced-motion static markers."
     },
     {
       "priority": "medium",
-      "change": "Add bidirectional highlighting between Certificate, Receiving, RECEIVING HOLD and JOB-1001/JOB-1002 so hovering or focusing one lights the linked nodes"
+      "change": "Raise all side-zone body text to 16px and give Source detail rows 36px targets with focus ring and bidirectional scene highlight."
     }
   ]
 }

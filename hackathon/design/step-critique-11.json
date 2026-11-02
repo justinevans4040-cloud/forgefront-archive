@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 178,
+  "iteration": 181,
   "step": 11,
   "score": 8,
   "wowScore": 7,
   "fixes": [
     {
       "priority": "high",
-      "change": "Keep the owner-fixed order exactly: logo, one-line pitch, Live demo link, Powered by partners, hero and cascade visuals, then What you will see, Meet The Britt, why it matters, how Meta models are used; increase pitch and Live demo prominence so judges act within seconds"
+      "change": "Within the required order, enlarge hero and cascade visuals so the mills to lathes emerald route, silver x OFFLINE departments and live counters are legible without zooming."
     },
     {
       "priority": "medium",
-      "change": "Enlarge the cascade visual and its caption so emerald mills to lathes, silver x OFFLINE departments and live counters are legible without zooming"
+      "change": "Sharpen one-line pitch and Live demo link contrast and size to 16px minimum, keeping logo, pitch, demo, Powered by partners sequence intact."
     },
     {
       "priority": "low",
-      "change": "Tighten the partner table and model-use section to scannable 16px lines naming who investigates, who weighs choices and that the human decides"
+      "change": "Add concise captions under hero and cascade naming the three signals, so Meet The Britt and Meta model sections follow an already-understood story."
     }
   ]
 }
