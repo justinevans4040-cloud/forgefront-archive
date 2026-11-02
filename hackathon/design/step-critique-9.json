@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 136,
+  "iteration": 140,
   "step": 9,
   "score": 8,
-  "wowScore": 7,
+  "wowScore": 8,
   "fixes": [
     {
-      "priority": "medium",
-      "change": "Add a cinematic verified-chain trace across the 01 02 03 nodes when Verify ledger succeeds, with emerald glow travelling once then holding; reduced motion shows all three nodes lit statically."
+      "priority": "high",
+      "change": "Keep the three proof stages in their reserved horizontal chain with READY versus LOCKED carried by text and pattern, not colour alone."
     },
     {
       "priority": "medium",
-      "change": "Enlarge the right-zone passphrase guidance to 16px body and give Verify ledger, the passphrase field and Export independent checkpoint 36px targets with visible focus rings."
+      "change": "Enlarge the 70, 35h and 48h before-after metrics and align them as tabular figures in the side zone."
     },
     {
       "priority": "low",
-      "change": "Keep 18 events. One verified chain. as the single hero line and align the 70 / 35h / 48h metrics on one tabular baseline."
+      "change": "Give Verify ledger a visible focus ring and aria-live confirmation target; keep passphrase guidance at 16px minimal narration."
     }
   ]
 }

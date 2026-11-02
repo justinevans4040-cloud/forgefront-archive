@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 136,
+  "iteration": 140,
   "step": 3,
   "score": 8,
-  "wowScore": 6,
+  "wowScore": 7,
   "fixes": [
     {
       "priority": "high",
-      "change": "When a path is selected, surface one-click Approve in place, then present the Authorize this decision wall as the next gate; do not leave Review recovery option as an ambiguous endpoint."
+      "change": "Ensure selecting any path visibly arms the one primary as Review recovery option, leading to one-click Approve and then the Authorize this decision wall; keep No acceptance recorded until that flow completes."
     },
     {
       "priority": "medium",
-      "change": "Highlight the selected path bidirectionally between the side-zone card and its scene stations and jobs with emerald glow and a 2px focus ring on keyboard selection."
+      "change": "Add selected-path state glow and an emerald feasible route through the scene while the unselected paths stay silver and static."
     },
     {
       "priority": "low",
-      "change": "Keep DOES NOT MATCH inside stage bounds while aligning Certificate and Receiving tracks to the same scale as the enlarging scene."
+      "change": "Align side comparison finish and cost figures in tabular columns at 26px for faster tradeoff scanning."
     }
   ]
 }

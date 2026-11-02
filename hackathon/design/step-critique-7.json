@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 136,
+  "iteration": 140,
   "step": 7,
   "score": 8,
-  "wowScore": 6,
+  "wowScore": 7,
   "fixes": [
     {
       "priority": "high",
-      "change": "Apply the same contained cross-hatching refit to CELL-MILL-2 and to the constrained Split card so OFFLINE and CONSTRAINED text stay legible over the pattern."
+      "change": "Keep the constrained Split path non-selectable with cross marker, hatching and the two-online-cells reason, while the two feasible paths keep clear radio targets at least 36px."
     },
     {
       "priority": "medium",
-      "change": "When a revised path is selected, open one-click Approve then the Authorize this decision wall, mirroring the earlier decision gate exactly."
+      "change": "Make PRIOR ACCEPTANCE INVALIDATED the centre status in the action bar at 16px so the fresh-review requirement cannot be missed."
     },
     {
       "priority": "low",
-      "change": "Add emerald glow and bidirectional highlighting between the selected revised path card and CELL-MILL-1 plus both jobs in the scene."
+      "change": "Add emerald state glow to the newly feasible route only after a revised option is selected, animated once then static."
     }
   ]
 }

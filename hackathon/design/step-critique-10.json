@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 136,
+  "iteration": 140,
   "step": 10,
   "score": 7,
-  "wowScore": 7,
+  "wowScore": 8,
   "fixes": [
     {
       "priority": "high",
-      "change": "Intensify living material flow: one clear emerald cascade route with glow and depth from CNC mills to CNC lathes and onward to feasible departments, so the recovery path reads instantly above the faint static lines."
-    },
-    {
-      "priority": "high",
-      "change": "Replace the small x glyphs on offline machines with silver cross-hatched machine bodies, x cross markers and plain OFFLINE labels at legible size inside every department zone."
+      "change": "Increase legibility of department counts: pair every OFFLINE icon group with Running counts in 16px text, as the current small machine glyphs are hard to tally at 1366x768."
     },
     {
       "priority": "medium",
-      "change": "Enlarge department and machine labels toward 16px where space allows and keep the Running/Held-Blocked/Offline/Feasible Recovery legend persistent at the top of the scene zone."
+      "change": "Strengthen the single emerald mills to lathes recovery arc with layered glow and one cinematic trace on state change, then static, removed under reduced motion."
+    },
+    {
+      "priority": "low",
+      "change": "Raise the footer department navigation targets to at least 36px and add focus rings to Recording view and Return to recovery room."
     }
   ]
 }

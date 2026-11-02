@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 136,
+  "iteration": 140,
   "step": 1,
-  "score": 7,
-  "wowScore": 6,
+  "score": 8,
+  "wowScore": 7,
   "fixes": [
     {
       "priority": "high",
-      "change": "Enlarge the factory scene to at least 70% of main and add living emerald material flow from Receiving through feasible cells to JOB-1001 and JOB-1002, with depth shadows and glow only on active stations."
+      "change": "Enlarge the factory scene depth: add layered machine depth and emerald material-flow trace from RECEIVING toward jobs so the 120 versus 80 mismatch reads cinematically at a glance."
     },
     {
       "priority": "medium",
-      "change": "Refit the right zone so Source evidence cards sit in their reserved zone at 16px body with 36px Source detail targets and no crowding against the scene edge."
+      "change": "Tighten right-zone callouts to 16px body with larger 120/80 metrics and keep Source detail rows at least 36px tall for pointer and keyboard clarity."
     },
     {
       "priority": "low",
-      "change": "Add the persistent Running/Held/Blocked/Offline/Feasible-Accepted legend inside the scene reserved zone using pattern, marker and text."
+      "change": "Make DOES NOT MATCH span only the aligned track gap and add a focus ring to the focusable scene nodes."
     }
   ]
 }

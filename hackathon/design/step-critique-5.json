@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 136,
+  "iteration": 140,
   "step": 5,
-  "score": 8,
-  "wowScore": 7,
+  "score": 9,
+  "wowScore": 8,
   "fixes": [
     {
       "priority": "high",
-      "change": "Strengthen the shock moment with a single cinematic transition: living flow stops at CELL-MILL-2, silver cross-hatching and x marker sweep in, and OFFLINE text settles; reduced motion shows the final hatched state immediately."
+      "change": "Strengthen the preview distinction: keep CELL-MILL-2 silver cross-hatched with cross marker and plain OFFLINE preview text, distinct from the applied offline state in later steps."
     },
     {
       "priority": "medium",
-      "change": "Add plain OFFLINE wording beside WILL GO OFFLINE in the preview card so meaning does not rely on hatching alone."
+      "change": "Enlarge the 24h to 0h capacity shift to headline metric scale and tie its glow to the highlighted feasible route."
     },
     {
       "priority": "low",
-      "change": "Keep the invalidating-action status centred in the 56px action bar at 16px so it never wraps at 1366x768."
+      "change": "Confirm the machine selector is at least 36px with visible focus ring and labelled effect: Will invalidate acceptance."
     }
   ]
 }

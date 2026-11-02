@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 136,
+  "iteration": 140,
   "step": 2,
-  "score": 7,
-  "wowScore": 6,
+  "score": 8,
+  "wowScore": 7,
   "fixes": [
     {
       "priority": "high",
-      "change": "Separate provider identity readiness checks from the investigation evidence task in the side zone, each with its own heading, status and control, so the two are never conflated."
+      "change": "Separate provider-identity readiness from the investigation evidence panel with distinct headings, status and controls when those panels appear; keep Verified findings as the evidence task."
     },
     {
       "priority": "medium",
-      "change": "Animate one emerald route trace from the verified findings to the feasible cells when findings open, then hold static; honour reduced motion by showing the completed trace without movement."
+      "change": "Raise the three finding rows to full 16px labels and bind each verified fact to bidirectional highlighting with its scene track or station."
     },
     {
       "priority": "low",
-      "change": "Enlarge the 3 / 0 / 3 metric labels to clear 12px micro-labels and keep the verified-facts cards aligned to the scene callout zone."
+      "change": "Add a single emerald route-trace animation on findings opening, then hold static, fully removed under reduced motion."
     }
   ]
 }

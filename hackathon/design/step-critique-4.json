@@ -1,21 +1,21 @@
 {
   "model": "muse-wonder-1.0",
-  "iteration": 136,
+  "iteration": 140,
   "step": 4,
   "score": 8,
   "wowScore": 7,
   "fixes": [
     {
-      "priority": "medium",
-      "change": "Add cinematic depth to the board: raise t1 with emerald glow and shadow, keep t2 and t3 dashed and dimmed silver until approved, preserving PROPOSED - UNTRACKED UNTIL APPROVAL wording."
+      "priority": "high",
+      "change": "Keep PROPOSED and UNTRACKED UNTIL APPROVAL on every replacement card and in the action bar so the pending proposal never reads as tracked work."
     },
     {
       "priority": "medium",
-      "change": "Enlarge task titles to 16px minimum body and keep Due and Awaiting approval lines inside each card reserved zone without overlap at 1366x768."
+      "change": "Un-truncate task t3 with a two-line wrap inside its reserved card zone and keep all three cards equal depth for cinematic board rhythm."
     },
     {
       "priority": "low",
-      "change": "Make the 1 2 3 proposal stepper keyboard reachable with arrow keys and a visible emerald focus ring, announcing the active task via aria-live polite."
+      "change": "Add focus ring and arrow-key movement across the 1-2-3 proposal selector in the side zone."
     }
   ]
 }
