@@ -109,4 +109,7 @@ This audit did not beat iteration 82 on every step; `design-direction.json` was 
 
 ## Phase 2
 
-Recorded in `SUBMISSION_SYNC_REPORT_36.md` after archive/submission/live-view steps complete.
+- Archive push: **yes** → `fc0a9b6` on `meta-hackathon-build`
+- Submission push: **yes** → `32b6af7` (CI run 41433010177 **success**)
+- Live view: **200/200/200** with stamp `audit36-wonder-lift` on HEAD `fc0a9b6`
+- Render `/healthz` **200**; HTML stamp `audit35-cascade-cache` pending audit36 redeploy. Details in `SUBMISSION_SYNC_REPORT_36.md`.
